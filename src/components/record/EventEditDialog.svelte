@@ -7,6 +7,10 @@
   import GoalMouth from './GoalMouth.svelte';
   import PitchView from './PitchView.svelte';
 
+  /** Sentinel for "intercepted, but the interceptor wasn't named" — distinct
+   * from '' (out of bounds / no second player), which stays a real option. */
+  const INTERCEPTED_UNKNOWN = '__intercepted_unknown__';
+
   const project = $derived(session.project!);
   const ev = $derived(session.editingEvent!);
 
@@ -27,7 +31,11 @@
 
   $effect(() => {
     playerId = ev.playerId;
-    secondPlayerId = ev.secondPlayerId ?? '';
+    secondPlayerId = ev.secondPlayerId
+      ? ev.secondPlayerId
+      : isPassLike(ev.type) && !ev.successful && ev.passOutcome === 'intercepted'
+        ? INTERCEPTED_UNKNOWN
+        : '';
     successful = ev.successful;
     isKeyPass = ev.type === 'keyPass';
     isDribble = ev.type === 'dribble';
@@ -122,7 +130,7 @@
     const after: MatchEvent = {
       ...before,
       playerId,
-      secondPlayerId: secondPlayerId || undefined,
+      secondPlayerId: secondPlayerId && secondPlayerId !== INTERCEPTED_UNKNOWN ? secondPlayerId : undefined,
       successful,
     };
     if (after.type === 'groundDuel' || after.type === 'dribble') {
@@ -131,7 +139,7 @@
     if (isPassLike(after.type)) {
       after.type = isKeyPass ? 'keyPass' : 'pass';
       if (after.successful) delete after.passOutcome;
-      else after.passOutcome = after.secondPlayerId ? 'intercepted' : 'out';
+      else after.passOutcome = secondPlayerId ? 'intercepted' : 'out';
     }
     if (after.type === 'shot' && shotTarget) {
       after.shotTarget = $state.snapshot(shotTarget) as ShotTarget;
@@ -179,7 +187,12 @@
           {failedPass ? 'Intercepted by' : 'Second player'} ({secondTeam.name})
         </label>
         <select id="ee-second" bind:value={secondPlayerId}>
-          <option value="">{failedPass ? '(none — ball out of bounds)' : '(none)'}</option>
+          {#if failedPass}
+            <option value="">(out of bounds)</option>
+            <option value={INTERCEPTED_UNKNOWN}>(intercepted — player not named)</option>
+          {:else}
+            <option value="">(none)</option>
+          {/if}
           {#each secondTeam.players as p (p.id)}
             <option value={p.id}>{p.number != null ? `${p.number} ` : ''}{p.name || '(unnamed)'}</option>
           {/each}

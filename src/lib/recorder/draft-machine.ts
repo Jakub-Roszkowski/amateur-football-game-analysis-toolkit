@@ -45,6 +45,7 @@ export type DraftInput =
   | { kind: 'pitchClick'; point: Point; successful: boolean; videoId: string; videoTime: number }
   | { kind: 'goalTarget'; target: ShotTarget }
   | { kind: 'passOut' } // "ball went out of bounds" button for a failed pass
+  | { kind: 'passIntercepted' } // "intercepted" button for a failed pass, interceptor not named
   | { kind: 'shotDefenders'; defenders: Point[] } // freeze frame stage 1
   | { kind: 'shotKeeper'; keeper: Point | null } // freeze frame stage 2
   | { kind: 'cancel' };
@@ -153,6 +154,7 @@ function reduceBuilding(state: DraftState, input: ActiveInput): DraftResult {
     case 'goalTarget':
       return { state, error: 'No shot in progress' };
     case 'passOut':
+    case 'passIntercepted':
       return { state, error: 'No failed pass in progress' };
     case 'shotDefenders':
     case 'shotKeeper':
@@ -198,6 +200,7 @@ function reduceAwaitEnd(state: DraftState, input: ActiveInput): DraftResult {
     case 'goalTarget':
       return { state, error: 'No shot in progress' };
     case 'passOut':
+    case 'passIntercepted':
       return { state, error: 'Click where the ball was lost first' };
     case 'shotDefenders':
     case 'shotKeeper':
@@ -232,6 +235,17 @@ function reduceAwaitPassOutcome(state: DraftState, input: ActiveInput): DraftRes
       };
       return { state: retainedDraft(state), commit };
     }
+    case 'passIntercepted': {
+      // Marked as intercepted without naming who — no need to hunt for the
+      // right opponent key when that detail isn't wanted.
+      const commit: DraftCommit = {
+        ...commitOf(state),
+        end: state.end,
+        secondPlayerId: undefined,
+        passOutcome: 'intercepted',
+      };
+      return { state: retainedDraft(state), commit };
+    }
     case 'pitchClick':
     case 'action':
     case 'goalTarget':
@@ -239,7 +253,7 @@ function reduceAwaitPassOutcome(state: DraftState, input: ActiveInput): DraftRes
     case 'shotKeeper':
       return {
         state,
-        error: 'Press the interceptor’s key — or use the “Out of bounds” button',
+        error: 'Press the interceptor’s key — or mark intercepted/out of bounds',
       };
   }
 }
@@ -258,6 +272,7 @@ function reduceAwaitSecondPlayer(state: DraftState, input: ActiveInput): DraftRe
     case 'goalTarget':
       return { state, error: 'No shot in progress' };
     case 'passOut':
+    case 'passIntercepted':
       return { state, error: 'No failed pass in progress' };
     case 'shotDefenders':
     case 'shotKeeper':
@@ -288,6 +303,7 @@ function reduceAwaitGoal(state: DraftState, input: ActiveInput): DraftResult {
     case 'action':
       return { state, error: 'Place the shot in the goal modal (Esc to cancel)' };
     case 'passOut':
+    case 'passIntercepted':
       return { state, error: 'No failed pass in progress' };
     case 'shotDefenders':
     case 'shotKeeper':
@@ -304,6 +320,7 @@ function reduceAwaitShotDefenders(state: DraftState, input: ActiveInput): DraftR
     case 'pitchClick':
     case 'goalTarget':
     case 'passOut':
+    case 'passIntercepted':
     case 'shotKeeper':
       return { state, error: 'Place the defenders (or skip) first' };
   }
@@ -329,6 +346,7 @@ function reduceAwaitShotKeeper(state: DraftState, input: ActiveInput): DraftResu
     case 'pitchClick':
     case 'goalTarget':
     case 'passOut':
+    case 'passIntercepted':
     case 'shotDefenders':
       return { state, error: 'Place the goalkeeper (or skip) first' };
   }
@@ -348,7 +366,7 @@ export function draftHint(state: DraftState): string {
         ? 'Click where the ball ended up (optional: press recipient’s key first)'
         : 'Click where the ball was lost';
     case 'awaitPassOutcome':
-      return 'Press the interceptor’s key (opponent) — or mark the ball out of bounds';
+      return 'Press the interceptor’s key, or mark intercepted (unknown) / out of bounds';
     case 'awaitSecondPlayer':
       if (state.action === 'shot') {
         return state.shotTarget && 'blocked' in state.shotTarget

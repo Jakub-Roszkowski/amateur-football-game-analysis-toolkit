@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Team, VideoRef } from '../../lib/types';
+  import { POSITIONS, type Team, type VideoRef } from '../../lib/types';
   import { session, probeDuration } from '../../lib/state/session.svelte';
   import { createPlayer, createVideoRef, createYouTubeVideoRef } from '../../lib/project';
   import { parseYouTubeId } from '../../lib/video/youtube';
@@ -73,6 +73,20 @@
 
   function removePlayer(team: Team, id: string) {
     team.players = team.players.filter((p) => p.id !== id);
+    team.startingXI = team.startingXI.filter((x) => x !== id);
+  }
+
+  function setAnonymous(team: Team, on: boolean) {
+    team.anonymous = on;
+    if (on && team.players.length === 0) team.players.push(createPlayer(team.id, 0));
+  }
+
+  function toggleStarter(team: Team, id: string) {
+    if (team.startingXI.includes(id)) {
+      team.startingXI = team.startingXI.filter((x) => x !== id);
+    } else if (team.startingXI.length < 11) {
+      team.startingXI = [...team.startingXI, id];
+    }
   }
 
   const sortedVideos = $derived([...project.videos].sort((a, b) => a.order - b.order));
@@ -241,33 +255,113 @@
             <input type="color" bind:value={team.color} title="Team color" />
             <input type="text" bind:value={team.name} style="flex: 1; font-weight: 600" />
           </div>
-          {#each team.players as p (p.id)}
-            <div class="row player">
-              <BindButton
-                bind={p.bind}
-                conflict={conflicts.has(bindKey(p.bind))}
-                onchange={(b) => (p.bind = b)}
-              />
-              <input
-                type="number"
-                min="1"
-                max="99"
-                placeholder="№"
-                bind:value={p.number}
-                style="width: 3.4em"
-              />
-              <input type="text" placeholder="Player name" bind:value={p.name} style="flex: 1" />
-              <button class="danger" onclick={() => removePlayer(team, p.id)}>✕</button>
-            </div>
-          {/each}
-          <button onclick={() => addPlayer(team)} style="margin-top: 6px">+ Add player</button>
+          <label class="row anon-toggle">
+            <input
+              type="checkbox"
+              checked={team.anonymous}
+              onchange={(e) => setAnonymous(team, e.currentTarget.checked)}
+            />
+            No individual players (one shared shortcut)
+          </label>
+          {#if team.anonymous}
+            <p class="dim" style="margin: 6px 0">
+              Handy for an opponent you're not tracking player-by-player — this one
+              key tags the whole team, and fouls/duels/saves against them commit
+              without asking who. Any other players already entered stay saved,
+              just inactive while this is on.
+            </p>
+            {#if team.players[0]}
+              <div class="row player">
+                <BindButton
+                  bind={team.players[0].bind}
+                  conflict={conflicts.has(bindKey(team.players[0].bind))}
+                  onchange={(b) => (team.players[0].bind = b)}
+                />
+                <input
+                  type="text"
+                  placeholder="Label (optional)"
+                  bind:value={team.players[0].name}
+                  style="flex: 1"
+                />
+              </div>
+            {/if}
+          {:else}
+            {#each team.players as p (p.id)}
+              <div class="row player">
+                <BindButton
+                  bind={p.bind}
+                  conflict={conflicts.has(bindKey(p.bind))}
+                  onchange={(b) => (p.bind = b)}
+                />
+                <input
+                  type="number"
+                  min="1"
+                  max="99"
+                  placeholder="№"
+                  bind:value={p.number}
+                  style="width: 3.4em"
+                />
+                <input type="text" placeholder="Player name" bind:value={p.name} style="flex: 1" />
+                <select bind:value={p.position} title="Position" style="width: 5em">
+                  <option value={null}>—</option>
+                  {#each POSITIONS as pos (pos)}
+                    <option value={pos}>{pos}</option>
+                  {/each}
+                </select>
+                <button class="danger" onclick={() => removePlayer(team, p.id)}>✕</button>
+              </div>
+            {/each}
+            <button onclick={() => addPlayer(team)} style="margin-top: 6px">+ Add player</button>
+          {/if}
         </div>
       {/each}
     </div>
   </section>
 
   <section>
-    <h2>5. Action keys</h2>
+    <h2>5. Starting XI</h2>
+    <p class="dim">
+      Pick each team's 11 starters. Event tagging locks to only the players
+      currently on the pitch once a team reaches exactly 11 — leave it
+      partial (or empty) to keep tagging unrestricted, as before.
+    </p>
+    <div class="teams">
+      {#each project.teams as team (team.id)}
+        <div class="team" style="--team: {team.color}">
+          <div class="row team-head">
+            <b>{team.name}</b>
+            <span class="grow"></span>
+            {#if !team.anonymous}
+              <span class="dim" class:ready={team.startingXI.length === 11}>
+                {team.startingXI.length}/11
+              </span>
+            {/if}
+          </div>
+          {#if team.anonymous}
+            <p class="dim">No individual players — lineup tracking doesn't apply.</p>
+          {:else}
+            <div class="chips">
+              {#each team.players as p (p.id)}
+                {@const on = team.startingXI.includes(p.id)}
+                <button
+                  class="chip"
+                  class:on
+                  disabled={!on && team.startingXI.length >= 11}
+                  onclick={() => toggleStarter(team, p.id)}
+                >
+                  {p.number != null ? `${p.number} ` : ''}{p.name || '(unnamed)'}
+                  {#if p.position}<span class="dim">· {p.position}</span>{/if}
+                </button>
+              {/each}
+            </div>
+          {/if}
+        </div>
+      {/each}
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Action keys</h2>
     <div class="actions-grid">
       {#each ACTION_ORDER as action (action)}
         <div class="row">
@@ -288,6 +382,68 @@
         {/each}
       </div>
     {/if}
+  </section>
+
+  <section>
+    <h2>7. Possession keys</h2>
+    <p class="dim">
+      A separate set from player/action keys — press one any time to mark who
+      has the ball; it stays that way until you press one of the other two.
+    </p>
+    <div class="actions-grid">
+      <div class="row">
+        <BindButton
+          bind={{ code: project.possessionBindings.home, shift: false }}
+          allowShift={false}
+          conflict={conflicts.has(project.possessionBindings.home)}
+          onchange={(b) => (project.possessionBindings.home = b.code)}
+        />
+        <span>{project.teams[0].name} possession</span>
+      </div>
+      <div class="row">
+        <BindButton
+          bind={{ code: project.possessionBindings.away, shift: false }}
+          allowShift={false}
+          conflict={conflicts.has(project.possessionBindings.away)}
+          onchange={(b) => (project.possessionBindings.away = b.code)}
+        />
+        <span>{project.teams[1].name} possession</span>
+      </div>
+      <div class="row">
+        <BindButton
+          bind={{ code: project.possessionBindings.out, shift: false }}
+          allowShift={false}
+          conflict={conflicts.has(project.possessionBindings.out)}
+          onchange={(b) => (project.possessionBindings.out = b.code)}
+        />
+        <span>Ball out of play</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Playback settings</h2>
+    <p class="dim">
+      Not key bindings, but related transport tuning.
+    </p>
+    <div class="row">
+      <label for="pb-arrow">
+        <kbd>⇧</kbd>+<kbd>←</kbd>/<kbd>→</kbd> jump (seconds)
+      </label>
+      <input
+        id="pb-arrow"
+        type="number"
+        min="0.1"
+        step="0.1"
+        bind:value={project.playbackSettings.arrowStepSeconds}
+        style="width: 5em"
+      />
+      <span class="dim">Plain <kbd>←</kbd>/<kbd>→</kbd> always steps one frame.</span>
+    </div>
+    <p class="dim" style="margin-top: 10px">
+      Scroll the mouse wheel over the video to change playback speed — up for
+      faster, down for slower.
+    </p>
   </section>
 </div>
 
@@ -352,6 +508,44 @@
 
   .player {
     margin-bottom: 4px;
+  }
+
+  .anon-toggle {
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .anon-toggle input {
+    margin-right: 2px;
+  }
+
+  .ready {
+    color: var(--good);
+    font-weight: 600;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    font-size: 12px;
+    padding: 4px 9px;
+    background: var(--bg);
+  }
+
+  .chip.on {
+    background: var(--team);
+    border-color: var(--team);
+    color: #0b1420;
+    font-weight: 600;
+  }
+
+  .chip.on .dim {
+    color: #0b1420;
+    opacity: 0.75;
   }
 
   input[type='color'] {

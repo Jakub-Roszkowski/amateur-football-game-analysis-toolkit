@@ -7,9 +7,11 @@
     team: Team;
     /** Attack direction in the current period, as drawn on the pitch. */
     attack?: 'ltr' | 'rtl' | null;
+    /** Players eligible for tagging right now; null/omitted = unrestricted. */
+    activeIds?: Set<string> | null;
   }
 
-  let { team, attack = null }: Props = $props();
+  let { team, attack = null, activeIds = null }: Props = $props();
 
   function isPrimary(id: string): boolean {
     return session.draft.playerId === id && session.draft.teamId === team.id;
@@ -17,6 +19,22 @@
 
   function isSecond(id: string): boolean {
     return session.draft.secondPlayerId === id;
+  }
+
+  function isBenched(id: string): boolean {
+    return !!activeIds && !activeIds.has(id);
+  }
+
+  function onPlayerClick(id: string) {
+    if (isBenched(id)) {
+      session.toast(
+        team.anonymous
+          ? 'This team has one shared shortcut for every player'
+          : 'That player is on the bench — use ⇄ to bring them on',
+      );
+      return;
+    }
+    session.dispatch({ kind: 'player', teamId: team.id, playerId: id });
   }
 </script>
 
@@ -28,6 +46,11 @@
         {attack === 'ltr' ? '→' : '←'}
       </span>
     {/if}
+    {#if !team.anonymous}
+      <button class="sub-btn" title="Substitutions & position swaps" onclick={() => (session.squadChangeTeamId = team.id)}>
+        ⇄
+      </button>
+    {/if}
   </h3>
   <div class="players">
     {#each team.players as p (p.id)}
@@ -35,13 +58,15 @@
         class="player"
         class:primary={isPrimary(p.id)}
         class:second={isSecond(p.id)}
-        onclick={() => session.dispatch({ kind: 'player', teamId: team.id, playerId: p.id })}
+        class:bench={isBenched(p.id)}
+        onclick={() => onPlayerClick(p.id)}
       >
         <kbd>{bindLabel(p.bind)}</kbd>
         <span class="pname">
           {#if p.number != null}<span class="num">{p.number}</span>{/if}
           {p.name || '(unnamed)'}
         </span>
+        {#if p.position}<span class="pos">{p.position}</span>{/if}
       </button>
     {/each}
   </div>
@@ -60,6 +85,9 @@
   }
 
   h3 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     color: var(--team);
     margin-bottom: 6px;
     font-size: 14px;
@@ -68,6 +96,13 @@
   .dir {
     color: var(--text-dim);
     font-weight: 400;
+  }
+
+  .sub-btn {
+    margin-left: auto;
+    padding: 1px 7px;
+    font-size: 12px;
+    line-height: 1.4;
   }
 
   .players {
@@ -106,7 +141,17 @@
     outline: 1.5px dashed var(--team);
   }
 
+  .player.bench {
+    opacity: 0.4;
+  }
+
+  .player.bench:hover {
+    border-color: transparent;
+  }
+
   .pname {
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -115,5 +160,12 @@
   .num {
     opacity: 0.7;
     margin-right: 3px;
+  }
+
+  .pos {
+    flex: none;
+    opacity: 0.6;
+    font-size: 11px;
+    font-weight: 600;
   }
 </style>

@@ -3,8 +3,16 @@
   import { session } from '../../lib/state/session.svelte';
   import { aggregate, pct, type PlayerStats } from '../../lib/stats/aggregate';
   import { normalizeEvent } from '../../lib/stats/normalize';
-  import { playersTable, teamsTable, eventsTable } from '../../lib/export/tables';
+  import {
+    playersTable,
+    teamsTable,
+    eventsTable,
+    squadChangesTable,
+    possessionTable,
+  } from '../../lib/export/tables';
   import { ACTION_DEFS, ACTION_ORDER } from '../../lib/recorder/action-defs';
+  import { possessionSummary } from '../../lib/recorder/possession';
+  import { formatClock } from '../../lib/video/playlist';
   import { IFAB } from '../../lib/geometry/pitch';
   import { eventDetails } from '../../lib/describe';
   import type { ActionType, Point } from '../../lib/types';
@@ -12,6 +20,7 @@
   import { downloadXlsx } from '../../lib/export/xlsx';
   import { downloadProjectJson } from '../../lib/export/json';
   import PitchView from '../record/PitchView.svelte';
+  import HeadToHead from './HeadToHead.svelte';
 
   const project = $derived(session.project!);
   const agg = $derived(
@@ -20,6 +29,7 @@
       pitch: project.pitch,
     }),
   );
+  const possession = $derived(possessionSummary(project.possessionChanges, project.videos));
 
   let mapType = $state<'shot' | 'pass'>('shot');
 
@@ -69,9 +79,10 @@
       });
   }
 
-  function rows(team: Team): { name: string; s: PlayerStats }[] {
+  function rows(team: Team): { name: string; position: string; s: PlayerStats }[] {
     return team.players.map((p) => ({
       name: (p.number != null ? `${p.number} ` : '') + (p.name || '(unnamed)'),
+      position: p.position ?? '',
       s: agg.perPlayer.get(p.id)!,
     }));
   }
@@ -81,6 +92,8 @@
       teamsTable(project, session.events),
       playersTable(project, session.events),
       eventsTable(project, session.events),
+      squadChangesTable(project),
+      possessionTable(project),
     ];
     await downloadXlsx(t, project.name);
   }
@@ -104,9 +117,44 @@
     <button onclick={() => downloadCsv(eventsTable(project, session.events), project.name)}>
       Events CSV
     </button>
+    <button onclick={() => downloadCsv(squadChangesTable(project), project.name)}>
+      Squad changes CSV
+    </button>
+    <button onclick={() => downloadCsv(possessionTable(project), project.name)}>
+      Possession CSV
+    </button>
     <button onclick={exportXlsx}>Excel</button>
     <button onclick={() => downloadProjectJson(project, session.events)}>JSON</button>
   </header>
+
+  <section>
+    <h2>Possession</h2>
+    {#if possession.effectivePlaytime === 0}
+      <p class="dim">No possession recorded yet.</p>
+    {:else}
+      <div class="poss-bar">
+        <div
+          class="poss-seg"
+          style="width: {possession.pct.home}%; background: {project.teams[0].color}"
+        ></div>
+        <div
+          class="poss-seg"
+          style="width: {possession.pct.away}%; background: {project.teams[1].color}"
+        ></div>
+      </div>
+      <div class="row poss-legend">
+        <span style="color: {project.teams[0].color}">
+          {project.teams[0].name} {Math.round(possession.pct.home)}%
+        </span>
+        <span style="color: {project.teams[1].color}">
+          {project.teams[1].name} {Math.round(possession.pct.away)}%
+        </span>
+        <div class="grow"></div>
+        <span class="dim">Effective playtime {formatClock(possession.effectivePlaytime)}</span>
+        <span class="dim">· Out of play {formatClock(possession.seconds.out)}</span>
+      </div>
+    {/if}
+  </section>
 
   {#each project.teams as team (team.id)}
     {@const total = agg.perTeam[team.id]}
@@ -117,6 +165,7 @@
           <thead>
             <tr>
               <th>Player</th>
+              <th>Pos</th>
               <th title="completed / attempted">Passes</th>
               <th>Pass %</th>
               <th title="key passes (chance-creating; included in Passes)">Key</th>
@@ -146,6 +195,7 @@
             {#each rows(team) as r (r.s.playerId)}
               <tr>
                 <td>{r.name}</td>
+                <td>{r.position}</td>
                 <td>{r.s.passes.won}/{r.s.passes.att}</td>
                 <td>{pct(r.s.passes)}</td>
                 <td>{r.s.keyPasses}</td>
@@ -173,6 +223,7 @@
             {/each}
             <tr class="total">
               <td>Team total</td>
+              <td></td>
               <td>{total.passes.won}/{total.passes.att}</td>
               <td>{pct(total.passes)}</td>
               <td>{total.keyPasses}</td>
@@ -202,6 +253,11 @@
       </div>
     </section>
   {/each}
+
+  <section>
+    <h2>Head-to-head comparison</h2>
+    <HeadToHead teams={project.teams} perPlayer={agg.perPlayer} />
+  </section>
 
   <section>
     <div class="row">
@@ -296,6 +352,24 @@
 
   .table-wrap {
     overflow-x: auto;
+  }
+
+  .poss-bar {
+    display: flex;
+    height: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-raised);
+  }
+
+  .poss-seg {
+    opacity: 0.9;
+  }
+
+  .poss-legend {
+    margin-top: 8px;
+    font-weight: 600;
+    gap: 14px;
   }
 
   /* Zebra striping for readability. */

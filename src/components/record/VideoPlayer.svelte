@@ -2,6 +2,8 @@
   import { session } from '../../lib/state/session.svelte';
   import { videoCtl } from '../../lib/state/videoctl.svelte';
   import { formatVideoTime, formatClock, matchClock, sortedVideos } from '../../lib/video/playlist';
+  import { RATE_MIN, RATE_MAX, RATE_STEP } from '../../lib/video/rate';
+  import { possessionSegmentsForVideo } from '../../lib/recorder/possession';
   import { isYouTubeVideo } from '../../lib/types';
   import YouTubePlayer from './YouTubePlayer.svelte';
 
@@ -85,6 +87,19 @@
   const progress = $derived(videoCtl.duration > 0 ? videoCtl.currentTime / videoCtl.duration : 0);
   const currentEvents = $derived(session.events.filter((e) => e.videoId === session.currentVideoId));
 
+  // Possession bands on the seek bar — only home/away are colored; 'out' and
+  // not-yet-recorded stretches stay the plain background.
+  const possessionBands = $derived.by(() => {
+    if (!current || videoCtl.duration <= 0) return [];
+    return possessionSegmentsForVideo(project.possessionChanges, project.videos, current.id)
+      .filter((seg) => seg.state !== 'out')
+      .map((seg) => ({
+        color: project.teams.find((t) => t.id === seg.state)?.color ?? 'transparent',
+        left: (seg.start / videoCtl.duration) * 100,
+        width: ((seg.end - seg.start) / videoCtl.duration) * 100,
+      }));
+  });
+
   const clock = $derived(
     current ? formatClock(matchClock(videos, current.id, videoCtl.currentTime)) : '0:00',
   );
@@ -130,9 +145,9 @@
     <input
       class="rate"
       type="range"
-      min="0.25"
-      max="2"
-      step="0.05"
+      min={RATE_MIN}
+      max={RATE_MAX}
+      step={RATE_STEP}
       value={videoCtl.rate}
       oninput={(e) => videoCtl.setRate(Number((e.target as HTMLInputElement).value))}
       onpointerup={(e) => (e.target as HTMLInputElement).blur()}
@@ -151,6 +166,9 @@
     aria-valuenow={Math.round(progress * 100)}
     tabindex="-1"
   >
+    {#each possessionBands as b, i (i)}
+      <div class="possession" style="left: {b.left}%; width: {b.width}%; background: {b.color}"></div>
+    {/each}
     <div class="fill" style="width: {progress * 100}%"></div>
     {#each currentEvents as e (e.id)}
       {#if videoCtl.duration > 0}
@@ -252,12 +270,20 @@
     touch-action: none;
   }
 
+  .possession {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
   .fill {
     position: absolute;
     inset: 0 auto 0 0;
     background: var(--accent);
     border-radius: 7px;
-    opacity: 0.65;
+    opacity: 0.4;
     pointer-events: none;
   }
 

@@ -28,6 +28,11 @@ export function matchClock(videos: VideoRef[], videoId: string, videoTime: numbe
   return start + Math.max(0, videoTime - video.kickoffOffset);
 }
 
+/** Total match-clock length across all periods (sum of each video's played duration). */
+export function totalMatchClock(videos: VideoRef[]): number {
+  return videos.reduce((sum, v) => sum + Math.max(0, v.duration - v.kickoffOffset), 0);
+}
+
 export function formatClock(seconds: number): string {
   const s = Math.max(0, Math.floor(seconds));
   const m = Math.floor(s / 60);

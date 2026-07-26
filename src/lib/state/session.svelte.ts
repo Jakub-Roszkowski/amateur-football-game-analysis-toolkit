@@ -1,11 +1,21 @@
-import type { MatchEvent, Project } from '../types';
+import type { MatchEvent, PossessionChange, PossessionState, Project, TeamId } from '../types';
+import { DEFAULT_PLAYBACK_SETTINGS, otherTeam } from '../types';
 import {
   emptyDraft,
   reduceDraft,
   type DraftInput,
   type DraftState,
 } from '../recorder/draft-machine';
-import { buildKeymap, DEFAULT_ACTION_BINDINGS, type KeyTarget } from '../input/keymap';
+import { ACTION_DEFS } from '../recorder/action-defs';
+import {
+  buildKeymap,
+  DEFAULT_ACTION_BINDINGS,
+  DEFAULT_POSSESSION_BINDINGS,
+  type KeyTarget,
+} from '../input/keymap';
+import { activeRoster } from '../recorder/lineup';
+import { currentPossession } from '../recorder/possession';
+import { matchClock } from '../video/playlist';
 import * as db from '../db/db';
 import { migrateInterceptions } from '../migrate';
 import { videoCtl } from './videoctl.svelte';
@@ -18,7 +28,8 @@ export type EventFilter = 'all' | 'home' | 'away' | 'last';
 type UndoOp =
   | { type: 'add'; event: MatchEvent }
   | { type: 'delete'; event: MatchEvent }
-  | { type: 'update'; before: MatchEvent; after: MatchEvent };
+  | { type: 'update'; before: MatchEvent; after: MatchEvent }
+  | { type: 'possession'; change: PossessionChange };
 
 class Session {
   screen = $state<Screen>('projects');
@@ -37,6 +48,8 @@ class Session {
   eventsBrowserOpen = $state(false);
   lastEventId = $state<string | null>(null);
   editingEvent = $state<MatchEvent | null>(null);
+  /** Set to a team id to open the squad-changes (substitution/swap) modal. */
+  squadChangeTeamId = $state<TeamId | null>(null);
 
   undoStack = $state<UndoOp[]>([]);
   redoStack = $state<UndoOp[]>([]);
@@ -45,9 +58,30 @@ class Session {
   private toastTimer: ReturnType<typeof setTimeout> | undefined;
   private errorTimer: ReturnType<typeof setTimeout> | undefined;
 
-  keymap: Map<string, KeyTarget> = $derived(
-    this.project ? buildKeymap(this.project) : new Map(),
-  );
+  /** Keys only bind players currently on the pitch, once a team's starting
+   * XI lock has engaged (see recorder/lineup.ts) — otherwise unrestricted. */
+  keymap: Map<string, KeyTarget> = $derived.by(() => {
+    if (!this.project) return new Map();
+    const clock = this.currentVideoId
+      ? matchClock(this.project.videos, this.currentVideoId, videoCtl.currentTime)
+      : 0;
+    const active = new Map(
+      this.project.teams.map(
+        (t) => [t.id, activeRoster(t, this.project!.squadChanges, this.project!.videos, clock)] as const,
+      ),
+    );
+    return buildKeymap(this.project, active);
+  });
+
+  /** Who has the ball right now, at the current video position — null until
+   * the first possession key is pressed. */
+  possession: PossessionState | null = $derived.by(() => {
+    if (!this.project) return null;
+    const clock = this.currentVideoId
+      ? matchClock(this.project.videos, this.currentVideoId, videoCtl.currentTime)
+      : 0;
+    return currentPossession(this.project.possessionChanges, this.project.videos, clock);
+  });
 
   toast(msg: string): void {
     this.toastMsg = msg;
@@ -74,6 +108,58 @@ class Session {
       this.pushUndo({ type: 'add', event });
       this.persistEvent(event);
     }
+    this.autoResolveAnonymousDraft();
+  }
+
+  /**
+   * A mandatory second player (foul, ground/aerial duel, dribble, or a
+   * shot's saver/blocker), or a failed pass's interceptor, that belongs to
+   * a team with no individual players tracked auto-attributes to that
+   * team's one shared player instead of waiting for a key press or an
+   * intercepted/out-of-bounds choice — the whole point of that flag.
+   */
+  private autoResolveAnonymousDraft(): void {
+    if (!this.draft.teamId) return;
+    if (this.draft.phase === 'awaitSecondPlayer' && this.draft.action) {
+      const def = ACTION_DEFS[this.draft.action];
+      const wantTeamId =
+        def.secondPlayerTeam === 'same' ? this.draft.teamId : otherTeam(this.draft.teamId);
+      this.autoDispatchGeneric(wantTeamId);
+    } else if (this.draft.phase === 'awaitPassOutcome') {
+      // A failed pass's interceptor is always the other team — treated as
+      // intercepted rather than out of bounds, since that distinction isn't
+      // worth tracking against a team you're not naming players for either.
+      this.autoDispatchGeneric(otherTeam(this.draft.teamId));
+    }
+  }
+
+  private autoDispatchGeneric(teamId: TeamId): void {
+    const team = this.project?.teams.find((t) => t.id === teamId);
+    const generic = team?.anonymous ? team.players[0] : undefined;
+    if (generic) this.dispatch({ kind: 'player', teamId, playerId: generic.id });
+  }
+
+  /**
+   * Set who has the ball right now — a separate bind set from
+   * players/actions, independent of any in-progress event draft. A no-op if
+   * that's already the current state (holds until one of the other two keys
+   * is pressed, per the possession bar's whole point).
+   */
+  setPossession(state: PossessionState): void {
+    if (!this.project || !this.currentVideoId) {
+      this.toast('Load a video first');
+      return;
+    }
+    if (this.possession === state) return;
+    const change: PossessionChange = {
+      id: crypto.randomUUID(),
+      state,
+      videoId: this.currentVideoId,
+      videoTime: videoCtl.preciseTime(),
+    };
+    this.project.possessionChanges.push(change);
+    this.pushUndo({ type: 'possession', change });
+    this.saveProjectMeta();
   }
 
   cancelDraft(): void {
@@ -153,6 +239,12 @@ class Session {
         this.persistEvent(op.before);
         break;
       }
+      case 'possession':
+        this.project!.possessionChanges = this.project!.possessionChanges.filter(
+          (c) => c.id !== op.change.id,
+        );
+        this.saveProjectMeta();
+        break;
     }
   }
 
@@ -172,6 +264,10 @@ class Session {
         this.persistEvent(op.after);
         break;
       }
+      case 'possession':
+        this.project!.possessionChanges.push(op.change);
+        this.saveProjectMeta();
+        break;
     }
   }
 
@@ -188,6 +284,16 @@ class Session {
     this.closeProject();
     // Projects saved before newer actions existed get default keys for them.
     project.actionBindings = { ...DEFAULT_ACTION_BINDINGS, ...project.actionBindings };
+    // Projects saved before positions/lineups existed get unrestricted defaults.
+    for (const team of project.teams) {
+      team.startingXI ??= [];
+      team.anonymous ??= false;
+      for (const p of team.players) p.position ??= null;
+    }
+    project.squadChanges ??= [];
+    project.possessionBindings = { ...DEFAULT_POSSESSION_BINDINGS, ...project.possessionBindings };
+    project.possessionChanges ??= [];
+    project.playbackSettings = { ...DEFAULT_PLAYBACK_SETTINGS, ...project.playbackSettings };
     this.project = project;
     const raw = await db.getEvents(project.id);
     const mig = migrateInterceptions(raw, project.videos);
@@ -288,6 +394,7 @@ class Session {
     this.redoStack = [];
     this.editingEvent = null;
     this.lastEventId = null;
+    this.squadChangeTeamId = null;
     videoCtl.videoId = null;
     videoCtl.el = null;
     videoCtl.adapter = null;

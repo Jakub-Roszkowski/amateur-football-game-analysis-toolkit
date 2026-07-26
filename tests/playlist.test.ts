@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatClock, matchClock, periodStartClocks } from '../src/lib/video/playlist';
+import { formatClock, matchClock, periodStartClocks, totalMatchClock } from '../src/lib/video/playlist';
 import { makeVideo } from './helpers';
 
 describe('playlist / match clock', () => {
@@ -29,5 +29,14 @@ describe('playlist / match clock', () => {
   it('formats clocks as m:ss', () => {
     expect(formatClock(0)).toBe('0:00');
     expect(formatClock(2765)).toBe('46:05');
+  });
+
+  it('sums played duration across periods for the total match length', () => {
+    // (2760 - 60) + (2820 - 30) = 2700 + 2790
+    expect(totalMatchClock(videos)).toBe(5490);
+  });
+
+  it('ignores a period whose kickoff offset exceeds its duration', () => {
+    expect(totalMatchClock([makeVideo('v3', 0, 50, 100)])).toBe(0);
   });
 });

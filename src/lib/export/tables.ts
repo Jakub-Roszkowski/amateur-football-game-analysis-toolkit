@@ -5,6 +5,7 @@ import { xgForEvent } from '../stats/xg';
 import { xtForPass } from '../stats/xt';
 import { matchClock, formatClock, sortedVideos } from '../video/playlist';
 import { ACTION_DEFS } from '../recorder/action-defs';
+import { possessionSummary } from '../recorder/possession';
 
 export type Cell = string | number;
 
@@ -27,6 +28,7 @@ export function playersTable(project: Project, events: MatchEvent[]): Table {
         team.name,
         p.name,
         p.number ?? '',
+        p.position ?? '',
         s.passes.att, s.passes.won, pctNum(s.passes),
         s.keyPasses,
         s.progressivePasses.att, s.progressivePasses.won,
@@ -46,7 +48,7 @@ export function playersTable(project: Project, events: MatchEvent[]): Table {
   return {
     name: 'Players',
     header: [
-      'Team', 'Player', 'No.',
+      'Team', 'Player', 'No.', 'Position',
       'Passes', 'Completed', 'Pass %',
       'Key passes',
       'Progressive passes', 'Progressive completed',
@@ -67,11 +69,13 @@ export function playersTable(project: Project, events: MatchEvent[]): Table {
 
 export function teamsTable(project: Project, events: MatchEvent[]): Table {
   const agg = aggregate(events, project.teams, { videos: project.videos, pitch: project.pitch });
+  const possession = possessionSummary(project.possessionChanges, project.videos);
   const rows: Cell[][] = project.teams.map((team) => {
     const s = agg.perTeam[team.id];
     return [
       team.name,
       s.shots.goals,
+      Math.round(possession.pct[team.id]),
       s.passes.att, s.passes.won, pctNum(s.passes),
       s.keyPasses,
       s.progressivePasses.att, s.progressivePasses.won,
@@ -90,7 +94,7 @@ export function teamsTable(project: Project, events: MatchEvent[]): Table {
   return {
     name: 'Teams',
     header: [
-      'Team', 'Goals',
+      'Team', 'Goals', 'Possession %',
       'Passes', 'Completed', 'Pass %',
       'Key passes',
       'Progressive passes', 'Progressive completed',
@@ -105,6 +109,46 @@ export function teamsTable(project: Project, events: MatchEvent[]): Table {
       'Interceptions', 'Clearances', 'Saves', 'Blocks', 'Turnovers', 'Serious mistakes',
       'Fouls', 'Offsides',
     ],
+    rows,
+  };
+}
+
+export function squadChangesTable(project: Project): Table {
+  const videos = sortedVideos(project.videos);
+  const clockOf = (c: { videoId: string; videoTime: number }) =>
+    matchClock(videos, c.videoId, c.videoTime);
+  const sorted = [...project.squadChanges].sort((a, b) => clockOf(a) - clockOf(b));
+  const name = (id?: string): string => (id ? (playerById(project.teams, id)?.name ?? id) : '');
+
+  const rows: Cell[][] = sorted.map((c) => {
+    const team = project.teams.find((t) => t.id === c.teamId);
+    return [
+      team?.name ?? c.teamId,
+      c.type === 'substitution' ? 'Substitution' : 'Position swap',
+      formatClock(clockOf(c)),
+      c.type === 'substitution' ? name(c.playerOutId) : name(c.playerAId),
+      c.type === 'substitution' ? name(c.playerInId) : name(c.playerBId),
+    ];
+  });
+  return {
+    name: 'Squad changes',
+    header: ['Team', 'Type', 'Match clock', 'Player out / A', 'Player in / B'],
+    rows,
+  };
+}
+
+export function possessionTable(project: Project): Table {
+  const videos = sortedVideos(project.videos);
+  const clockOf = (c: { videoId: string; videoTime: number }) =>
+    matchClock(videos, c.videoId, c.videoTime);
+  const sorted = [...project.possessionChanges].sort((a, b) => clockOf(a) - clockOf(b));
+  const label = (s: (typeof sorted)[number]['state']): string =>
+    s === 'out' ? 'Out of play' : (project.teams.find((t) => t.id === s)?.name ?? s);
+
+  const rows: Cell[][] = sorted.map((c) => [formatClock(clockOf(c)), label(c.state)]);
+  return {
+    name: 'Possession',
+    header: ['Match clock', 'Possession'],
     rows,
   };
 }

@@ -37,6 +37,13 @@
     </span>
     <span class="dim hint">{draftHint(draft)}</span>
     {#if draft.phase === 'awaitPassOutcome'}
+      <button
+        class="intercepted"
+        onclick={() => session.dispatch({ kind: 'passIntercepted' })}
+        title="Mark intercepted without naming who"
+      >
+        ⚡ Intercepted
+      </button>
       <button class="out" onclick={() => session.dispatch({ kind: 'passOut' })}>
         ⤫ Out of bounds
       </button>
@@ -82,6 +89,17 @@
 
   .out:hover {
     background: var(--bad);
+    color: #0b1420;
+  }
+
+  .intercepted {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .intercepted:hover {
+    background: var(--accent);
     color: #0b1420;
   }
 </style>

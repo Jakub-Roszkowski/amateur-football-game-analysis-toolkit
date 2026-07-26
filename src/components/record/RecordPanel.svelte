@@ -2,7 +2,10 @@
   import { attackDirOf, type Point } from '../../lib/types';
   import { session } from '../../lib/state/session.svelte';
   import { videoCtl } from '../../lib/state/videoctl.svelte';
-  import { resolveKey } from '../../lib/input/keymap';
+  import { resolveKey, keyLabel, mouseCode, RESERVED_MOUSE_BUTTONS, type KeyTarget } from '../../lib/input/keymap';
+  import { activeRoster } from '../../lib/recorder/lineup';
+  import { matchClock } from '../../lib/video/playlist';
+  import { nextPlaybackRate } from '../../lib/video/rate';
   import VideoPlayer from './VideoPlayer.svelte';
   import PitchView from './PitchView.svelte';
   import SquadPanel from './SquadPanel.svelte';
@@ -12,6 +15,7 @@
   import ShotContextModal from './ShotContextModal.svelte';
   import EventTimeline from './EventTimeline.svelte';
   import EventEditDialog from './EventEditDialog.svelte';
+  import SquadChangesModal from './SquadChangesModal.svelte';
   import StatsView from '../stats/StatsView.svelte';
 
   const project = $derived(session.project!);
@@ -29,6 +33,27 @@
   const rightTeam = $derived(
     leftTeam.id === 'home' ? project.teams[1] : project.teams[0],
   );
+
+  // Current match clock, used to work out who's on the pitch right now.
+  const clock = $derived(
+    session.currentVideoId
+      ? matchClock(project.videos, session.currentVideoId, videoCtl.currentTime)
+      : 0,
+  );
+  const leftActive = $derived(activeRoster(leftTeam, project.squadChanges, project.videos, clock));
+  const rightActive = $derived(activeRoster(rightTeam, project.squadChanges, project.videos, clock));
+
+  const possessionBar = $derived.by(() => {
+    const p = session.possession;
+    if (p === 'home' || p === 'away') {
+      const t = project.teams.find((x) => x.id === p)!;
+      return { label: `${t.name} possession`, bg: t.color, fg: '#0b1420' };
+    }
+    if (p === 'out') {
+      return { label: 'Ball out of play', bg: 'var(--bg-raised)', fg: 'var(--text)' };
+    }
+    return { label: 'Possession not recorded yet', bg: 'var(--bg-panel)', fg: 'var(--text-dim)' };
+  });
 
   // The timeline's filter also drives the pitch overlay. 'last' shows the
   // most recently recorded event even if it belongs to another period; the
@@ -58,6 +83,13 @@
     hoverExpand = pitchShown ? frac > 0.6 : frac > 0.8;
   }
 
+  /** Scroll over the video/pitch stage to change playback speed — up = faster. */
+  function onStageWheel(e: WheelEvent) {
+    if (!videoCtl.adapter) return;
+    e.preventDefault();
+    videoCtl.setRate(nextPlaybackRate(videoCtl.rate, e.deltaY < 0 ? 1 : -1));
+  }
+
   const draftPoint = $derived(session.draft.start ?? null);
   const draftColor = $derived(
     (session.draft.teamId
@@ -74,6 +106,29 @@
       el.tagName === 'SELECT' ||
       el.isContentEditable
     );
+  }
+
+  /** True while a modal/overlay owns input focus — hotkeys (keyboard or
+   * mouse) shouldn't resolve underneath it. */
+  function hotkeysBlocked(): boolean {
+    return (
+      session.screen !== 'record' ||
+      helpOpen ||
+      session.view === 'stats' ||
+      !!session.editingEvent ||
+      session.eventsBrowserOpen ||
+      !!session.squadChangeTeamId
+    );
+  }
+
+  function dispatchTarget(target: KeyTarget): void {
+    if (target.kind === 'player') {
+      session.dispatch({ kind: 'player', teamId: target.teamId, playerId: target.playerId });
+    } else if (target.kind === 'possession') {
+      session.setPossession(target.state);
+    } else {
+      session.dispatch({ kind: 'action', action: target.action });
+    }
   }
 
   function onKeydown(e: KeyboardEvent) {
@@ -96,6 +151,10 @@
       if (e.code === 'Escape') session.eventsBrowserOpen = false;
       return;
     }
+    if (session.squadChangeTeamId) {
+      if (e.code === 'Escape') session.squadChangeTeamId = null;
+      return;
+    }
 
     if (e.code === 'Escape') {
       session.cancelDraft();
@@ -109,7 +168,7 @@
     if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
       e.preventDefault();
       const dir = e.code === 'ArrowLeft' ? -1 : 1;
-      if (e.shiftKey) videoCtl.stepSeconds(dir * 5);
+      if (e.shiftKey) videoCtl.stepSeconds(dir * (project.playbackSettings.arrowStepSeconds || 1));
       else videoCtl.stepFrames(dir);
       return;
     }
@@ -133,11 +192,23 @@
     const target = resolveKey(session.keymap, e);
     if (!target) return;
     e.preventDefault();
-    if (target.kind === 'player') {
-      session.dispatch({ kind: 'player', teamId: target.teamId, playerId: target.playerId });
-    } else {
-      session.dispatch({ kind: 'action', action: target.action });
-    }
+    dispatchTarget(target);
+  }
+
+  /**
+   * Mouse buttons as an alternative bind set, alongside keyboard keys — left
+   * and right stay reserved for pitch clicks (successful/unsuccessful), so
+   * only middle-click and the side buttons ever resolve here.
+   */
+  function onMousedown(e: MouseEvent) {
+    if (RESERVED_MOUSE_BUTTONS.has(e.button)) return;
+    if (hotkeysBlocked()) return;
+    if (isTypingTarget(e.target)) return;
+
+    const target = resolveKey(session.keymap, { code: mouseCode(e.button), shiftKey: e.shiftKey });
+    if (!target) return;
+    e.preventDefault();
+    dispatchTarget(target);
   }
 
   function onPitchClick(point: Point, successful: boolean) {
@@ -166,12 +237,15 @@
   }
 </script>
 
-<svelte:window onkeydown={onKeydown} />
+<svelte:window onkeydown={onKeydown} onmousedown={onMousedown} />
 
 {#if session.view === 'stats'}
   <StatsView />
 {:else}
   <div class="layout">
+    <div class="possession-bar" style="background: {possessionBar.bg}; color: {possessionBar.fg}">
+      {possessionBar.label}
+    </div>
     <header class="row">
       <button onclick={backToProjects} title="Save & back to project list">☰</button>
       <b>{project.name}</b>
@@ -189,7 +263,11 @@
 
     <div class="columns">
       <aside class="cell lt">
-        <SquadPanel team={leftTeam} attack={currentVideo ? attackDirOf(currentVideo, leftTeam.id) : null} />
+        <SquadPanel
+          team={leftTeam}
+          attack={currentVideo ? attackDirOf(currentVideo, leftTeam.id) : null}
+          activeIds={leftActive}
+        />
       </aside>
 
       <div class="cell lb">
@@ -201,6 +279,7 @@
           class="stage"
           onmousemove={onStageMove}
           onmouseleave={() => (hoverExpand = false)}
+          onwheel={onStageWheel}
           role="presentation"
         >
           <div class="video-area">
@@ -224,7 +303,11 @@
       </main>
 
       <aside class="cell rt">
-        <SquadPanel team={rightTeam} attack={currentVideo ? attackDirOf(currentVideo, rightTeam.id) : null} />
+        <SquadPanel
+          team={rightTeam}
+          attack={currentVideo ? attackDirOf(currentVideo, rightTeam.id) : null}
+          activeIds={rightActive}
+        />
         <ActionPanel />
       </aside>
     </div>
@@ -243,6 +326,13 @@
   <EventEditDialog />
 {/if}
 
+{#if session.squadChangeTeamId}
+  <SquadChangesModal
+    teamId={session.squadChangeTeamId}
+    onclose={() => (session.squadChangeTeamId = null)}
+  />
+{/if}
+
 {#if helpOpen}
   <div class="modal-backdrop" onclick={() => (helpOpen = false)} role="presentation">
     <div class="modal">
@@ -251,14 +341,30 @@
         <tbody>
           <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
           <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Step one frame</td></tr>
-          <tr><td><kbd>⇧</kbd>+<kbd>←</kbd>/<kbd>→</kbd></td><td>Jump 5 seconds</td></tr>
+          <tr>
+            <td><kbd>⇧</kbd>+<kbd>←</kbd>/<kbd>→</kbd></td>
+            <td>Jump {project.playbackSettings.arrowStepSeconds}s (Setup → Playback settings)</td>
+          </tr>
+          <tr><td>Wheel over video</td><td>Playback speed — up faster, down slower</td></tr>
           <tr><td><kbd>1</kbd>–<kbd>0</kbd> <kbd>U</kbd>…<kbd>M</kbd></td><td>Select player (team 1)</td></tr>
           <tr><td><kbd>⇧</kbd> + player key</td><td>Select player (team 2)</td></tr>
           <tr><td><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd>…</td><td>Select action</td></tr>
+          <tr>
+            <td>MMB / M4 / M5</td>
+            <td>Any player/action/possession key can also be bound to a mouse button (Setup) — left/right stay pitch-only</td>
+          </tr>
           <tr><td>LMB on pitch</td><td>Place event — successful</td></tr>
           <tr><td>RMB on pitch</td><td>Place event — unsuccessful</td></tr>
           <tr><td><kbd>Esc</kbd></td><td>Cancel current event draft</td></tr>
           <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>⇧</kbd>+<kbd>Z</kbd></td><td>Undo / redo event</td></tr>
+          <tr>
+            <td>
+              <kbd>{keyLabel(project.possessionBindings.home)}</kbd>
+              <kbd>{keyLabel(project.possessionBindings.away)}</kbd>
+              <kbd>{keyLabel(project.possessionBindings.out)}</kbd>
+            </td>
+            <td>Possession: {project.teams[0].name} / {project.teams[1].name} / out of play</td>
+          </tr>
           <tr><td><kbd>?</kbd></td><td>This help</td></tr>
         </tbody>
       </table>
@@ -277,6 +383,15 @@
 
   header {
     gap: 8px;
+  }
+
+  .possession-bar {
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 5px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
   }
 
   .grow {

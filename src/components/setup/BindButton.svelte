@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { KeyBind } from '../../lib/types';
-  import { bindLabel, RESERVED_CODES } from '../../lib/input/keymap';
+  import { bindLabel, mouseCode, RESERVED_CODES, RESERVED_MOUSE_BUTTONS } from '../../lib/input/keymap';
 
   interface Props {
     bind: KeyBind;
@@ -31,15 +31,29 @@
     arming = false;
     btn.blur();
   }
+
+  function onMousedown(e: MouseEvent) {
+    if (!arming) return; // lets the click that opened arming mode itself through
+    if (RESERVED_MOUSE_BUTTONS.has(e.button)) return; // left/right stay pitch-only; keep waiting
+    e.preventDefault();
+    e.stopPropagation();
+    onchange({ code: mouseCode(e.button), shift: allowShift && e.shiftKey });
+    arming = false;
+    btn.blur();
+  }
+
+  function onContextMenu(e: MouseEvent) {
+    if (arming) e.preventDefault(); // right-click isn't bindable; just swallow the menu
+  }
 </script>
 
-<svelte:window onkeydown={onKeydown} />
+<svelte:window onkeydown={onKeydown} onmousedown={onMousedown} oncontextmenu={onContextMenu} />
 
 <button
   bind:this={btn}
   class:arming
   class:conflict
-  title={arming ? 'Press a key (Esc to cancel)' : 'Click, then press the new key'}
+  title={arming ? 'Press a key or mouse button (Esc to cancel)' : 'Click, then press the new key or mouse button'}
   onclick={() => (arming = !arming)}
 >
   {#if arming}…{:else}<kbd>{bindLabel(allowShift ? bind : { ...bind, shift: false })}</kbd>{/if}

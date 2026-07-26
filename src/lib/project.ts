@@ -1,5 +1,6 @@
 import type { Player, Project, TeamId, VideoRef } from './types';
-import { DEFAULT_ACTION_BINDINGS, defaultPlayerBind } from './input/keymap';
+import { DEFAULT_PLAYBACK_SETTINGS } from './types';
+import { DEFAULT_ACTION_BINDINGS, DEFAULT_POSSESSION_BINDINGS, defaultPlayerBind } from './input/keymap';
 import { youTubeWatchUrl } from './video/youtube';
 
 export function createProject(): Project {
@@ -10,10 +11,14 @@ export function createProject(): Project {
     pitch: { length: 105, width: 68 },
     videos: [],
     teams: [
-      { id: 'home', name: 'Home', color: '#4da3ff', players: [] },
-      { id: 'away', name: 'Away', color: '#ff5d5d', players: [] },
+      { id: 'home', name: 'Home', color: '#4da3ff', players: [], startingXI: [], anonymous: false },
+      { id: 'away', name: 'Away', color: '#ff5d5d', players: [], startingXI: [], anonymous: false },
     ],
     actionBindings: { ...DEFAULT_ACTION_BINDINGS },
+    squadChanges: [],
+    possessionBindings: { ...DEFAULT_POSSESSION_BINDINGS },
+    possessionChanges: [],
+    playbackSettings: { ...DEFAULT_PLAYBACK_SETTINGS },
   };
 }
 
@@ -22,6 +27,7 @@ export function createPlayer(teamId: TeamId, index: number): Player {
     id: crypto.randomUUID(),
     name: '',
     number: null,
+    position: null,
     bind: defaultPlayerBind(teamId, index) ?? { code: 'F24', shift: false },
   };
 }

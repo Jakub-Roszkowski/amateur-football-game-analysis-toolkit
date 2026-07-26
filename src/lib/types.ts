@@ -28,10 +28,15 @@ export interface KeyBind {
   shift: boolean;
 }
 
+/** Tactical role, shown alongside the shirt number. */
+export const POSITIONS = ['GK', 'RB', 'CB', 'LB', 'CDM', 'CM', 'CAM', 'RW', 'LW', 'ST'] as const;
+export type Position = (typeof POSITIONS)[number];
+
 export interface Player {
   id: string;
   name: string;
   number: number | null;
+  position: Position | null;
   bind: KeyBind;
 }
 
@@ -40,6 +45,52 @@ export interface Team {
   name: string;
   color: string;
   players: Player[];
+  /** Player ids on the pitch at kickoff (match clock 0). Locking (see
+   * recorder/lineup.ts) only engages once this has exactly 11 entries. */
+  startingXI: string[];
+  /**
+   * No individual players are tracked for this team — a single shared
+   * shortcut (`players[0]`) tags everything for it, and mandatory
+   * second-player prompts (fouls, duels, saves) auto-attribute to that
+   * player instead of asking. Existing roster entries beyond the first
+   * aren't deleted when this is turned on, just not individually taggable.
+   */
+  anonymous: boolean;
+}
+
+/** The players actually selectable for tagging right now — the full roster,
+ * or just the one shared slot when the team is `anonymous`. */
+export function visibleRoster(team: Team): Player[] {
+  return team.anonymous ? team.players.slice(0, 1) : team.players;
+}
+
+export type SquadChangeType = 'substitution' | 'positionSwap';
+
+/** A mid-match change to who's on the pitch, or who plays where. */
+export interface SquadChange {
+  id: string;
+  teamId: TeamId;
+  type: SquadChangeType;
+  videoId: string;
+  videoTime: number;
+  /** substitution: bench player replaces an on-pitch player 1:1. */
+  playerOutId?: string;
+  playerInId?: string;
+  /** positionSwap: two on-pitch players trade roles. */
+  playerAId?: string;
+  playerBId?: string;
+}
+
+/** Who has the ball, or 'out' while it's out of play. */
+export type PossessionState = TeamId | 'out';
+
+/** A timestamped change of possession — the state holds from this moment
+ * until the next entry (chronologically, by match clock). */
+export interface PossessionChange {
+  id: string;
+  state: PossessionState;
+  videoId: string;
+  videoTime: number;
 }
 
 export type AttackDir = 'ltr' | 'rtl';
@@ -72,7 +123,24 @@ export interface Project {
   teams: [Team, Team];
   /** Action -> key code (actions never use shift). */
   actionBindings: Record<BindableAction, string>;
+  /** Mid-match substitutions and on-pitch position swaps, both teams. */
+  squadChanges: SquadChange[];
+  /** Possession -> key code — a separate bind set from players/actions. */
+  possessionBindings: Record<PossessionState, string>;
+  /** Chronological log of who had the ball (see PossessionState). */
+  possessionChanges: PossessionChange[];
+  playbackSettings: PlaybackSettings;
 }
+
+/** Tunable transport behavior — not physical keybinds, but related settings. */
+export interface PlaybackSettings {
+  /** Seconds Shift+Arrow jumps. Plain Arrow always steps one frame. */
+  arrowStepSeconds: number;
+}
+
+export const DEFAULT_PLAYBACK_SETTINGS: PlaybackSettings = {
+  arrowStepSeconds: 1,
+};
 
 /** Freeze frame captured while recording a shot, used for the xG model. */
 export interface ShotContext {

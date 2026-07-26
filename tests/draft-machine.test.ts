@@ -144,6 +144,33 @@ describe('draft machine', () => {
     expect(done.commit?.secondPlayerId).toBeUndefined();
   });
 
+  it('failed pass: the "intercepted" button marks it intercepted without naming a player', () => {
+    const mid = run([homePlayer(), { kind: 'action', action: 'pass' }, click(false)]);
+    const afterEnd = reduceDraft(mid.state, {
+      kind: 'pitchClick',
+      point: { x: 70, y: 40 },
+      successful: false,
+      videoId: 'v1',
+      videoTime: 125,
+    });
+
+    const done = reduceDraft(afterEnd.state, { kind: 'passIntercepted' });
+    expect(done.commit).toMatchObject({
+      type: 'pass',
+      successful: false,
+      passOutcome: 'intercepted',
+    });
+    expect(done.commit?.secondPlayerId).toBeUndefined();
+    // Retains player/action selection like every other commit path.
+    expect(done.state).toEqual({ phase: 'building', teamId: 'home', playerId: 'h1', action: 'pass' });
+  });
+
+  it('passIntercepted outside a failed pass is rejected', () => {
+    const r = run([homePlayer(), { kind: 'action', action: 'shot' }, { kind: 'passIntercepted' }]);
+    expect(r.commit).toBeUndefined();
+    expect(r.error).toMatch(/no failed pass/i);
+  });
+
   it('dribble: behaves like a ground duel (defender key commits)', () => {
     const mid = run([homePlayer(), { kind: 'action', action: 'dribble' }, click(true)]);
     expect(mid.state.phase).toBe('awaitSecondPlayer');
