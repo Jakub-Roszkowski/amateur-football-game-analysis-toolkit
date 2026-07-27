@@ -8,6 +8,7 @@ export type ActionType =
   | 'groundDuel'
   | 'aerialDuel'
   | 'dribble' // explicit take-on: attacker vs defender, like a ground duel
+  | 'pressingTrap' // a player triggers the press; successful = forced an error (not necessarily this player's own recovery — that's a separate tackle/interception)
   | 'clearance'
   | 'interception' // legacy only — no longer recordable; derived from failed passes
   | 'save'

@@ -49,6 +49,9 @@ export interface PlayerStats {
   tackles: Ratio;
   /** Aerial duels, both roles combined. */
   aerials: Ratio;
+  /** Pressing traps triggered: forced an error vs got bypassed (success
+   * doesn't imply this player personally recovered the ball). */
+  pressingTraps: Ratio;
   interceptions: number;
   clearances: number;
   /** Manual save events + saves derived from on-target saved shots. */
@@ -87,6 +90,7 @@ function emptyPlayerStats(playerId: string, teamId: TeamId): PlayerStats {
     dribbles: { att: 0, won: 0 },
     tackles: { att: 0, won: 0 },
     aerials: { att: 0, won: 0 },
+    pressingTraps: { att: 0, won: 0 },
     interceptions: 0,
     clearances: 0,
     saves: 0,
@@ -216,6 +220,10 @@ export function aggregate(
       case 'turnover':
         primary.turnovers++;
         break;
+      case 'pressingTrap':
+        primary.pressingTraps.att++;
+        if (e.successful) primary.pressingTraps.won++;
+        break;
       case 'aerialDuel':
         primary.aerials.att++;
         if (e.successful) primary.aerials.won++;
@@ -277,6 +285,7 @@ function sumTeam(teamId: TeamId, perPlayer: Map<string, PlayerStats>): TeamStats
     addRatio(t.dribbles, s.dribbles);
     addRatio(t.tackles, s.tackles);
     addRatio(t.aerials, s.aerials);
+    addRatio(t.pressingTraps, s.pressingTraps);
     t.interceptions += s.interceptions;
     t.clearances += s.clearances;
     t.saves += s.saves;

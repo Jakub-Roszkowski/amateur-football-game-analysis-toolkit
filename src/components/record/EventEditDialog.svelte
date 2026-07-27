@@ -1,9 +1,9 @@
 <script lang="ts">
-  import type { MatchEvent, Point, ShotTarget } from '../../lib/types';
+  import type { ActionType, MatchEvent, Point, ShotTarget, TeamId } from '../../lib/types';
   import { isPassLike, otherTeam } from '../../lib/types';
   import { isOnTarget } from '../../lib/geometry/goal';
   import { session } from '../../lib/state/session.svelte';
-  import { ACTION_DEFS, actionLabel, actionSuccessHint, actionFailHint } from '../../lib/recorder/action-defs';
+  import { ACTION_DEFS, ACTION_ORDER, actionLabel, actionSuccessHint, actionFailHint } from '../../lib/recorder/action-defs';
   import GoalMouth from './GoalMouth.svelte';
   import PitchView from './PitchView.svelte';
   import { t } from '../../lib/i18n/translations';
@@ -19,8 +19,9 @@
   let secondPlayerId = $state('');
   let successful = $state(true);
   let isKeyPass = $state(false);
-  let isDribble = $state(false);
   let seriousMistake = $state(false);
+  let selectedType = $state<ActionType>('pass');
+  let teamId = $state<TeamId>('home');
   let shotTarget = $state<ShotTarget | null>(null);
   let passStart = $state<Point | null>(null);
   let passEnd = $state<Point | null>(null);
@@ -39,8 +40,9 @@
         : '';
     successful = ev.successful;
     isKeyPass = ev.type === 'keyPass';
-    isDribble = ev.type === 'dribble';
     seriousMistake = !!ev.seriousMistake;
+    selectedType = ev.type;
+    teamId = ev.teamId;
     shotTarget = ev.shotTarget ?? null;
     passStart = ev.start ? { ...ev.start } : null;
     passEnd = ev.end ? { ...ev.end } : null;
@@ -57,14 +59,46 @@
     if ('blocked' in target || 'miss' in target || !isOnTarget(target.gx, target.gy)) successful = false;
   }
 
-  const isPass = $derived(isPassLike(ev.type));
+  const isPass = $derived(isPassLike(selectedType));
   const canBeMistake = $derived(
-    (isPassLike(ev.type) ||
-      ev.type === 'groundDuel' ||
-      ev.type === 'aerialDuel' ||
-      ev.type === 'dribble') &&
+    (isPassLike(selectedType) ||
+      selectedType === 'groundDuel' ||
+      selectedType === 'aerialDuel' ||
+      selectedType === 'dribble') &&
       !successful,
   );
+
+  /**
+   * Other action types with the exact same shape (finish mode, whether a
+   * second player is needed) as the one being edited — safe to retype into
+   * without touching any fields beyond `type` itself. Shot is deliberately
+   * excluded (goal modal + freeze frame fields make it a special case); pass
+   * <-> keyPass already has its own checkbox below.
+   */
+  const retypeOptions = $derived(
+    ACTION_DEFS[selectedType].finish === 'goalModal' || isPassLike(selectedType)
+      ? []
+      : ACTION_ORDER.filter((a) => ACTION_DEFS[a].finish === ACTION_DEFS[selectedType].finish),
+  );
+
+  /** Swapping sides only makes sense when the second player is on the other
+   * team and mandatory — duels and fouls, not shots or same-team pairs. */
+  const canSwapSides = $derived(
+    ACTION_DEFS[selectedType].secondPlayer === 'required' &&
+      ACTION_DEFS[selectedType].secondPlayerTeam === 'other',
+  );
+
+  function swapSides() {
+    const oldPlayer = playerId;
+    const oldSecond = secondPlayerId;
+    teamId = otherTeam(teamId);
+    playerId = oldSecond;
+    secondPlayerId = oldPlayer;
+    // For duels/dribbles "successful" means the primary player won — swapping
+    // who's primary must flip it to keep describing the same real outcome.
+    // A foul's outcome field is unused by stats either way, so leave it.
+    if (selectedType !== 'foul') successful = !successful;
+  }
 
   function onLineClick(point: Point) {
     if (movePoint === 'start') passStart = point;
@@ -116,13 +150,13 @@
     return [{ ...snap, start: passStart, end: passEnd ?? undefined, successful }];
   });
 
-  const primaryTeam = $derived(project.teams.find((tm) => tm.id === ev.teamId)!);
-  const def = $derived(ACTION_DEFS[ev.type]);
-  const failedPass = $derived(isPassLike(ev.type) && !successful);
+  const primaryTeam = $derived(project.teams.find((tm) => tm.id === teamId)!);
+  const def = $derived(ACTION_DEFS[selectedType]);
+  const failedPass = $derived(isPassLike(selectedType) && !successful);
   // Failed passes pair with the interceptor (opponent); everything else
   // follows the action definition.
   const secondTeamId = $derived(
-    failedPass || def.secondPlayerTeam === 'other' ? otherTeam(ev.teamId) : ev.teamId,
+    failedPass || def.secondPlayerTeam === 'other' ? otherTeam(teamId) : teamId,
   );
   const secondTeam = $derived(project.teams.find((tm) => tm.id === secondTeamId)!);
 
@@ -130,13 +164,12 @@
     const before = $state.snapshot(ev) as MatchEvent;
     const after: MatchEvent = {
       ...before,
+      type: selectedType,
+      teamId,
       playerId,
       secondPlayerId: secondPlayerId && secondPlayerId !== INTERCEPTED_UNKNOWN ? secondPlayerId : undefined,
       successful,
     };
-    if (after.type === 'groundDuel' || after.type === 'dribble') {
-      after.type = isDribble ? 'dribble' : 'groundDuel';
-    }
     if (isPassLike(after.type)) {
       after.type = isKeyPass ? 'keyPass' : 'pass';
       if (after.successful) delete after.passOutcome;
@@ -173,9 +206,18 @@
 
 <div class="modal-backdrop">
   <div class="modal">
-    <h2>{t('record.eventEdit.heading', { label: actionLabel(ev.type) })}</h2>
+    <h2>{t('record.eventEdit.heading', { label: actionLabel(selectedType) })}</h2>
 
     <div class="grid">
+      {#if retypeOptions.length > 1}
+        <label for="ee-type">{t('record.eventEdit.typeLabel')}</label>
+        <select id="ee-type" bind:value={selectedType}>
+          {#each retypeOptions as a (a)}
+            <option value={a}>{actionLabel(a)}</option>
+          {/each}
+        </select>
+      {/if}
+
       <label for="ee-player">{t('record.eventEdit.player', { team: primaryTeam.name })}</label>
       <select id="ee-player" bind:value={playerId}>
         {#each primaryTeam.players as p (p.id)}
@@ -202,12 +244,11 @@
         </select>
       {/if}
 
-      {#if ev.type === 'groundDuel' || ev.type === 'dribble'}
-        <label for="ee-dribble">{t('record.eventEdit.dribbleLabel')}</label>
-        <label class="check" for="ee-dribble">
-          <input id="ee-dribble" type="checkbox" bind:checked={isDribble} />
-          {t('record.eventEdit.dribbleHint')}
-        </label>
+      {#if canSwapSides}
+        <span></span>
+        <button onclick={swapSides} title={t('record.eventEdit.swapSidesHint')} style="justify-self: start">
+          ⇄ {t('record.eventEdit.swapSidesBtn')}
+        </button>
       {/if}
 
       {#if isPass}
@@ -221,8 +262,8 @@
       {#if !def.neutralOutcome}
         <label for="ee-success">{t('record.eventEdit.outcomeLabel')}</label>
         <select id="ee-success" bind:value={successful}>
-          <option value={true}>{t('record.eventEdit.successfulOption', { hint: actionSuccessHint(ev.type) })}</option>
-          <option value={false}>{t('record.eventEdit.unsuccessfulOption', { hint: actionFailHint(ev.type) })}</option>
+          <option value={true}>{t('record.eventEdit.successfulOption', { hint: actionSuccessHint(selectedType) })}</option>
+          <option value={false}>{t('record.eventEdit.unsuccessfulOption', { hint: actionFailHint(selectedType) })}</option>
         </select>
       {/if}
 

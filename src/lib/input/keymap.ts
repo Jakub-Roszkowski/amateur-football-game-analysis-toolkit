@@ -17,6 +17,7 @@ export const DEFAULT_ACTION_BINDINGS: Record<BindableAction, string> = {
   groundDuel: 'KeyR',
   aerialDuel: 'KeyT',
   dribble: 'KeyG',
+  pressingTrap: 'KeyY',
   clearance: 'KeyA',
   save: 'KeyD',
   foul: 'KeyF',

@@ -40,6 +40,7 @@ export function playersTable(project: Project, events: MatchEvent[]): Table {
         s.dribbles.att, s.dribbles.won, pctNum(s.dribbles),
         s.tackles.att, s.tackles.won, pctNum(s.tackles),
         s.aerials.att, s.aerials.won, pctNum(s.aerials),
+        s.pressingTraps.att, s.pressingTraps.won, pctNum(s.pressingTraps),
         s.interceptions, s.clearances, s.saves, s.blocks, s.turnovers, s.mistakes,
         s.foulsCommitted, s.foulsSuffered, s.offsides,
       ]);
@@ -60,6 +61,7 @@ export function playersTable(project: Project, events: MatchEvent[]): Table {
       'Dribbles', 'Dribbles won', 'Dribble %',
       'Tackles', 'Tackles won', 'Tackle %',
       'Aerial duels', 'Aerials won', 'Aerial %',
+      'Pressing traps', 'Pressing traps won', 'Pressing trap %',
       'Interceptions', 'Clearances', 'Saves', 'Blocks', 'Turnovers', 'Serious mistakes',
       'Fouls committed', 'Fouls suffered', 'Offsides',
     ],
@@ -87,6 +89,7 @@ export function teamsTable(project: Project, events: MatchEvent[]): Table {
       s.dribbles.att, s.dribbles.won,
       s.tackles.att, s.tackles.won,
       s.aerials.att, s.aerials.won,
+      s.pressingTraps.att, s.pressingTraps.won,
       s.interceptions, s.clearances, s.saves, s.blocks, s.turnovers, s.mistakes,
       s.foulsCommitted, s.offsides,
     ];
@@ -106,6 +109,7 @@ export function teamsTable(project: Project, events: MatchEvent[]): Table {
       'Dribbles', 'Dribbles won',
       'Tackles', 'Tackles won',
       'Aerial duels', 'Aerials won',
+      'Pressing traps', 'Pressing traps won',
       'Interceptions', 'Clearances', 'Saves', 'Blocks', 'Turnovers', 'Serious mistakes',
       'Fouls', 'Offsides',
     ],

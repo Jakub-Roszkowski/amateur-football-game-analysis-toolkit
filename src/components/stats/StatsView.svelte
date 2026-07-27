@@ -181,6 +181,7 @@
               <th title={t('stats.table.dribblesTitle')}>{t('stats.table.dribbles')}</th>
               <th title={t('stats.table.tacklesTitle')}>{t('stats.table.tackles')}</th>
               <th title={t('stats.table.aerialsTitle')}>{t('stats.table.aerials')}</th>
+              <th title={t('stats.table.pressTitle')}>{t('stats.table.press')}</th>
               <th>{t('stats.table.int')}</th>
               <th>{t('stats.table.clr')}</th>
               <th>{t('stats.table.saves')}</th>
@@ -211,6 +212,7 @@
                 <td>{r.s.dribbles.won}/{r.s.dribbles.att}</td>
                 <td>{r.s.tackles.won}/{r.s.tackles.att}</td>
                 <td>{r.s.aerials.won}/{r.s.aerials.att}</td>
+                <td>{r.s.pressingTraps.won}/{r.s.pressingTraps.att}</td>
                 <td>{r.s.interceptions}</td>
                 <td>{r.s.clearances}</td>
                 <td>{r.s.saves}</td>
@@ -239,6 +241,7 @@
               <td>{total.dribbles.won}/{total.dribbles.att}</td>
               <td>{total.tackles.won}/{total.tackles.att}</td>
               <td>{total.aerials.won}/{total.aerials.att}</td>
+              <td>{total.pressingTraps.won}/{total.pressingTraps.att}</td>
               <td>{total.interceptions}</td>
               <td>{total.clearances}</td>
               <td>{total.saves}</td>

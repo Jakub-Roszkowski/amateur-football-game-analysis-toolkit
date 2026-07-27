@@ -78,6 +78,17 @@ export const ACTION_DEFS: Record<ActionType, ActionDef> = {
     successHint: 'beat the defender',
     failHint: 'tackled (turnover)',
   },
+  pressingTrap: {
+    label: 'Pressing trap',
+    finish: 'none',
+    secondPlayer: 'none',
+    secondPlayerTeam: 'same',
+    // Success means the coordinated press forced an error somewhere in the
+    // sequence — not necessarily that this specific player won the ball
+    // (that's a separate tackle/interception event, logged on its own).
+    successHint: 'forced an error',
+    failHint: 'bypassed',
+  },
   clearance: {
     label: 'Clearance',
     finish: 'none',
@@ -125,7 +136,7 @@ export const ACTION_DEFS: Record<ActionType, ActionDef> = {
 
 export const ACTION_ORDER: BindableAction[] = [
   'shot', 'pass', 'keyPass', 'offside', 'groundDuel', 'aerialDuel', 'dribble',
-  'clearance', 'save', 'foul', 'turnover',
+  'pressingTrap', 'clearance', 'save', 'foul', 'turnover',
 ];
 
 /**
@@ -142,6 +153,7 @@ const ACTION_LABEL_KEY: Record<ActionType, TranslationKey> = {
   groundDuel: 'action.groundDuel.label',
   aerialDuel: 'action.aerialDuel.label',
   dribble: 'action.dribble.label',
+  pressingTrap: 'action.pressingTrap.label',
   clearance: 'action.clearance.label',
   interception: 'action.interception.label',
   save: 'action.save.label',
@@ -157,6 +169,7 @@ const ACTION_SUCCESS_HINT_KEY: Record<ActionType, TranslationKey> = {
   groundDuel: 'action.groundDuel.success',
   aerialDuel: 'action.aerialDuel.success',
   dribble: 'action.dribble.success',
+  pressingTrap: 'action.pressingTrap.success',
   clearance: 'action.clearance.success',
   interception: 'action.interception.success',
   save: 'action.save.success',
@@ -172,6 +185,7 @@ const ACTION_FAIL_HINT_KEY: Record<ActionType, TranslationKey> = {
   groundDuel: 'action.groundDuel.fail',
   aerialDuel: 'action.aerialDuel.fail',
   dribble: 'action.dribble.fail',
+  pressingTrap: 'action.pressingTrap.fail',
   clearance: 'action.clearance.fail',
   interception: 'action.interception.fail',
   save: 'action.save.fail',

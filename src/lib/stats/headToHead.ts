@@ -22,6 +22,7 @@ export const OUTFIELD_METRICS: RadarMetric[] = [
   { key: 'groundDuels', labelKey: 'stats.metric.groundDuels', value: (s) => s.groundDuels.won },
   { key: 'dribbles', labelKey: 'stats.metric.dribbles', value: (s) => s.dribbles.won },
   { key: 'tackles', labelKey: 'stats.metric.tackles', value: (s) => s.tackles.won },
+  { key: 'pressingTraps', labelKey: 'stats.metric.pressingTraps', value: (s) => s.pressingTraps.won },
   { key: 'interceptions', labelKey: 'stats.metric.interceptions', value: (s) => s.interceptions },
   { key: 'clearances', labelKey: 'stats.metric.clearances', value: (s) => s.clearances },
   { key: 'turnovers', labelKey: 'stats.metric.turnovers', value: (s) => s.turnovers },

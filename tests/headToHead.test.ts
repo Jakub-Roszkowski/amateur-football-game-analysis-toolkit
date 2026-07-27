@@ -23,6 +23,7 @@ function stats(partial: Partial<PlayerStats>): PlayerStats {
     dribbles: { att: 0, won: 0 },
     tackles: { att: 0, won: 0 },
     aerials: { att: 0, won: 0 },
+    pressingTraps: { att: 0, won: 0 },
     interceptions: 0,
     clearances: 0,
     saves: 0,

@@ -170,6 +170,19 @@ describe('aggregate', () => {
     expect(agg.perTeam.home.keyPasses).toBe(1);
   });
 
+  it('counts pressing traps as a single-player ratio, no second player involved', () => {
+    const teams = makeTeams();
+    const events = [
+      ev({ type: 'pressingTrap', teamId: 'home', playerId: 'home-0', successful: true }),
+      ev({ type: 'pressingTrap', teamId: 'home', playerId: 'home-0', successful: false }),
+      ev({ type: 'pressingTrap', teamId: 'away', playerId: 'away-0', successful: true }),
+    ];
+    const agg = aggregate(events, teams);
+    expect(agg.perPlayer.get('home-0')!.pressingTraps).toEqual({ att: 2, won: 1 });
+    expect(agg.perPlayer.get('away-0')!.pressingTraps).toEqual({ att: 1, won: 1 });
+    expect(agg.perTeam.home.pressingTraps).toEqual({ att: 2, won: 1 });
+  });
+
   it('keeps team totals correct when a player was removed from the squad', () => {
     const teams = makeTeams();
     const events = [
