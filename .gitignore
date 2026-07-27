@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# dist/ is intentionally tracked (GitHub Pages hosting) — do not ignore it.
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Claude Code local settings (personal, not shared)
+.claude/settings.local.json
+
+# Editor / OS cruft
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+*.log
+
+# Test / coverage output
+coverage/
