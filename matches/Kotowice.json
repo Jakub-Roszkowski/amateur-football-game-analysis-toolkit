@@ -19,8 +19,9 @@
         "order": 2,
         "periodLabel": "2 połowa 27min",
         "kickoffOffset": 0,
-        "duration": 0,
-        "homeAttack": "rtl"
+        "duration": 1654,
+        "homeAttack": "rtl",
+        "gapBeforeSeconds": 480
       },
       {
         "id": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -43,8 +44,9 @@
         "order": 1,
         "periodLabel": "2 połowa 7min",
         "kickoffOffset": 0,
-        "duration": 0,
-        "homeAttack": "rtl"
+        "duration": 410,
+        "homeAttack": "rtl",
+        "gapBeforeSeconds": 180
       }
     ],
     "teams": [
@@ -287,16 +289,38 @@
       "groundDuel": "KeyR",
       "aerialDuel": "KeyT",
       "dribble": "KeyG",
+      "pressingTrap": "KeyY",
       "clearance": "KeyA",
       "save": "KeyD",
       "foul": "KeyF",
       "turnover": "KeyZ"
     },
-    "squadChanges": [],
+    "squadChanges": [
+      {
+        "id": "a800273b-1ce7-41f7-bced-bc0d099419fa",
+        "teamId": "home",
+        "videoId": "6b603fbb-3225-4bca-8d03-fceff9dffeed",
+        "videoTime": 0,
+        "matchClockOverride": 2700,
+        "type": "substitution",
+        "playerOutId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
+        "playerInId": "7f3da331-7335-4c28-9606-025c82c9bdbd"
+      },
+      {
+        "id": "dc5f86fe-5a25-46c9-acd3-baeaa3e94964",
+        "teamId": "home",
+        "videoId": "6b603fbb-3225-4bca-8d03-fceff9dffeed",
+        "videoTime": 0,
+        "matchClockOverride": 2700,
+        "type": "positionSwap",
+        "playerAId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+        "playerBId": "b770ba28-77b4-4a20-a2b2-e6c95085a169"
+      }
+    ],
     "possessionBindings": {
-      "home": "Mouse4",
-      "away": "Mouse3",
-      "out": "Mouse1"
+      "home": "KeyC",
+      "away": "KeyB",
+      "out": "KeyV"
     },
     "possessionChanges": [
       {
@@ -1414,6 +1438,78 @@
         "state": "out",
         "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
         "videoTime": 2707.080518
+      },
+      {
+        "id": "6656fcc5-e321-488d-a406-03396514943a",
+        "state": "away",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 188.178417
+      },
+      {
+        "id": "be82625e-f4b3-4a18-ac65-26c5945dcb18",
+        "state": "out",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 238.98119906484985
+      },
+      {
+        "id": "7c00685e-910b-4dfa-9f7d-d7aa635a3abe",
+        "state": "away",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 239.63211093896484
+      },
+      {
+        "id": "a130a80f-5b22-44d4-917e-2e7401c4ffed",
+        "state": "home",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 238.550791
+      },
+      {
+        "id": "730b2a62-8ec9-40fa-aff7-4121148aaeac",
+        "state": "home",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 241.09309992752074
+      },
+      {
+        "id": "c05cb58f-9ccd-40b6-95eb-d4aeabaf01ad",
+        "state": "out",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 199.340251
+      },
+      {
+        "id": "f11144c3-0b35-4928-8a84-744102534e45",
+        "state": "away",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 211.235768
+      },
+      {
+        "id": "eb917feb-1785-42c8-94e1-1ad9793c3122",
+        "state": "home",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 211.235768
+      },
+      {
+        "id": "cdcb5aa2-c85a-486b-b1d2-a16cbe4e27e8",
+        "state": "away",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 218.458507
+      },
+      {
+        "id": "e334c275-6fff-47ad-8711-e1d93a430826",
+        "state": "home",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 239.090738
+      },
+      {
+        "id": "e7bdcc91-019c-4a02-bc76-5ee7a8b0506a",
+        "state": "home",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 240.6701590640869
+      },
+      {
+        "id": "bef242c4-fe47-4a65-a113-45198f77d0f9",
+        "state": "out",
+        "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+        "videoTime": 252.080753
       }
     ],
     "playbackSettings": {
@@ -1472,6 +1568,23 @@
       "end": {
         "x": 28.717733165571047,
         "y": 4.746952946655455
+      }
+    },
+    {
+      "id": "0218ec0c-3318-43dc-b68f-2f37ee765fa8",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1937.919701,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 28.717733165571047,
+        "y": 25.427088401202553
+      },
+      "end": {
+        "x": 17.169086093551243,
+        "y": 20.05562464677473
       }
     },
     {
@@ -1540,6 +1653,23 @@
       }
     },
     {
+      "id": "03efffb0-d8ab-4206-a07b-0059edae7190",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2559.399427,
+      "teamId": "home",
+      "playerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
+      "successful": true,
+      "start": {
+        "x": 5.620439021531439,
+        "y": 30.52997896790896
+      },
+      "end": {
+        "x": 23.07769622342184,
+        "y": 42.34719922765015
+      }
+    },
+    {
       "id": "04625570-22ce-491b-92cf-89f0c7e3aa24",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -1557,6 +1687,57 @@
         "y": 9.84984351336189
       },
       "passOutcome": "intercepted"
+    },
+    {
+      "id": "04984137-0818-4179-bbd9-7f1bcba74697",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2002.615027087738,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 51.81502730961063,
+        "y": 23.27850289943143
+      },
+      "end": {
+        "x": 74.91232145365024,
+        "y": 35.09572315917262
+      }
+    },
+    {
+      "id": "06e7c62f-ccb4-423e-b92a-cd0b73df052e",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2694.814833,
+      "teamId": "home",
+      "playerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
+      "successful": true,
+      "start": {
+        "x": 36.50635560949138,
+        "y": 6.626965260705191
+      },
+      "end": {
+        "x": 31.940611418227718,
+        "y": 24.08422246259559
+      }
+    },
+    {
+      "id": "0742040c-bf1f-4466-bb61-eafe79cc52a3",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2011.114411,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 52.620746872774816,
+        "y": 34.827149971451206
+      },
+      "end": {
+        "x": 56.91791787631706,
+        "y": 18.981331895889156
+      }
     },
     {
       "id": "07691349-e163-491d-a110-6000c61c4cab",
@@ -1653,6 +1834,23 @@
       }
     },
     {
+      "id": "0a40ee0a-af44-49f9-b384-d8de0c924152",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2273.757887,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 93.98101778186896,
+        "y": 35.36429634689401
+      },
+      "end": {
+        "x": 91.56385909237645,
+        "y": 46.6443702311924
+      }
+    },
+    {
       "id": "0a477cc3-a107-405c-89b8-b8a8467c2938",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -1689,6 +1887,20 @@
       "passOutcome": "intercepted"
     },
     {
+      "id": "0b10ca4f-0197-4907-bc37-0c068c9b561e",
+      "type": "aerialDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1925.7616866666685,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": false,
+      "start": {
+        "x": 7.231878147859788,
+        "y": 37.78145503638652
+      }
+    },
+    {
       "id": "0b1cbeb3-642a-4324-908a-6e9992ac278c",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -1720,6 +1932,20 @@
       "end": {
         "x": 70.07800407466522,
         "y": 17.90703914500361
+      }
+    },
+    {
+      "id": "0c6eb2be-fde3-425d-88ed-e343304ced51",
+      "type": "groundDuel",
+      "videoId": "6b603fbb-3225-4bca-8d03-fceff9dffeed",
+      "videoTime": 180.425577,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 24.579733905193876,
+        "y": 24.549814496511402
       }
     },
     {
@@ -1757,6 +1983,19 @@
         "y": 40.19861372587903
       },
       "passOutcome": "intercepted"
+    },
+    {
+      "id": "0e937272-e5fb-4be5-8cae-79c4332493d7",
+      "type": "pressingTrap",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 1510.090506,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": false,
+      "start": {
+        "x": 61.30107966704378,
+        "y": 1.3395486887360732
+      }
     },
     {
       "id": "10b6bc3a-2d4a-4906-b9c5-600f08aa8d61",
@@ -1854,6 +2093,23 @@
       }
     },
     {
+      "id": "13271906-606c-4dd2-a394-4de6a4c3d713",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2500.640169,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 47.51785630606838,
+        "y": 20.05562464677473
+      },
+      "end": {
+        "x": 62.55795481846627,
+        "y": 10.118416701083277
+      }
+    },
+    {
       "id": "13911f53-8737-43bc-9625-a5fbb679a15b",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -1871,6 +2127,69 @@
       }
     },
     {
+      "id": "139a7554-528b-4379-8784-105606d1a8df",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2079.302735,
+      "teamId": "home",
+      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
+      "successful": true,
+      "start": {
+        "x": 19.04909840760098,
+        "y": 30.798552155630347
+      },
+      "end": {
+        "x": 27.91201360240686,
+        "y": 57.65587092776943
+      }
+    },
+    {
+      "id": "13b36d69-5286-44a4-b676-72de57dc1329",
+      "type": "pressingTrap",
+      "videoId": "6b603fbb-3225-4bca-8d03-fceff9dffeed",
+      "videoTime": 377.157362,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": false,
+      "start": {
+        "x": 56.92736130359327,
+        "y": 4.619837461323925
+      }
+    },
+    {
+      "id": "1530cc9d-68c6-4ba4-9d6b-95025d8d7301",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1882.893232,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": false,
+      "start": {
+        "x": 12.066195526844808,
+        "y": 56.85015136460527
+      }
+    },
+    {
+      "id": "1560aaab-9768-4a10-b87e-c1da75b48d6e",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2331.094585,
+      "teamId": "home",
+      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 52.620746872774816,
+        "y": 57.924444115490815
+      },
+      "end": {
+        "x": 68.73513813605825,
+        "y": 43.42149197853573
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "15e24838-987c-42be-a679-71216017f12d",
       "type": "groundDuel",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -1882,6 +2201,23 @@
       "start": {
         "x": 37.04350198493415,
         "y": 2.8669406326057185
+      }
+    },
+    {
+      "id": "16fda2d5-2ded-4bc1-8d71-4373afb3ba43",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2381.460911,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 26.30057447607851,
+        "y": 26.232807964366714
+      },
+      "end": {
+        "x": 40.26638023759085,
+        "y": 34.55857678372982
       }
     },
     {
@@ -1921,6 +2257,23 @@
       }
     },
     {
+      "id": "1775d236-c26a-4df2-b13a-e22ec085d210",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1940.5731039160767,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 17.43765928127263,
+        "y": 21.398490585381694
+      },
+      "end": {
+        "x": 12.334768714566195,
+        "y": 4.746952946655455
+      }
+    },
+    {
       "id": "19497a36-76f6-484d-8134-733a6c3e5a84",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -1949,6 +2302,23 @@
       "start": {
         "x": 73.30088232732191,
         "y": 27.575673902973676
+      }
+    },
+    {
+      "id": "196a39e1-80d5-4752-be1f-33c7c6e40888",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2195.801019,
+      "teamId": "home",
+      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
+      "successful": true,
+      "start": {
+        "x": 20.66053753392933,
+        "y": 17.90703914500361
+      },
+      "end": {
+        "x": 39.46066067442666,
+        "y": 9.0441239501977
       }
     },
     {
@@ -1999,6 +2369,25 @@
       }
     },
     {
+      "id": "1a0364ea-a7e1-448f-835b-b6494a74f9a9",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2442.676265,
+      "teamId": "home",
+      "playerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 53.426466435939005,
+        "y": 13.07272176601856
+      },
+      "end": {
+        "x": 70.34657726238657,
+        "y": 24.352795650316978
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "1a4d039c-e303-43ae-9369-8fc92389d388",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -2016,6 +2405,59 @@
         "y": 39.39289416271487
       },
       "passOutcome": "intercepted"
+    },
+    {
+      "id": "1a56f5fd-1088-44b9-b9e7-13be231927e9",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2543.314495,
+      "teamId": "home",
+      "playerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
+      "successful": true,
+      "start": {
+        "x": 5.083292646088665,
+        "y": 27.844247090695063
+      },
+      "end": {
+        "x": 17.169086093551243,
+        "y": 11.729855827411626
+      }
+    },
+    {
+      "id": "1a8c1dfa-302d-4970-8768-0a74f8e60524",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2421.059502,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": false,
+      "start": {
+        "x": 40.26638023759085,
+        "y": 63.295907869918636
+      },
+      "end": {
+        "x": 18.780525219879593,
+        "y": 56.85015136460527
+      },
+      "passOutcome": "intercepted"
+    },
+    {
+      "id": "1aa4ba65-dc20-4326-b12d-994722c6c863",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1892.704173,
+      "teamId": "home",
+      "playerId": "3299cbe8-f9f6-4b91-8354-d76065bc3fb8",
+      "successful": true,
+      "start": {
+        "x": 15.557646967222894,
+        "y": 57.924444115490815
+      },
+      "end": {
+        "x": 10.723329588237874,
+        "y": 46.6443702311924
+      }
     },
     {
       "id": "1ace02b1-012d-4b2c-9241-8c71c8ba18ce",
@@ -2083,6 +2525,23 @@
       "end": {
         "x": 39.72923386214805,
         "y": 4.478379758934068
+      }
+    },
+    {
+      "id": "1dc84568-99a2-4e4f-a641-5cfdaef330c1",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2399.412601,
+      "teamId": "home",
+      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": true,
+      "start": {
+        "x": 9.380463649630912,
+        "y": 47.450089794356586
+      },
+      "end": {
+        "x": 8.037597711023949,
+        "y": 31.604271718794536
       }
     },
     {
@@ -2167,6 +2626,23 @@
       },
       "end": {
         "x": 8.843317274188138,
+        "y": 6.626965260705191
+      }
+    },
+    {
+      "id": "21e430f2-a890-496e-8fce-d46c3a477331",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2012.691328,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 56.91791787631706,
+        "y": 18.981331895889156
+      },
+      "end": {
+        "x": 46.98070993062561,
         "y": 6.626965260705191
       }
     },
@@ -2346,6 +2822,23 @@
       }
     },
     {
+      "id": "271f0faf-dce7-4868-9afd-6d00e0f9356d",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2237.770589,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 48.59214905695396,
+        "y": 21.129917397660307
+      },
+      "end": {
+        "x": 29.523452728735208,
+        "y": 39.12432097499348
+      }
+    },
+    {
       "id": "27aff6e7-7ebe-447d-b531-3cb14a246d60",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -2411,6 +2904,25 @@
       }
     },
     {
+      "id": "28c6a6e8-35a4-4404-b598-cec42bd5ff1e",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1974.671937,
+      "teamId": "home",
+      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 10.991902775959261,
+        "y": 11.46128263969024
+      },
+      "end": {
+        "x": 45.637843992018645,
+        "y": 10.924136264247437
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "29327267-f763-40fa-832b-2385a3009c83",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -2463,6 +2975,23 @@
       }
     },
     {
+      "id": "2afa908f-08ee-4149-b801-9b0226c05659",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2318.911809,
+      "teamId": "home",
+      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
+      "successful": true,
+      "start": {
+        "x": 20.66053753392933,
+        "y": 3.9412333834912943
+      },
+      "end": {
+        "x": 44.29497805341171,
+        "y": 19.787051459053345
+      }
+    },
+    {
       "id": "2b07d5f5-97a6-4947-bcd8-5d1108207cba",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -2478,6 +3007,25 @@
         "x": 13.40906146545177,
         "y": 52.284407173341606
       }
+    },
+    {
+      "id": "2b4acc8f-4867-4b56-a634-e0070298bfbc",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1886.871619,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
+      "successful": false,
+      "start": {
+        "x": 11.529049151402035,
+        "y": 57.38729774004804
+      },
+      "end": {
+        "x": 13.40906146545177,
+        "y": 31.604271718794536
+      },
+      "passOutcome": "intercepted"
     },
     {
       "id": "2bdc33e0-f6c7-4f57-a1eb-94b76c3de935",
@@ -2516,6 +3064,20 @@
       }
     },
     {
+      "id": "2d2775d3-d9de-4f31-b26d-125ea0323aff",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2096.442461,
+      "teamId": "home",
+      "playerId": "72454e3c-49d7-4542-afd8-1a7f36a106c0",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 92.63815184326205,
+        "y": 54.43299267511273
+      }
+    },
+    {
       "id": "2de6b716-c6ff-4a6b-b5c4-23ee86870055",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -2548,6 +3110,25 @@
         "x": 62.55795481846627,
         "y": 10.924136264247437
       }
+    },
+    {
+      "id": "2eb1c919-01d9-454f-9e6d-09555d2340dc",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2573.076587,
+      "teamId": "home",
+      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 81.89522433440641,
+        "y": 58.99873686637639
+      },
+      "end": {
+        "x": 90.75813952921231,
+        "y": 36.97573547322236
+      },
+      "passOutcome": "intercepted"
     },
     {
       "id": "2ebd43a4-2358-4ba8-9b7f-d37be6b98c7e",
@@ -2670,6 +3251,20 @@
       }
     },
     {
+      "id": "30c9cc1f-b08e-487d-8b2d-9f993e39a7eb",
+      "type": "dribble",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2214.708633,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
+      "successful": true,
+      "start": {
+        "x": 38.1177947358197,
+        "y": 3.6726601957699074
+      }
+    },
+    {
       "id": "30d78a2c-eaa6-4e72-b4fd-1e69f393202e",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -2684,6 +3279,57 @@
       "end": {
         "x": 35.70063604632719,
         "y": 1.2555015062773691
+      }
+    },
+    {
+      "id": "30e417a1-308e-40f3-8869-8460320eef04",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2374.011805,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 63.36367438163046,
+        "y": 63.295907869918636
+      },
+      "end": {
+        "x": 70.8837236378294,
+        "y": 45.57007748030685
+      }
+    },
+    {
+      "id": "31de3a1a-11b5-4e6b-85e9-784c65a331ed",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2309.812555,
+      "teamId": "home",
+      "playerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
+      "successful": true,
+      "start": {
+        "x": 8.037597711023949,
+        "y": 28.91853984158061
+      },
+      "end": {
+        "x": 10.991902775959261,
+        "y": 12.2670022028544
+      }
+    },
+    {
+      "id": "32026669-490f-4138-961b-3e9edd6beb54",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2461.930166,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 33.820623732277454,
+        "y": 43.9586383539785
+      },
+      "end": {
+        "x": 8.574744086466723,
+        "y": 8.506977574754927
       }
     },
     {
@@ -2735,6 +3381,25 @@
       }
     },
     {
+      "id": "328040b0-c043-43c1-87c0-7476cbcb2927",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1900.97844,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
+      "successful": false,
+      "start": {
+        "x": 6.157585396974213,
+        "y": 53.62727311194857
+      },
+      "end": {
+        "x": 7.231878147859788,
+        "y": 33.48428403284427
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "328f8d8d-fdb0-4649-9e0e-d1ab2e427d18",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -2750,6 +3415,55 @@
       "end": {
         "x": 74.64374826592888,
         "y": 8.506977574754927
+      },
+      "passOutcome": "intercepted"
+    },
+    {
+      "id": "32a3b613-4e12-4c8a-a635-b68903aa9dfa",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2208.910869,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 55.5750519377101,
+        "y": 8.775550762476314
+      },
+      "end": {
+        "x": 38.1177947358197,
+        "y": 3.6726601957699074
+      }
+    },
+    {
+      "id": "33f5c67f-4c54-41a9-a5be-31eaa1487624",
+      "type": "pressingTrap",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 963.8979603333338,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": false,
+      "start": {
+        "x": 65.94815542820993,
+        "y": 14.46070377908751
+      }
+    },
+    {
+      "id": "34263249-c51f-48d5-95a3-1d59a8338554",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2052.272607,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
+      "successful": false,
+      "start": {
+        "x": 12.603341902287582,
+        "y": 6.358392072983804
+      },
+      "end": {
+        "x": 9.380463649630912,
+        "y": 2.5983674448843317
       },
       "passOutcome": "intercepted"
     },
@@ -2771,6 +3485,23 @@
       }
     },
     {
+      "id": "34d889f6-dc65-4e2c-8c4e-bfa41e2a9d92",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2342.998703,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 80.82093158352086,
+        "y": 54.16441948739134
+      },
+      "end": {
+        "x": 73.30088232732191,
+        "y": 31.872844906515923
+      }
+    },
+    {
       "id": "359414dc-c1ad-49c1-a256-e219cefba62e",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -2788,6 +3519,99 @@
       }
     },
     {
+      "id": "359cb655-184b-4060-bd26-8410010c41d4",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2353.172848,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 65.51225988340155,
+        "y": 16.027026830953872
+      },
+      "end": {
+        "x": 35.70063604632719,
+        "y": 6.626965260705191
+      }
+    },
+    {
+      "id": "35a598e0-5619-4874-8c2a-afbfbbac0ea9",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2236.002367,
+      "teamId": "home",
+      "playerId": "72454e3c-49d7-4542-afd8-1a7f36a106c0",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 46.443563555182834,
+        "y": 25.427088401202553
+      }
+    },
+    {
+      "id": "35f23e72-70f1-4a86-a428-bbf92cf86f7f",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2358.939491,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": false,
+      "start": {
+        "x": 22.809123035700452,
+        "y": 38.31860141182929
+      }
+    },
+    {
+      "id": "3707a634-956b-491a-b80a-1da9d4e75af2",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2508.218381,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 29.523452728735208,
+        "y": 7.969831199312154
+      },
+      "end": {
+        "x": 44.026404865690296,
+        "y": 7.164111636147965
+      }
+    },
+    {
+      "id": "37503bbb-26ba-4820-9830-23617a2add44",
+      "type": "aerialDuel",
+      "videoId": "6b603fbb-3225-4bca-8d03-fceff9dffeed",
+      "videoTime": 381.586457,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 56.0750268857108,
+        "y": 10.856208852808379
+      }
+    },
+    {
+      "id": "3846faf2-e209-4c9c-bb9e-a40f731d6ad8",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2562.354049,
+      "teamId": "home",
+      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
+      "successful": true,
+      "start": {
+        "x": 24.420562162028773,
+        "y": 44.76435791714269
+      },
+      "end": {
+        "x": 37.04350198493415,
+        "y": 35.90144272233678
+      }
+    },
+    {
       "id": "3873f3ec-d628-4cd9-b6e6-19e625e864d3",
       "type": "clearance",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -2799,6 +3623,25 @@
         "x": 70.8837236378294,
         "y": 2.5983674448843317
       }
+    },
+    {
+      "id": "38fe809c-bc02-425b-acfe-e5301bf8abd7",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2551.004928,
+      "teamId": "home",
+      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 16.900512905829856,
+        "y": 6.089818885262417
+      },
+      "end": {
+        "x": 15.82622015494428,
+        "y": 32.9471376574015
+      },
+      "passOutcome": "intercepted"
     },
     {
       "id": "391d9bf7-6b44-46fc-85d9-311bdd1ee82f",
@@ -2846,6 +3689,23 @@
           "x": 98,
           "y": 30.498988066315384
         }
+      }
+    },
+    {
+      "id": "39c9ba0f-3b94-4e17-ad86-7238d3621a2e",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2510.3206958550413,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 44.026404865690296,
+        "y": 7.164111636147965
+      },
+      "end": {
+        "x": 59.066503378088214,
+        "y": 18.175612332724995
       }
     },
     {
@@ -2938,6 +3798,32 @@
       }
     },
     {
+      "id": "3cb0c7c9-1aa7-4ae2-8c21-8ee10e656cdf",
+      "type": "clearance",
+      "videoId": "6b603fbb-3225-4bca-8d03-fceff9dffeed",
+      "videoTime": 183.276461,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 11.799035304404384,
+        "y": 31.3966173183629
+      }
+    },
+    {
+      "id": "3d683a65-1770-4ba9-b153-8200e24ca014",
+      "type": "pressingTrap",
+      "videoId": "6b603fbb-3225-4bca-8d03-fceff9dffeed",
+      "videoTime": 67.379867,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": false,
+      "start": {
+        "x": 42.71277662237924,
+        "y": 4.346480063608283
+      }
+    },
+    {
       "id": "3d8eda61-a2d1-4f9c-969c-137f143bc4e3",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -2955,6 +3841,23 @@
       }
     },
     {
+      "id": "3de807fa-6b0f-48e2-8d3f-b833af1c3168",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2426.567019,
+      "teamId": "home",
+      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
+      "successful": true,
+      "start": {
+        "x": 18.780525219879593,
+        "y": 51.478687610177445
+      },
+      "end": {
+        "x": 30.597745479620784,
+        "y": 56.313004989162465
+      }
+    },
+    {
       "id": "3e134456-7095-4d54-a046-f10bd5943333",
       "type": "groundDuel",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -2966,6 +3869,23 @@
       "start": {
         "x": 71.68944320099354,
         "y": 9.0441239501977
+      }
+    },
+    {
+      "id": "3e2fef6b-306a-4b9b-8956-d629bf5aca64",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2611.437689,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 29.523452728735208,
+        "y": 0.1812087553918218
+      },
+      "end": {
+        "x": 10.454756400516459,
+        "y": 3.1355138203271053
       }
     },
     {
@@ -3041,6 +3961,23 @@
       "passOutcome": "intercepted"
     },
     {
+      "id": "41a17636-310e-486a-8d2d-adad88d873f8",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2312.3606243242493,
+      "teamId": "home",
+      "playerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
+      "successful": true,
+      "start": {
+        "x": 10.991902775959261,
+        "y": 13.07272176601856
+      },
+      "end": {
+        "x": 20.66053753392933,
+        "y": 3.9412333834912943
+      }
+    },
+    {
       "id": "41d2cc81-0c10-4ad0-a009-9ce684917954",
       "type": "groundDuel",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3069,6 +4006,19 @@
       "end": {
         "x": 29.523452728735208,
         "y": 3.1355138203271053
+      }
+    },
+    {
+      "id": "4357fbe6-5484-4f00-886c-b4bd5142b0e5",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2447.4651560877383,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 92.36957865554064,
+        "y": 26.5013811520881
       }
     },
     {
@@ -3246,6 +4196,39 @@
       }
     },
     {
+      "id": "4ac47886-0d74-4aad-b294-44c1aa46a235",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2410.820874,
+      "teamId": "home",
+      "playerId": "3299cbe8-f9f6-4b91-8354-d76065bc3fb8",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 22.809123035700452,
+        "y": 58.1930173032122
+      },
+      "end": {
+        "x": 40.53495342531224,
+        "y": 63.83305424536141
+      },
+      "passOutcome": "intercepted"
+    },
+    {
+      "id": "4af762c9-5eff-43ac-b8a5-af7382c79410",
+      "type": "groundDuel",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 1039.640114,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 85.0598254982155,
+        "y": 4.465859552413633
+      }
+    },
+    {
       "id": "4c0e6930-8cf1-4a1f-847d-1c058a07d3d3",
       "type": "groundDuel",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3277,6 +4260,19 @@
         "y": 41.00433328904322
       },
       "passOutcome": "intercepted"
+    },
+    {
+      "id": "4ca950f5-ebdb-4bb4-acf8-84de0f3aac0d",
+      "type": "pressingTrap",
+      "videoId": "6b603fbb-3225-4bca-8d03-fceff9dffeed",
+      "videoTime": 46.050695,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": false,
+      "start": {
+        "x": 68.95508680308211,
+        "y": 4.346480063608283
+      }
     },
     {
       "id": "4cbf2983-fd10-42d1-b046-ef7be5511a31",
@@ -3343,6 +4339,23 @@
       }
     },
     {
+      "id": "4ecc85d6-90a5-48c2-a05c-b90b5f22a21b",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2154.5770260190734,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 86.99811490111284,
+        "y": 17.369892769560835
+      },
+      "end": {
+        "x": 91.02671271693367,
+        "y": 32.409991281958696
+      }
+    },
+    {
       "id": "4f895a0e-ad90-4f13-9b82-caadae425730",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3357,6 +4370,20 @@
       "end": {
         "x": 55.5750519377101,
         "y": 53.895846299669955
+      }
+    },
+    {
+      "id": "4fc9366c-d9fd-4c49-a480-3903c2ae06f6",
+      "type": "groundDuel",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 1344.100983,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 15.678890236786913,
+        "y": 28.886122950350682
       }
     },
     {
@@ -3439,6 +4466,23 @@
       }
     },
     {
+      "id": "50e79482-6cdd-4a2c-849e-433890085058",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2247.746976,
+      "teamId": "home",
+      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
+      "successful": true,
+      "start": {
+        "x": 42.14639255164059,
+        "y": 25.158515213481166
+      },
+      "end": {
+        "x": 55.037905562267326,
+        "y": 30.798552155630347
+      }
+    },
+    {
       "id": "51176544-b4ea-4aef-b5ad-350a005e3140",
       "type": "clearance",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3507,6 +4551,25 @@
       "passOutcome": "intercepted"
     },
     {
+      "id": "53ae97ec-6f69-47b6-a564-a868b26382ea",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2642.328912,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
+      "successful": false,
+      "start": {
+        "x": 6.4261585846955995,
+        "y": 63.83305424536141
+      },
+      "end": {
+        "x": 5.083292646088665,
+        "y": 36.17001591005817
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "53cff431-53b8-407e-b28d-943a34145728",
       "type": "aerialDuel",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3540,6 +4603,20 @@
       "passOutcome": "intercepted"
     },
     {
+      "id": "548725bd-43ad-40df-99ca-9e4eb634dd62",
+      "type": "foul",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2139.247884,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": true,
+      "start": {
+        "x": 84.0438098361775,
+        "y": 9.312697137919088
+      }
+    },
+    {
       "id": "54cf86be-3d9b-4cbd-a272-b9634f468991",
       "type": "shot",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3556,6 +4633,25 @@
         "gx": 2.885741976663117,
         "gy": 0.8244485483888955
       }
+    },
+    {
+      "id": "556970dc-a6dc-4f0d-b7b1-262dde3cf719",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2014.1105960686646,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
+      "successful": false,
+      "start": {
+        "x": 46.98070993062561,
+        "y": 6.626965260705191
+      },
+      "end": {
+        "x": 20.66053753392933,
+        "y": 6.895538448426578
+      },
+      "passOutcome": "intercepted"
     },
     {
       "id": "559decad-7f6e-4683-97d1-1a43450c8910",
@@ -3679,6 +4775,38 @@
       }
     },
     {
+      "id": "58795397-c7cd-4466-94e5-9b5075d2e1cd",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1925.7616866666685,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": false,
+      "start": {
+        "x": 0.24897526710361717,
+        "y": 64
+      },
+      "end": {
+        "x": 6.694731772416986,
+        "y": 37.51288184866513
+      },
+      "passOutcome": "intercepted"
+    },
+    {
+      "id": "589cc482-b746-48da-a3f8-9759f1f74450",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2053.14297,
+      "teamId": "home",
+      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
+      "successful": true,
+      "start": {
+        "x": 8.574744086466723,
+        "y": 2.8669406326057185
+      }
+    },
+    {
       "id": "596e61bc-92ce-4876-a0d8-8819c3792d0e",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3713,6 +4841,36 @@
       }
     },
     {
+      "id": "5d3fa04e-2557-4634-b1cc-a27258dd267d",
+      "type": "pressingTrap",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 1272.0976073333338,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": false,
+      "start": {
+        "x": 48.179924576692315,
+        "y": 24.02821269913545
+      }
+    },
+    {
+      "id": "5d40da35-e1b3-41e3-a851-64388ddc4aa0",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2191.610985,
+      "teamId": "home",
+      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": true,
+      "start": {
+        "x": 24.151988974307386,
+        "y": 63.56448105764002
+      },
+      "end": {
+        "x": 20.123391158486527,
+        "y": 20.05562464677473
+      }
+    },
+    {
       "id": "5d5a46af-24d8-4ddb-bdbf-2bcd0b9ea3dd",
       "type": "groundDuel",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3724,6 +4882,19 @@
       "start": {
         "x": 54.76933237454591,
         "y": 55.77585861371969
+      }
+    },
+    {
+      "id": "5d86397c-7353-4cb4-a16e-d1c9847b83cd",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2368.453484,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 90.22099315376948,
+        "y": 36.97573547322236
       }
     },
     {
@@ -3744,6 +4915,20 @@
       }
     },
     {
+      "id": "5e0c06ed-ccdf-46bf-b2c1-ff07f6b63edb",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1971.213701,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
+      "successful": false,
+      "start": {
+        "x": 9.917610025073685,
+        "y": 9.312697137919088
+      }
+    },
+    {
       "id": "5eb03f5d-49f2-4a2c-91a2-ad0cb092f616",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3761,6 +4946,23 @@
       }
     },
     {
+      "id": "5ee61404-79b3-459a-9199-f598fd225a59",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2150.373246,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 82.96951708529195,
+        "y": 9.0441239501977
+      },
+      "end": {
+        "x": 86.46096852567007,
+        "y": 16.29560001867526
+      }
+    },
+    {
       "id": "6005b8dd-dd83-4321-a74e-448077ac622c",
       "type": "groundDuel",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3773,6 +4975,25 @@
         "x": 49.39786862011812,
         "y": 53.35869992422718
       }
+    },
+    {
+      "id": "6018e977-c034-4a09-bda2-f73822b0f24d",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2219.849703,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
+      "successful": false,
+      "start": {
+        "x": 25.763428100635736,
+        "y": 3.404087008048492
+      },
+      "end": {
+        "x": 11.529049151402035,
+        "y": 9.0441239501977
+      },
+      "passOutcome": "intercepted"
     },
     {
       "id": "604173ba-4adb-4e28-a161-6457e02cac00",
@@ -3811,6 +5032,23 @@
       }
     },
     {
+      "id": "60b4b8b5-3159-431c-a9cd-2f0e2f62f4d1",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2523.622497,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 37.84922154809831,
+        "y": 6.626965260705191
+      },
+      "end": {
+        "x": 14.214781028615931,
+        "y": 23.27850289943143
+      }
+    },
+    {
       "id": "621570dd-a954-4f56-8350-e0afa0e5b59e",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3842,6 +5080,23 @@
       "end": {
         "x": 92.36957865554064,
         "y": 48.25580935752075
+      }
+    },
+    {
+      "id": "637b092e-6f41-4897-aaed-0cce3a5a866a",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2429.402193,
+      "teamId": "home",
+      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
+      "successful": true,
+      "start": {
+        "x": 31.940611418227718,
+        "y": 57.65587092776943
+      },
+      "end": {
+        "x": 37.04350198493415,
+        "y": 32.409991281958696
       }
     },
     {
@@ -3879,6 +5134,59 @@
       }
     },
     {
+      "id": "656aefdc-c93d-492f-8365-7420d09cd157",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2048.608839,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 13.40906146545177,
+        "y": 0
+      },
+      "end": {
+        "x": 12.603341902287582,
+        "y": 6.358392072983804
+      }
+    },
+    {
+      "id": "66bcddd6-59a7-48d9-ae53-c18c10ee34b9",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2120.156465,
+      "teamId": "home",
+      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 97.74104240996843,
+        "y": 62.75876149447586
+      },
+      "end": {
+        "x": 86.19239533794865,
+        "y": 10.118416701083277
+      },
+      "passOutcome": "intercepted"
+    },
+    {
+      "id": "66cb4c1b-5b67-4218-b43a-ed64bcbcb86a",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2242.469712,
+      "teamId": "home",
+      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
+      "successful": true,
+      "start": {
+        "x": 19.04909840760098,
+        "y": 16.564173206396646
+      },
+      "end": {
+        "x": 33.820623732277454,
+        "y": 24.88994202575975
+      }
+    },
+    {
       "id": "675af282-ba23-4d81-b5c6-43ae3ecddb0b",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3893,6 +5201,40 @@
       "end": {
         "x": 38.386367923541115,
         "y": 2.329794257162945
+      }
+    },
+    {
+      "id": "67cd1ed3-3761-4ce1-b074-6928855639b0",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2430.838774,
+      "teamId": "home",
+      "playerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
+      "successful": true,
+      "start": {
+        "x": 37.04350198493415,
+        "y": 32.409991281958696
+      },
+      "end": {
+        "x": 43.220685302526135,
+        "y": 41.272906476764604
+      }
+    },
+    {
+      "id": "680500cc-68a7-426b-a4c3-e98806cbe249",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2519.095887,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 67.39227219745129,
+        "y": 34.55857678372982
+      },
+      "end": {
+        "x": 37.84922154809831,
+        "y": 6.626965260705191
       }
     },
     {
@@ -3962,6 +5304,25 @@
       }
     },
     {
+      "id": "6c60ad32-d1bc-463d-9c01-c54f4597ed1e",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2305.320217,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
+      "successful": false,
+      "start": {
+        "x": 54.50075918682455,
+        "y": 21.129917397660307
+      },
+      "end": {
+        "x": 12.334768714566195,
+        "y": 16.564173206396646
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "6caf78ae-7a6e-4a5a-9275-2e724162c86f",
       "type": "clearance",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -3972,6 +5333,30 @@
       "start": {
         "x": 26.30057447607851,
         "y": 15.758453643232485
+      }
+    },
+    {
+      "id": "6d394da9-3569-494f-90b8-528c655930fe",
+      "type": "shot",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2255.216169,
+      "teamId": "home",
+      "playerId": "72454e3c-49d7-4542-afd8-1a7f36a106c0",
+      "successful": false,
+      "start": {
+        "x": 80.82093158352086,
+        "y": 17.10131958183942
+      },
+      "shotTarget": {
+        "gx": 8.115938520639121,
+        "gy": 0.17643223075578796
+      },
+      "shotContext": {
+        "defenders": [],
+        "keeper": {
+          "x": 98,
+          "y": 33.33239928666219
+        }
       }
     },
     {
@@ -4050,6 +5435,40 @@
       "passOutcome": "intercepted"
     },
     {
+      "id": "6e6a7bab-681e-46e7-8e0c-07827b626a1c",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2207.074672,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 71.42087001327218,
+        "y": 31.872844906515923
+      },
+      "end": {
+        "x": 55.5750519377101,
+        "y": 8.775550762476314
+      }
+    },
+    {
+      "id": "6e9e5e67-23be-4983-91d3-4e9cff31bd0e",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2438.012447,
+      "teamId": "home",
+      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
+      "successful": true,
+      "start": {
+        "x": 40.26638023759085,
+        "y": 43.42149197853573
+      },
+      "end": {
+        "x": 47.78642949378977,
+        "y": 14.952734080068296
+      }
+    },
+    {
       "id": "6f3cee90-9fd0-4913-baad-03e34efa8404",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -4101,6 +5520,32 @@
       }
     },
     {
+      "id": "713d3b8e-9e19-4c0d-9fc9-e1651c8066d3",
+      "type": "turnover",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2365.906231,
+      "teamId": "home",
+      "playerId": "72454e3c-49d7-4542-afd8-1a7f36a106c0",
+      "successful": true,
+      "start": {
+        "x": 71.42087001327218,
+        "y": 39.93004053815764
+      }
+    },
+    {
+      "id": "71a0f1d0-8a7b-45c6-b142-203acec36a57",
+      "type": "turnover",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2463.212735,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 12.066195526844808,
+        "y": 24.08422246259559
+      }
+    },
+    {
       "id": "724e03e9-99ba-4658-abdd-cc40dd6ba2be",
       "type": "clearance",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -4145,6 +5590,23 @@
       }
     },
     {
+      "id": "72d93fa6-ef87-469d-8b84-a2b348161479",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2363.235938,
+      "teamId": "home",
+      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
+      "successful": true,
+      "start": {
+        "x": 45.637843992018645,
+        "y": 54.16441948739134
+      },
+      "end": {
+        "x": 67.39227219745129,
+        "y": 41.00433328904322
+      }
+    },
+    {
       "id": "72f6050d-55d7-4734-9b1a-0444327e4fe7",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -4176,6 +5638,20 @@
       "end": {
         "x": 69.27228451150103,
         "y": 22.47278333626724
+      }
+    },
+    {
+      "id": "73f624e3-4676-4a09-a0d1-092d3d47aa3a",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2226.052069,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "360e9a25-0760-459e-af11-43d6307c0fda",
+      "successful": false,
+      "start": {
+        "x": 30.86631866734217,
+        "y": 16.29560001867526
       }
     },
     {
@@ -4249,6 +5725,72 @@
       }
     },
     {
+      "id": "751f894a-cad8-4d30-bcf4-471981f336f2",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2513.487917102997,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 59.066503378088214,
+        "y": 17.90703914500361
+      },
+      "end": {
+        "x": 67.39227219745129,
+        "y": 34.55857678372982
+      }
+    },
+    {
+      "id": "75469895-b304-43dc-9318-555e8c8e76cc",
+      "type": "pressingTrap",
+      "videoId": "6b603fbb-3225-4bca-8d03-fceff9dffeed",
+      "videoTime": 117.548698,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": false,
+      "start": {
+        "x": 82.34959929114922,
+        "y": 2.4329782795986716
+      }
+    },
+    {
+      "id": "756a10e8-ca9b-41ef-b7c7-7de8df3b47ea",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2238.834521,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": false,
+      "start": {
+        "x": 30.32917229189937,
+        "y": 39.12432097499348
+      },
+      "end": {
+        "x": 23.07769622342184,
+        "y": 29.455686217023413
+      },
+      "passOutcome": "intercepted"
+    },
+    {
+      "id": "7633c731-f6d4-453b-8e63-6b06d6e7f8f2",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2341.485093,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 59.066503378088214,
+        "y": 42.078626039928764
+      },
+      "end": {
+        "x": 81.08950477124222,
+        "y": 53.895846299669955
+      }
+    },
+    {
       "id": "76fb694a-14ad-4479-8f8b-4cfbafb6a83e",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -4283,6 +5825,23 @@
       }
     },
     {
+      "id": "77968579-53a6-418a-8ffe-00f57f4e68fc",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2582.313895,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 90.4895663414909,
+        "y": 36.97573547322236
+      },
+      "end": {
+        "x": 33.014904169113294,
+        "y": 6.895538448426578
+      }
+    },
+    {
       "id": "78305594-34b4-49c2-8d60-ee3a46ae5df4",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -4300,6 +5859,31 @@
         "y": 5.552672509819644
       },
       "passOutcome": "intercepted"
+    },
+    {
+      "id": "785feb13-f5b7-4dc7-804b-c70166a23f76",
+      "type": "shot",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2702.185678,
+      "teamId": "home",
+      "playerId": "72454e3c-49d7-4542-afd8-1a7f36a106c0",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 85.1181025870631,
+        "y": 35.632869534615395
+      },
+      "shotTarget": {
+        "gx": 3.8964411137685664,
+        "gy": 0.9997487979500441
+      },
+      "shotContext": {
+        "defenders": [],
+        "keeper": {
+          "x": 98,
+          "y": 32.832385541895114
+        }
+      }
     },
     {
       "id": "78a5f22b-7f3b-4067-81fe-e4e83302cc14",
@@ -4421,6 +6005,19 @@
       }
     },
     {
+      "id": "7da7048d-de39-4a4b-86d3-188b0d677987",
+      "type": "offside",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1858.9870551161575,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 13.677634653173158,
+        "y": 34.55857678372982
+      }
+    },
+    {
       "id": "7e93a650-2dfc-4164-a9a1-4bb90aa73aac",
       "type": "groundDuel",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -4450,6 +6047,71 @@
         "x": 60.40936931669512,
         "y": 27.844247090695063
       }
+    },
+    {
+      "id": "7f745c33-2ebc-4d83-973c-1c3a08c28782",
+      "type": "aerialDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2466.422303,
+      "teamId": "home",
+      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 43.48925849024752,
+        "y": 34.827149971451206
+      }
+    },
+    {
+      "id": "8007bf89-ed92-426f-99dd-44d41ae9c46d",
+      "type": "pressingTrap",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 706.0406013333353,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": false,
+      "start": {
+        "x": 38.06570086121309,
+        "y": 16.374205563097092
+      }
+    },
+    {
+      "id": "80853966-dc5e-4571-97f2-65aaf003576d",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1894.57642,
+      "teamId": "home",
+      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 11.260475963680648,
+        "y": 46.6443702311924
+      },
+      "end": {
+        "x": 17.974805656715404,
+        "y": 52.284407173341606
+      },
+      "passOutcome": "intercepted"
+    },
+    {
+      "id": "809cef2d-a029-4e05-bee3-91b8b978e275",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1993.52151,
+      "teamId": "home",
+      "playerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 7.500451335581175,
+        "y": 34.827149971451206
+      },
+      "end": {
+        "x": 46.17499036746145,
+        "y": 35.90144272233678
+      },
+      "passOutcome": "intercepted"
     },
     {
       "id": "80babd4f-9936-433d-9970-ef9562fa4ce5",
@@ -4558,6 +6220,25 @@
       }
     },
     {
+      "id": "829fc24f-d611-42e0-9f51-95287816a545",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2202.453681,
+      "teamId": "home",
+      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 40.53495342531224,
+        "y": 8.506977574754927
+      },
+      "end": {
+        "x": 73.30088232732191,
+        "y": 33.75285722056566
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "82de94ba-759b-4487-83fe-adffafeb23bc",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -4617,6 +6298,19 @@
       }
     },
     {
+      "id": "83ade482-5121-4a9d-b367-f72ef15350d6",
+      "type": "pressingTrap",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 885.827878,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": true,
+      "start": {
+        "x": 24.39783097543031,
+        "y": 26.488429278576348
+      }
+    },
+    {
       "id": "83e4014b-fe0a-41ce-bd5c-3ca8448e9a3c",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -4634,6 +6328,19 @@
         "y": 31.067125343351762
       },
       "passOutcome": "intercepted"
+    },
+    {
+      "id": "84d80f82-d3fd-4bcc-bd1a-37dcc09b9979",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1943.273623,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 8.306170898745336,
+        "y": 32.9471376574015
+      }
     },
     {
       "id": "86cdf669-69b1-4485-a590-c53df6dff51f",
@@ -4667,6 +6374,23 @@
       }
     },
     {
+      "id": "894812ac-43ba-401f-93c6-9ba905e55a72",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1964.33479,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 35.4320628586058,
+        "y": 26.5013811520881
+      },
+      "end": {
+        "x": 32.47775779367052,
+        "y": 5.552672509819644
+      }
+    },
+    {
       "id": "896233f0-6a01-4b64-8b58-ec5eb6e181f7",
       "type": "groundDuel",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -4678,6 +6402,50 @@
       "start": {
         "x": 84.31238302389892,
         "y": 49.867248483849096
+      }
+    },
+    {
+      "id": "8afd090e-fefb-4b26-a0e1-416d270e73de",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2375.723614,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 68.73513813605825,
+        "y": 46.91294341891381
+      }
+    },
+    {
+      "id": "8b0375a5-fa0f-436d-b3cf-8095d00177ed",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1880.280257,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 44.026404865690296,
+        "y": 44.495784729421274
+      },
+      "end": {
+        "x": 12.603341902287582,
+        "y": 56.313004989162465
+      }
+    },
+    {
+      "id": "8b0f382d-61f0-42b1-b9a4-1407ce392300",
+      "type": "foul",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2361.203174,
+      "teamId": "home",
+      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 25.49485491291435,
+        "y": 37.51288184866513
       }
     },
     {
@@ -4781,6 +6549,23 @@
       }
     },
     {
+      "id": "8e1d8793-c782-487d-aa88-34c10846fb8d",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2569.096932,
+      "teamId": "home",
+      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
+      "successful": true,
+      "start": {
+        "x": 51.81502730961063,
+        "y": 54.16441948739134
+      },
+      "end": {
+        "x": 75.71804101681442,
+        "y": 60.07302961726194
+      }
+    },
+    {
       "id": "8e21d1e2-fb44-41d5-9897-0768240647dc",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -4795,6 +6580,48 @@
       "end": {
         "x": 87.80383446427697,
         "y": 39.12432097499348
+      }
+    },
+    {
+      "id": "8f5ffe92-ff77-45c7-93b1-84e4f2141847",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2291.277962236511,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 82.43237070984918,
+        "y": 17.63846595728222
+      },
+      "end": {
+        "x": 86.99811490111284,
+        "y": 24.88994202575975
+      }
+    },
+    {
+      "id": "8f81e7d9-9459-4ee6-aaa4-036d518bef54",
+      "type": "shot",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2634.685905,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
+      "successful": false,
+      "start": {
+        "x": 5.620439021531439,
+        "y": 40.19861372587903
+      },
+      "shotTarget": {
+        "gx": 0.6031748449915451,
+        "gy": 1.967145764403293
+      },
+      "shotContext": {
+        "defenders": [],
+        "keeper": {
+          "x": 0.5798673907519714,
+          "y": 34.16575552794067
+        }
       }
     },
     {
@@ -4894,6 +6721,23 @@
       "end": {
         "x": 7.500451335581175,
         "y": 49.867248483849096
+      }
+    },
+    {
+      "id": "91afb756-ad23-4119-96ad-8d937f4add6a",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2131.34975,
+      "teamId": "home",
+      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
+      "successful": true,
+      "start": {
+        "x": 78.67234608174971,
+        "y": 0.1812087553918218
+      },
+      "end": {
+        "x": 83.23809027301337,
+        "y": 18.71275870816777
       }
     },
     {
@@ -5021,6 +6865,19 @@
       }
     },
     {
+      "id": "94c8e691-99d3-434c-9a1d-ee2a7fa51cf1",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2015.801301,
+      "teamId": "home",
+      "playerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
+      "successful": true,
+      "start": {
+        "x": 19.586244783043753,
+        "y": 7.164111636147965
+      }
+    },
+    {
       "id": "9528ce47-8b2a-483a-8625-7c36cc21f13a",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5040,6 +6897,19 @@
       "passOutcome": "intercepted"
     },
     {
+      "id": "9529a575-faec-4753-ba00-9098a15c373a",
+      "type": "offside",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2525.381,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 13.40906146545177,
+        "y": 24.621368838038364
+      }
+    },
+    {
       "id": "9559983f-1813-4458-b6a9-2d159c189e28",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5057,6 +6927,19 @@
       }
     },
     {
+      "id": "960ca4d2-8132-42f0-ac1b-4c4e935e4152",
+      "type": "pressingTrap",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 715.426368,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": false,
+      "start": {
+        "x": 70.04851639394474,
+        "y": 5.439909654470881
+      }
+    },
+    {
       "id": "968910cf-d7ae-4a27-80f8-54f5e7a28a43",
       "type": "shot",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5071,6 +6954,54 @@
       },
       "shotTarget": {
         "blocked": true
+      }
+    },
+    {
+      "id": "97524065-6799-4d1f-92a4-443066335920",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2295.008651,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 86.99811490111284,
+        "y": 24.88994202575975
+      },
+      "end": {
+        "x": 57.99221062720261,
+        "y": 24.08422246259559
+      }
+    },
+    {
+      "id": "9766742c-0c9b-4358-b5e8-f12ea3a9a7fd",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2688.192467,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
+      "successful": false,
+      "start": {
+        "x": 6.157585396974213,
+        "y": 5.552672509819644
+      }
+    },
+    {
+      "id": "979bf93e-d3e9-4241-b6c3-9680bbd0cf0b",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1890.8879250091552,
+      "teamId": "home",
+      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
+      "successful": true,
+      "start": {
+        "x": 5.620439021531439,
+        "y": 56.58157817688388
+      },
+      "end": {
+        "x": 15.02050059178012,
+        "y": 57.65587092776943
       }
     },
     {
@@ -5127,6 +7058,41 @@
       "passOutcome": "intercepted"
     },
     {
+      "id": "99f2ce28-ee25-4300-929f-fb9c47ec4b93",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2245.397352,
+      "teamId": "home",
+      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
+      "successful": true,
+      "start": {
+        "x": 34.89491648316303,
+        "y": 25.69566158892394
+      },
+      "end": {
+        "x": 40.53495342531224,
+        "y": 25.427088401202553
+      }
+    },
+    {
+      "id": "9a659dc7-a8a9-4698-a6ec-5e8ef577c494",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2168.486757,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 82.7009438975706,
+        "y": 21.66706377310308
+      },
+      "end": {
+        "x": 26.032001288357122,
+        "y": 63.295907869918636
+      },
+      "passOutcome": "out"
+    },
+    {
       "id": "9aa1be34-381c-48ba-8ff4-95ad01fde0f3",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5180,6 +7146,42 @@
       }
     },
     {
+      "id": "9bdd7ceb-ecbb-4fad-94a2-b5e314d3fc3c",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1998.570207,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 61.75223525530208,
+        "y": 18.981331895889156
+      },
+      "end": {
+        "x": 51.81502730961063,
+        "y": 23.27850289943143
+      }
+    },
+    {
+      "id": "9d03c0c3-6155-4d7a-801b-4af1429cc7ac",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2076.778589,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
+      "successful": false,
+      "start": {
+        "x": 10.454756400516459,
+        "y": 1.2555015062773691
+      },
+      "end": {
+        "x": 5.889012209252826,
+        "y": 19.787051459053345
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "9da4fc8d-045a-4589-9efa-2dcc215e9789",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5231,6 +7233,20 @@
       }
     },
     {
+      "id": "9e07b1e9-0d75-4732-a527-6bae2bb3b439",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2092.08902,
+      "teamId": "home",
+      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 63.095101193909045,
+        "y": 52.284407173341606
+      }
+    },
+    {
       "id": "9e15436f-06ba-40fe-96f5-4054dac17e10",
       "type": "dribble",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5242,6 +7258,19 @@
       "start": {
         "x": 70.34657726238657,
         "y": 13.878441329182749
+      }
+    },
+    {
+      "id": "9e22dc03-1a15-4c8c-8ea5-c28df9628944",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2238.834521,
+      "teamId": "home",
+      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": true,
+      "start": {
+        "x": 21.734830284814876,
+        "y": 29.992832592466186
       }
     },
     {
@@ -5308,6 +7337,23 @@
       "end": {
         "x": 64.70654032023737,
         "y": 34.55857678372982
+      }
+    },
+    {
+      "id": "a0d4692f-6d36-497a-8b8b-a80f63f1d0a0",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2445.016329,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 79.4780656449139,
+        "y": 27.30710071525229
+      },
+      "end": {
+        "x": 92.36957865554064,
+        "y": 26.5013811520881
       }
     },
     {
@@ -5423,6 +7469,23 @@
       }
     },
     {
+      "id": "a54c55d5-4f44-45d3-837e-223dc4df453c",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2405.689198,
+      "teamId": "home",
+      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": true,
+      "start": {
+        "x": 8.574744086466723,
+        "y": 48.25580935752075
+      },
+      "end": {
+        "x": 20.66053753392933,
+        "y": 57.65587092776943
+      }
+    },
+    {
       "id": "a6f9499b-d971-4f1e-a48b-78fb617f09b8",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5454,6 +7517,23 @@
       "end": {
         "x": 59.33507656580957,
         "y": 5.552672509819644
+      }
+    },
+    {
+      "id": "ac236f29-1efa-4528-a41b-cac05ac23181",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2505.343115,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 62.55795481846627,
+        "y": 10.118416701083277
+      },
+      "end": {
+        "x": 29.523452728735208,
+        "y": 7.969831199312154
       }
     },
     {
@@ -5491,6 +7571,40 @@
         "y": 34.021430408287046
       },
       "passOutcome": "intercepted"
+    },
+    {
+      "id": "adc62655-1587-4b43-9bd9-4b127e3632f8",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2463.212735,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 8.574744086466723,
+        "y": 8.506977574754927
+      },
+      "end": {
+        "x": 11.797622339123421,
+        "y": 21.66706377310308
+      }
+    },
+    {
+      "id": "ae412cd0-c90f-47b5-ad98-1247c8a56e17",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2553.422943,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 17.43765928127263,
+        "y": 32.14141809423731
+      },
+      "end": {
+        "x": 20.66053753392933,
+        "y": 19.24990508361057
+      }
     },
     {
       "id": "ae86472a-b67d-401f-bd5d-bbeba13e1981",
@@ -5560,6 +7674,23 @@
       "end": {
         "x": 84.58095621162033,
         "y": 7.43268482386938
+      }
+    },
+    {
+      "id": "afc68c72-a2fb-4d08-8356-684374fa9aa0",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2160.3785016414186,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 91.02671271693367,
+        "y": 32.409991281958696
+      },
+      "end": {
+        "x": 82.7009438975706,
+        "y": 21.66706377310308
       }
     },
     {
@@ -5644,6 +7775,135 @@
       }
     },
     {
+      "id": "b1a76ff6-3f73-43dd-aa03-076468adb034",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1967.576458,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
+      "successful": false,
+      "start": {
+        "x": 32.47775779367052,
+        "y": 5.552672509819644
+      }
+    },
+    {
+      "id": "b1d618f2-408d-40b1-8e2b-66fda60bfa5f",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1943.273623,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": false,
+      "start": {
+        "x": 12.334768714566195,
+        "y": 3.6726601957699074
+      },
+      "end": {
+        "x": 9.380463649630912,
+        "y": 33.215710845122885
+      },
+      "passOutcome": "intercepted"
+    },
+    {
+      "id": "b2aa5c63-ab67-4bfc-9570-e0d76d6edb48",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2651.970619,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": false,
+      "start": {
+        "x": 7.231878147859788,
+        "y": 42.34719922765015
+      }
+    },
+    {
+      "id": "b2ab3a4a-0757-43f2-b512-3dd2c7a909d5",
+      "type": "groundDuel",
+      "videoId": "6b603fbb-3225-4bca-8d03-fceff9dffeed",
+      "videoTime": 183.276461,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 11.342581782947633,
+        "y": 31.3966173183629
+      }
+    },
+    {
+      "id": "b30c80af-5f3f-43f1-9649-84c8e9a2f748",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2296.5134117444154,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 59.33507656580957,
+        "y": 23.27850289943143
+      },
+      "end": {
+        "x": 73.30088232732191,
+        "y": 20.861344209938892
+      }
+    },
+    {
+      "id": "b40e7fda-194b-47bb-b08c-deda70fbf07b",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2493.263595,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 79.74663883263526,
+        "y": 42.88434560309295
+      },
+      "end": {
+        "x": 65.78083307112297,
+        "y": 13.878441329182749
+      }
+    },
+    {
+      "id": "b49ee030-54ab-4cf3-a496-b4a04320f47d",
+      "type": "keyPass",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 244.780324,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": true,
+      "start": {
+        "x": 10.886128261490853,
+        "y": 13.138476460092221
+      },
+      "end": {
+        "x": 10.201447979305698,
+        "y": 13.594929981548972
+      }
+    },
+    {
+      "id": "b70a9c23-ba73-48aa-8cc2-c0e3d81f5b07",
+      "type": "shot",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1931.283106,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "360e9a25-0760-459e-af11-43d6307c0fda",
+      "successful": false,
+      "start": {
+        "x": 23.883415786586,
+        "y": 38.050028224107905
+      },
+      "shotTarget": {
+        "blocked": true
+      }
+    },
+    {
       "id": "b8320bf6-f927-41c8-86a9-b5a254d583cb",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5658,6 +7918,19 @@
       "end": {
         "x": 31.134891855063557,
         "y": 5.552672509819644
+      }
+    },
+    {
+      "id": "b9686b9c-f1b4-4552-a0b2-151e13a0bdf9",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1925.7616866666685,
+      "teamId": "home",
+      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": true,
+      "start": {
+        "x": 6.4261585846955995,
+        "y": 37.244308660943744
       }
     },
     {
@@ -5796,6 +8069,25 @@
       }
     },
     {
+      "id": "bfdbec83-b0bf-4ff5-897c-42e727c9b612",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1878.646984,
+      "teamId": "home",
+      "playerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 14.214781028615931,
+        "y": 34.021430408287046
+      },
+      "end": {
+        "x": 42.14639255164059,
+        "y": 44.76435791714269
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "bfea534e-e876-41ef-b7a1-f1e8ae7f330c",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5880,6 +8172,20 @@
       }
     },
     {
+      "id": "c3a26bdd-a038-40ec-9250-4475b8f331d1",
+      "type": "aerialDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2421.059502,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": false,
+      "start": {
+        "x": 18.511952032158177,
+        "y": 56.58157817688388
+      }
+    },
+    {
       "id": "c45bf456-2fbf-4c47-8785-cf1f91853727",
       "type": "groundDuel",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5891,6 +8197,42 @@
       "start": {
         "x": 26.569147663799924,
         "y": 53.090126736505795
+      }
+    },
+    {
+      "id": "c4d460b1-2031-4872-8eaf-5d29045a1c77",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2476.78374,
+      "teamId": "home",
+      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 43.48925849024752,
+        "y": 57.38729774004804
+      },
+      "end": {
+        "x": 81.35807795896363,
+        "y": 34.55857678372982
+      },
+      "passOutcome": "intercepted"
+    },
+    {
+      "id": "c4da5bcd-5970-4cb9-bf16-cf470b7475be",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2232.454416,
+      "teamId": "home",
+      "playerId": "d48b3138-346e-433e-bc91-0f9188d948ee",
+      "successful": true,
+      "start": {
+        "x": 35.96920923404858,
+        "y": 17.10131958183942
+      },
+      "end": {
+        "x": 45.90641717974003,
+        "y": 25.427088401202553
       }
     },
     {
@@ -5930,6 +8272,23 @@
       "passOutcome": "intercepted"
     },
     {
+      "id": "c6c733b4-f8f8-41d1-a484-59371bbd3a94",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2564.6205821335143,
+      "teamId": "home",
+      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
+      "successful": true,
+      "start": {
+        "x": 37.31207517265554,
+        "y": 36.17001591005817
+      },
+      "end": {
+        "x": 51.00930774644647,
+        "y": 52.284407173341606
+      }
+    },
+    {
       "id": "c80b63d2-d118-4472-9ef4-aee974017f0c",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5944,6 +8303,68 @@
       "end": {
         "x": 42.68353892708336,
         "y": 44.495784729421274
+      }
+    },
+    {
+      "id": "c85841fc-2109-40e1-93c5-2099dab25ba6",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1947.517263,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 29.523452728735208,
+        "y": 34.021430408287046
+      },
+      "end": {
+        "x": 21.197683909372103,
+        "y": 50.94154123473467
+      }
+    },
+    {
+      "id": "c85997d9-697b-41aa-be3d-bd4745c4a45c",
+      "type": "aerialDuel",
+      "videoId": "6b603fbb-3225-4bca-8d03-fceff9dffeed",
+      "videoTime": 215.599441,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 5.865139525466418,
+        "y": 28.657896189622306
+      }
+    },
+    {
+      "id": "c8d31437-a5ef-44a7-87bd-e65af8fea0d7",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2554.01351,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": false,
+      "start": {
+        "x": 13.40906146545177,
+        "y": 22.741356523988628
+      }
+    },
+    {
+      "id": "c8f23285-fef2-4921-9f62-ce4824a5117c",
+      "type": "keyPass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2701.664226,
+      "teamId": "home",
+      "playerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
+      "successful": true,
+      "start": {
+        "x": 77.86662651858552,
+        "y": 9.312697137919088
+      },
+      "end": {
+        "x": 84.31238302389892,
+        "y": 33.75285722056566
       }
     },
     {
@@ -5964,6 +8385,23 @@
       }
     },
     {
+      "id": "ca0d6c34-35c8-4d47-a420-273a20311265",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2328.650994,
+      "teamId": "home",
+      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
+      "successful": true,
+      "start": {
+        "x": 35.4320628586058,
+        "y": 13.878441329182749
+      },
+      "end": {
+        "x": 51.81502730961063,
+        "y": 57.924444115490815
+      }
+    },
+    {
       "id": "caa1e471-f1d0-4551-b99a-ff63981f267a",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -5978,6 +8416,23 @@
       "end": {
         "x": 27.91201360240686,
         "y": 20.861344209938892
+      }
+    },
+    {
+      "id": "caa9ea90-ee30-44b5-bb86-dd0d446f6e9a",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2346.5835511831056,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 73.30088232732191,
+        "y": 31.872844906515923
+      },
+      "end": {
+        "x": 65.51225988340155,
+        "y": 16.027026830953872
       }
     },
     {
@@ -6076,6 +8531,19 @@
       }
     },
     {
+      "id": "cdef8ab1-02d1-434c-9990-d6b4bc0a33e5",
+      "type": "pressingTrap",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 1288.571744,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": false,
+      "start": {
+        "x": 80.98281230257095,
+        "y": 14.46070377908751
+      }
+    },
+    {
       "id": "cdf1a48f-0008-4801-870d-d966868da063",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -6129,6 +8597,25 @@
       "passOutcome": "intercepted"
     },
     {
+      "id": "cffc773d-2546-4d0e-8bc9-f79f83fadb97",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1981.707722,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
+      "successful": false,
+      "start": {
+        "x": 45.637843992018645,
+        "y": 11.192709451968824
+      },
+      "end": {
+        "x": 6.694731772416986,
+        "y": 36.97573547322236
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "cffd9a36-acb9-4fae-af34-a1cf6f0af5bb",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -6146,6 +8633,19 @@
         "y": 0
       },
       "passOutcome": "intercepted"
+    },
+    {
+      "id": "d014943e-6825-4e4e-aeda-342c6c3feccc",
+      "type": "turnover",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 1490.9452506666676,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": true,
+      "start": {
+        "x": 60.41133533955008,
+        "y": 15.877197588832814
+      }
     },
     {
       "id": "d04cc0db-3679-4841-b961-301912c9149d",
@@ -6175,6 +8675,23 @@
       "start": {
         "x": 44.5635512411331,
         "y": 0.1812087553918218
+      }
+    },
+    {
+      "id": "d1a362e2-abab-48bf-885a-642b0df651d0",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2403.407285,
+      "teamId": "home",
+      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": true,
+      "start": {
+        "x": 8.306170898745336,
+        "y": 32.9471376574015
+      },
+      "end": {
+        "x": 8.306170898745336,
+        "y": 47.1815166066352
       }
     },
     {
@@ -6209,6 +8726,19 @@
       "end": {
         "x": 86.99811490111284,
         "y": 17.63846595728222
+      }
+    },
+    {
+      "id": "d21c8db4-54c5-4b79-ae70-bfc0151441a4",
+      "type": "offside",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2386.142767,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 12.066195526844808,
+        "y": 41.54147966448599
       }
     },
     {
@@ -6315,6 +8845,33 @@
       "passOutcome": "out"
     },
     {
+      "id": "db346a49-347e-450a-af35-584c8103fca3",
+      "type": "dribble",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2472.851414,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
+      "successful": false,
+      "start": {
+        "x": 41.609246176197786,
+        "y": 57.65587092776943
+      }
+    },
+    {
+      "id": "db702364-1593-4aa0-8777-d1176c613b60",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2368.453484,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 90.22099315376948,
+        "y": 36.97573547322236
+      }
+    },
+    {
       "id": "dbd94ad4-2433-4adf-9ff1-09516e72d4a9",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -6329,6 +8886,46 @@
       "end": {
         "x": 45.10069761657587,
         "y": 60.87874918042613
+      }
+    },
+    {
+      "id": "dc86aae6-840c-40e1-9405-14ac5db51585",
+      "type": "aerialDuel",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 1192.717437,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 28.916042359033156,
+        "y": 9.715075049166472
+      }
+    },
+    {
+      "id": "dc9a9961-80bc-4bb3-9f9d-896d2e8cdc66",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1902.907723,
+      "teamId": "home",
+      "playerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
+      "successful": true,
+      "start": {
+        "x": 6.4261585846955995,
+        "y": 33.75285722056566
+      }
+    },
+    {
+      "id": "de1106a5-35ea-45cf-a726-ef6eed2f683f",
+      "type": "pressingTrap",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 238.402566,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": true,
+      "start": {
+        "x": 58.56750568988724,
+        "y": 14.73406117680318
       }
     },
     {
@@ -6349,6 +8946,33 @@
       }
     },
     {
+      "id": "df1d4193-24b2-44b0-9f35-ea7d9fc5ab78",
+      "type": "dribble",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2228.321046,
+      "teamId": "home",
+      "playerId": "d48b3138-346e-433e-bc91-0f9188d948ee",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 30.32917229189937,
+        "y": 18.444185520446382
+      }
+    },
+    {
+      "id": "df4554bc-a7a1-493a-be9d-e34e056c0433",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2584.650884,
+      "teamId": "home",
+      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
+      "successful": true,
+      "start": {
+        "x": 31.67203823050633,
+        "y": 6.358392072983804
+      }
+    },
+    {
       "id": "dfb7dc08-55d3-4075-9c05-f4959e022667",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -6363,6 +8987,20 @@
       "end": {
         "x": 81.08950477124222,
         "y": 26.769954339809487
+      }
+    },
+    {
+      "id": "dfe9ae42-3555-4caa-8619-ed0d1f3c9fff",
+      "type": "groundDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2133.002584,
+      "teamId": "home",
+      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 82.7009438975706,
+        "y": 18.175612332724995
       }
     },
     {
@@ -6414,6 +9052,23 @@
       }
     },
     {
+      "id": "e3bbfe16-a0fb-49e8-9479-884f8d313108",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2283.851190278473,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 88.07240765199839,
+        "y": 28.91853984158061
+      },
+      "end": {
+        "x": 82.43237070984918,
+        "y": 17.63846595728222
+      }
+    },
+    {
       "id": "e4679844-5426-44da-b84c-545f0a710eb2",
       "type": "shot",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -6434,6 +9089,23 @@
           "x": 1.9132373767975253,
           "y": 32.332371797128026
         }
+      }
+    },
+    {
+      "id": "e49a1423-a222-420b-90a3-eee6af484895",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2299.9442676185304,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 73.30088232732191,
+        "y": 20.861344209938892
+      },
+      "end": {
+        "x": 54.50075918682455,
+        "y": 21.129917397660307
       }
     },
     {
@@ -6593,6 +9265,23 @@
       }
     },
     {
+      "id": "ea243c8a-e673-4cc3-9611-06e1dc0cb644",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2321.012403,
+      "teamId": "home",
+      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
+      "successful": true,
+      "start": {
+        "x": 44.832124428854485,
+        "y": 20.05562464677473
+      },
+      "end": {
+        "x": 35.4320628586058,
+        "y": 12.535575390575787
+      }
+    },
+    {
       "id": "ea5d9764-df1c-499c-9d17-831026621bc4",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -6678,6 +9367,25 @@
       }
     },
     {
+      "id": "ed0f4a07-2f6d-4b3e-b66f-7af1c283c39b",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2616.761286,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
+      "successful": false,
+      "start": {
+        "x": 9.649036837352298,
+        "y": 4.478379758934068
+      },
+      "end": {
+        "x": 5.083292646088665,
+        "y": 36.17001591005817
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "ed0fd0f6-d34e-4183-8eed-6d033153c298",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -6712,6 +9420,25 @@
       }
     },
     {
+      "id": "ed637399-b740-485b-abef-18c015e5ac6d",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2358.939491,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "3299cbe8-f9f6-4b91-8354-d76065bc3fb8",
+      "successful": false,
+      "start": {
+        "x": 35.70063604632719,
+        "y": 7.164111636147965
+      },
+      "end": {
+        "x": 9.649036837352298,
+        "y": 34.021430408287046
+      },
+      "passOutcome": "intercepted"
+    },
+    {
       "id": "eeb624d1-d20b-43f7-b811-0ac0c097c791",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -6743,6 +9470,82 @@
       "end": {
         "x": 26.569147663799924,
         "y": 55.507285425998305
+      }
+    },
+    {
+      "id": "ef121dbc-c8c7-4d2b-a079-7b0768bc163b",
+      "type": "shot",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1950.331809,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": false,
+      "start": {
+        "x": 21.197683909372103,
+        "y": 50.94154123473467
+      },
+      "shotTarget": {
+        "blocked": true
+      }
+    },
+    {
+      "id": "ef348d17-8475-4a5b-8054-790d25ac777b",
+      "type": "shot",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 1346.057281,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": true,
+      "start": {
+        "x": 9.060314175663791,
+        "y": 28.657896189622306
+      },
+      "shotTarget": {
+        "gx": 1.6217450641559388,
+        "gy": 0.16676602553682507
+      },
+      "shotContext": {
+        "defenders": [
+          {
+            "x": 9.33333308200038,
+            "y": 29.624999513849616
+          }
+        ],
+        "keeper": {
+          "x": 6.999999783436422,
+          "y": 29.291666185483336
+        }
+      }
+    },
+    {
+      "id": "efcafa90-3e7e-43e4-97ca-3d03881d5096",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2092.08902,
+      "teamId": "home",
+      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
+      "successful": true,
+      "start": {
+        "x": 67.6608453851727,
+        "y": 50.13582167157048
+      },
+      "end": {
+        "x": 86.19239533794865,
+        "y": 56.313004989162465
+      }
+    },
+    {
+      "id": "efcf7f14-4582-4f45-8e9d-fce384ebba81",
+      "type": "turnover",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 886.451755,
+      "teamId": "home",
+      "playerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": true,
+      "start": {
+        "x": 15.678890236786913,
+        "y": 33.22243140418996
       }
     },
     {
@@ -6782,6 +9585,36 @@
       "passOutcome": "intercepted"
     },
     {
+      "id": "f0d72943-49d5-4102-810d-e644611e495e",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2466.422303,
+      "teamId": "home",
+      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "successful": true,
+      "start": {
+        "x": 7.231878147859788,
+        "y": 31.604271718794536
+      }
+    },
+    {
+      "id": "f12b2909-cd77-4e10-8fb8-755f4608228e",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2553.422943,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 19.85481797076514,
+        "y": 19.518478271331958
+      },
+      "end": {
+        "x": 13.677634653173158,
+        "y": 22.47278333626724
+      }
+    },
+    {
       "id": "f1367c8a-f848-4390-a376-032c5fafaf7d",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -6799,6 +9632,32 @@
       }
     },
     {
+      "id": "f1443ec3-32d8-413e-a063-58b1c45d3970",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2644.87029,
+      "teamId": "home",
+      "playerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
+      "successful": true,
+      "start": {
+        "x": 4.8147194583672785,
+        "y": 36.17001591005817
+      }
+    },
+    {
+      "id": "f1b68364-a6b8-4db2-b6dd-a985a4198ac1",
+      "type": "clearance",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1961.086661,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 71.15229682555076,
+        "y": 29.992832592466186
+      }
+    },
+    {
       "id": "f1cdf9b0-4bbb-4362-b686-c45034890814",
       "type": "dribble",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -6810,6 +9669,37 @@
       "start": {
         "x": 38.6549411112625,
         "y": 17.90703914500361
+      }
+    },
+    {
+      "id": "f256363c-b714-4be5-b89c-b22cb5a8e3d9",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2684.625963,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 0.24897526710361717,
+        "y": 63.83305424536141
+      },
+      "end": {
+        "x": 6.4261585846955995,
+        "y": 4.746952946655455
+      }
+    },
+    {
+      "id": "f2b287a5-7ff3-429f-adb0-9d6a72093801",
+      "type": "aerialDuel",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1994.317637,
+      "teamId": "home",
+      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 45.90641717974003,
+        "y": 36.17001591005817
       }
     },
     {
@@ -6883,6 +9773,42 @@
       "start": {
         "x": 69.54085769922244,
         "y": 53.090126736505795
+      }
+    },
+    {
+      "id": "f5ea1ce4-7bda-4bbc-87e6-9abb4ef65054",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 1956.472154,
+      "teamId": "home",
+      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
+      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": false,
+      "start": {
+        "x": 10.991902775959261,
+        "y": 39.39289416271487
+      },
+      "end": {
+        "x": 70.61515045010799,
+        "y": 30.798552155630347
+      },
+      "passOutcome": "intercepted"
+    },
+    {
+      "id": "f64ad1ce-80be-466e-a10a-b6ff965ec631",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2281.435381572754,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 90.75813952921231,
+        "y": 46.91294341891381
+      },
+      "end": {
+        "x": 88.07240765199839,
+        "y": 28.649966653859224
       }
     },
     {
@@ -6971,6 +9897,20 @@
       }
     },
     {
+      "id": "f8812857-22b7-4c11-9b19-23f785f34238",
+      "type": "foul",
+      "videoId": "56d068a6-c583-4ef3-88d9-ed5c79d1992b",
+      "videoTime": 964.845005,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "secondPlayerId": "7f3da331-7335-4c28-9606-025c82c9bdbd",
+      "successful": true,
+      "start": {
+        "x": 66.34523111848807,
+        "y": 16.333651110289594
+      }
+    },
+    {
       "id": "f8d7e31d-867b-4c89-a49f-87a51a03f19d",
       "type": "dribble",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -7044,6 +9984,40 @@
       }
     },
     {
+      "id": "fac1f756-24a4-4221-9323-a29348fe32a8",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2497.558765,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 65.51225988340155,
+        "y": 15.221307267789683
+      },
+      "end": {
+        "x": 47.249283118346995,
+        "y": 20.05562464677473
+      }
+    },
+    {
+      "id": "fb59d6ef-0e36-4afb-bab1-57d199f5d82a",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2007.28357,
+      "teamId": "away",
+      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
+      "successful": true,
+      "start": {
+        "x": 76.2551873922572,
+        "y": 36.17001591005817
+      },
+      "end": {
+        "x": 53.426466435939005,
+        "y": 36.17001591005817
+      }
+    },
+    {
       "id": "fb6bd9bd-1d94-4cfb-84d4-a40dc98b9084",
       "type": "pass",
       "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
@@ -7086,6 +10060,23 @@
       "start": {
         "x": 74.91232145365024,
         "y": 18.71275870816777
+      }
+    },
+    {
+      "id": "fbfce06a-a509-487f-802a-9a4246de82b5",
+      "type": "pass",
+      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
+      "videoTime": 2699.0347251869202,
+      "teamId": "home",
+      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
+      "successful": true,
+      "start": {
+        "x": 32.74633098139191,
+        "y": 23.815649274874204
+      },
+      "end": {
+        "x": 65.2436866956802,
+        "y": 7.164111636147965
       }
     },
     {
@@ -7168,2548 +10159,6 @@
       "end": {
         "x": 66.31797944656574,
         "y": 13.341294953739975
-      }
-    },
-    {
-      "id": "7da7048d-de39-4a4b-86d3-188b0d677987",
-      "type": "offside",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1858.9870551161575,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 13.677634653173158,
-        "y": 34.55857678372982
-      }
-    },
-    {
-      "id": "bfdbec83-b0bf-4ff5-897c-42e727c9b612",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1878.646984,
-      "teamId": "home",
-      "playerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 14.214781028615931,
-        "y": 34.021430408287046
-      },
-      "end": {
-        "x": 42.14639255164059,
-        "y": 44.76435791714269
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "8b0375a5-fa0f-436d-b3cf-8095d00177ed",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1880.280257,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 44.026404865690296,
-        "y": 44.495784729421274
-      },
-      "end": {
-        "x": 12.603341902287582,
-        "y": 56.313004989162465
-      }
-    },
-    {
-      "id": "1530cc9d-68c6-4ba4-9d6b-95025d8d7301",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1882.893232,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": false,
-      "start": {
-        "x": 12.066195526844808,
-        "y": 56.85015136460527
-      }
-    },
-    {
-      "id": "2b4acc8f-4867-4b56-a634-e0070298bfbc",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1886.871619,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
-      "successful": false,
-      "start": {
-        "x": 11.529049151402035,
-        "y": 57.38729774004804
-      },
-      "end": {
-        "x": 13.40906146545177,
-        "y": 31.604271718794536
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "979bf93e-d3e9-4241-b6c3-9680bbd0cf0b",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1890.8879250091552,
-      "teamId": "home",
-      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
-      "successful": true,
-      "start": {
-        "x": 5.620439021531439,
-        "y": 56.58157817688388
-      },
-      "end": {
-        "x": 15.02050059178012,
-        "y": 57.65587092776943
-      }
-    },
-    {
-      "id": "1aa4ba65-dc20-4326-b12d-994722c6c863",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1892.704173,
-      "teamId": "home",
-      "playerId": "3299cbe8-f9f6-4b91-8354-d76065bc3fb8",
-      "successful": true,
-      "start": {
-        "x": 15.557646967222894,
-        "y": 57.924444115490815
-      },
-      "end": {
-        "x": 10.723329588237874,
-        "y": 46.6443702311924
-      }
-    },
-    {
-      "id": "80853966-dc5e-4571-97f2-65aaf003576d",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1894.57642,
-      "teamId": "home",
-      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 11.260475963680648,
-        "y": 46.6443702311924
-      },
-      "end": {
-        "x": 17.974805656715404,
-        "y": 52.284407173341606
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "328040b0-c043-43c1-87c0-7476cbcb2927",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1900.97844,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
-      "successful": false,
-      "start": {
-        "x": 6.157585396974213,
-        "y": 53.62727311194857
-      },
-      "end": {
-        "x": 7.231878147859788,
-        "y": 33.48428403284427
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "dc9a9961-80bc-4bb3-9f9d-896d2e8cdc66",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1902.907723,
-      "teamId": "home",
-      "playerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
-      "successful": true,
-      "start": {
-        "x": 6.4261585846955995,
-        "y": 33.75285722056566
-      }
-    },
-    {
-      "id": "58795397-c7cd-4466-94e5-9b5075d2e1cd",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1925.7616866666685,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": false,
-      "start": {
-        "x": 0.24897526710361717,
-        "y": 64
-      },
-      "end": {
-        "x": 6.694731772416986,
-        "y": 37.51288184866513
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "0b10ca4f-0197-4907-bc37-0c068c9b561e",
-      "type": "aerialDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1925.7616866666685,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": false,
-      "start": {
-        "x": 7.231878147859788,
-        "y": 37.78145503638652
-      }
-    },
-    {
-      "id": "b9686b9c-f1b4-4552-a0b2-151e13a0bdf9",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1925.7616866666685,
-      "teamId": "home",
-      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": true,
-      "start": {
-        "x": 6.4261585846955995,
-        "y": 37.244308660943744
-      }
-    },
-    {
-      "id": "b70a9c23-ba73-48aa-8cc2-c0e3d81f5b07",
-      "type": "shot",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1931.283106,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "360e9a25-0760-459e-af11-43d6307c0fda",
-      "successful": false,
-      "start": {
-        "x": 23.883415786586,
-        "y": 38.050028224107905
-      },
-      "shotTarget": {
-        "blocked": true
-      }
-    },
-    {
-      "id": "0218ec0c-3318-43dc-b68f-2f37ee765fa8",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1937.919701,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 28.717733165571047,
-        "y": 25.427088401202553
-      },
-      "end": {
-        "x": 17.169086093551243,
-        "y": 20.05562464677473
-      }
-    },
-    {
-      "id": "1775d236-c26a-4df2-b13a-e22ec085d210",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1940.5731039160767,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 17.43765928127263,
-        "y": 21.398490585381694
-      },
-      "end": {
-        "x": 12.334768714566195,
-        "y": 4.746952946655455
-      }
-    },
-    {
-      "id": "b1d618f2-408d-40b1-8e2b-66fda60bfa5f",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1943.273623,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": false,
-      "start": {
-        "x": 12.334768714566195,
-        "y": 3.6726601957699074
-      },
-      "end": {
-        "x": 9.380463649630912,
-        "y": 33.215710845122885
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "84d80f82-d3fd-4bcc-bd1a-37dcc09b9979",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1943.273623,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 8.306170898745336,
-        "y": 32.9471376574015
-      }
-    },
-    {
-      "id": "c85841fc-2109-40e1-93c5-2099dab25ba6",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1947.517263,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 29.523452728735208,
-        "y": 34.021430408287046
-      },
-      "end": {
-        "x": 21.197683909372103,
-        "y": 50.94154123473467
-      }
-    },
-    {
-      "id": "ef121dbc-c8c7-4d2b-a079-7b0768bc163b",
-      "type": "shot",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1950.331809,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": false,
-      "start": {
-        "x": 21.197683909372103,
-        "y": 50.94154123473467
-      },
-      "shotTarget": {
-        "blocked": true
-      }
-    },
-    {
-      "id": "f5ea1ce4-7bda-4bbc-87e6-9abb4ef65054",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1956.472154,
-      "teamId": "home",
-      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 10.991902775959261,
-        "y": 39.39289416271487
-      },
-      "end": {
-        "x": 70.61515045010799,
-        "y": 30.798552155630347
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "f1b68364-a6b8-4db2-b6dd-a985a4198ac1",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1961.086661,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 71.15229682555076,
-        "y": 29.992832592466186
-      }
-    },
-    {
-      "id": "894812ac-43ba-401f-93c6-9ba905e55a72",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1964.33479,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 35.4320628586058,
-        "y": 26.5013811520881
-      },
-      "end": {
-        "x": 32.47775779367052,
-        "y": 5.552672509819644
-      }
-    },
-    {
-      "id": "b1a76ff6-3f73-43dd-aa03-076468adb034",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1967.576458,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
-      "successful": false,
-      "start": {
-        "x": 32.47775779367052,
-        "y": 5.552672509819644
-      }
-    },
-    {
-      "id": "5e0c06ed-ccdf-46bf-b2c1-ff07f6b63edb",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1971.213701,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
-      "successful": false,
-      "start": {
-        "x": 9.917610025073685,
-        "y": 9.312697137919088
-      }
-    },
-    {
-      "id": "28c6a6e8-35a4-4404-b598-cec42bd5ff1e",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1974.671937,
-      "teamId": "home",
-      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 10.991902775959261,
-        "y": 11.46128263969024
-      },
-      "end": {
-        "x": 45.637843992018645,
-        "y": 10.924136264247437
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "cffc773d-2546-4d0e-8bc9-f79f83fadb97",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1981.707722,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
-      "successful": false,
-      "start": {
-        "x": 45.637843992018645,
-        "y": 11.192709451968824
-      },
-      "end": {
-        "x": 6.694731772416986,
-        "y": 36.97573547322236
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "809cef2d-a029-4e05-bee3-91b8b978e275",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1993.52151,
-      "teamId": "home",
-      "playerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 7.500451335581175,
-        "y": 34.827149971451206
-      },
-      "end": {
-        "x": 46.17499036746145,
-        "y": 35.90144272233678
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "f2b287a5-7ff3-429f-adb0-9d6a72093801",
-      "type": "aerialDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1994.317637,
-      "teamId": "home",
-      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 45.90641717974003,
-        "y": 36.17001591005817
-      }
-    },
-    {
-      "id": "9bdd7ceb-ecbb-4fad-94a2-b5e314d3fc3c",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 1998.570207,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 61.75223525530208,
-        "y": 18.981331895889156
-      },
-      "end": {
-        "x": 51.81502730961063,
-        "y": 23.27850289943143
-      }
-    },
-    {
-      "id": "04984137-0818-4179-bbd9-7f1bcba74697",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2002.615027087738,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 51.81502730961063,
-        "y": 23.27850289943143
-      },
-      "end": {
-        "x": 74.91232145365024,
-        "y": 35.09572315917262
-      }
-    },
-    {
-      "id": "fb59d6ef-0e36-4afb-bab1-57d199f5d82a",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2007.28357,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 76.2551873922572,
-        "y": 36.17001591005817
-      },
-      "end": {
-        "x": 53.426466435939005,
-        "y": 36.17001591005817
-      }
-    },
-    {
-      "id": "0742040c-bf1f-4466-bb61-eafe79cc52a3",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2011.114411,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 52.620746872774816,
-        "y": 34.827149971451206
-      },
-      "end": {
-        "x": 56.91791787631706,
-        "y": 18.981331895889156
-      }
-    },
-    {
-      "id": "21e430f2-a890-496e-8fce-d46c3a477331",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2012.691328,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 56.91791787631706,
-        "y": 18.981331895889156
-      },
-      "end": {
-        "x": 46.98070993062561,
-        "y": 6.626965260705191
-      }
-    },
-    {
-      "id": "556970dc-a6dc-4f0d-b7b1-262dde3cf719",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2014.1105960686646,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
-      "successful": false,
-      "start": {
-        "x": 46.98070993062561,
-        "y": 6.626965260705191
-      },
-      "end": {
-        "x": 20.66053753392933,
-        "y": 6.895538448426578
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "94c8e691-99d3-434c-9a1d-ee2a7fa51cf1",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2015.801301,
-      "teamId": "home",
-      "playerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
-      "successful": true,
-      "start": {
-        "x": 19.586244783043753,
-        "y": 7.164111636147965
-      }
-    },
-    {
-      "id": "656aefdc-c93d-492f-8365-7420d09cd157",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2048.608839,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 13.40906146545177,
-        "y": 0
-      },
-      "end": {
-        "x": 12.603341902287582,
-        "y": 6.358392072983804
-      }
-    },
-    {
-      "id": "34263249-c51f-48d5-95a3-1d59a8338554",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2052.272607,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
-      "successful": false,
-      "start": {
-        "x": 12.603341902287582,
-        "y": 6.358392072983804
-      },
-      "end": {
-        "x": 9.380463649630912,
-        "y": 2.5983674448843317
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "589cc482-b746-48da-a3f8-9759f1f74450",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2053.14297,
-      "teamId": "home",
-      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
-      "successful": true,
-      "start": {
-        "x": 8.574744086466723,
-        "y": 2.8669406326057185
-      }
-    },
-    {
-      "id": "9d03c0c3-6155-4d7a-801b-4af1429cc7ac",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2076.778589,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
-      "successful": false,
-      "start": {
-        "x": 10.454756400516459,
-        "y": 1.2555015062773691
-      },
-      "end": {
-        "x": 5.889012209252826,
-        "y": 19.787051459053345
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "139a7554-528b-4379-8784-105606d1a8df",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2079.302735,
-      "teamId": "home",
-      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
-      "successful": true,
-      "start": {
-        "x": 19.04909840760098,
-        "y": 30.798552155630347
-      },
-      "end": {
-        "x": 27.91201360240686,
-        "y": 57.65587092776943
-      }
-    },
-    {
-      "id": "9e07b1e9-0d75-4732-a527-6bae2bb3b439",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2092.08902,
-      "teamId": "home",
-      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 63.095101193909045,
-        "y": 52.284407173341606
-      }
-    },
-    {
-      "id": "efcafa90-3e7e-43e4-97ca-3d03881d5096",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2092.08902,
-      "teamId": "home",
-      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
-      "successful": true,
-      "start": {
-        "x": 67.6608453851727,
-        "y": 50.13582167157048
-      },
-      "end": {
-        "x": 86.19239533794865,
-        "y": 56.313004989162465
-      }
-    },
-    {
-      "id": "2d2775d3-d9de-4f31-b26d-125ea0323aff",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2096.442461,
-      "teamId": "home",
-      "playerId": "72454e3c-49d7-4542-afd8-1a7f36a106c0",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 92.63815184326205,
-        "y": 54.43299267511273
-      }
-    },
-    {
-      "id": "66bcddd6-59a7-48d9-ae53-c18c10ee34b9",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2120.156465,
-      "teamId": "home",
-      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 97.74104240996843,
-        "y": 62.75876149447586
-      },
-      "end": {
-        "x": 86.19239533794865,
-        "y": 10.118416701083277
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "91afb756-ad23-4119-96ad-8d937f4add6a",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2131.34975,
-      "teamId": "home",
-      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
-      "successful": true,
-      "start": {
-        "x": 78.67234608174971,
-        "y": 0.1812087553918218
-      },
-      "end": {
-        "x": 83.23809027301337,
-        "y": 18.71275870816777
-      }
-    },
-    {
-      "id": "dfe9ae42-3555-4caa-8619-ed0d1f3c9fff",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2133.002584,
-      "teamId": "home",
-      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 82.7009438975706,
-        "y": 18.175612332724995
-      }
-    },
-    {
-      "id": "548725bd-43ad-40df-99ca-9e4eb634dd62",
-      "type": "foul",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2139.247884,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": true,
-      "start": {
-        "x": 84.0438098361775,
-        "y": 9.312697137919088
-      }
-    },
-    {
-      "id": "5ee61404-79b3-459a-9199-f598fd225a59",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2150.373246,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 82.96951708529195,
-        "y": 9.0441239501977
-      },
-      "end": {
-        "x": 86.46096852567007,
-        "y": 16.29560001867526
-      }
-    },
-    {
-      "id": "4ecc85d6-90a5-48c2-a05c-b90b5f22a21b",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2154.5770260190734,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 86.99811490111284,
-        "y": 17.369892769560835
-      },
-      "end": {
-        "x": 91.02671271693367,
-        "y": 32.409991281958696
-      }
-    },
-    {
-      "id": "afc68c72-a2fb-4d08-8356-684374fa9aa0",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2160.3785016414186,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 91.02671271693367,
-        "y": 32.409991281958696
-      },
-      "end": {
-        "x": 82.7009438975706,
-        "y": 21.66706377310308
-      }
-    },
-    {
-      "id": "9a659dc7-a8a9-4698-a6ec-5e8ef577c494",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2168.486757,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 82.7009438975706,
-        "y": 21.66706377310308
-      },
-      "end": {
-        "x": 26.032001288357122,
-        "y": 63.295907869918636
-      },
-      "passOutcome": "out"
-    },
-    {
-      "id": "5d40da35-e1b3-41e3-a851-64388ddc4aa0",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2191.610985,
-      "teamId": "home",
-      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": true,
-      "start": {
-        "x": 24.151988974307386,
-        "y": 63.56448105764002
-      },
-      "end": {
-        "x": 20.123391158486527,
-        "y": 20.05562464677473
-      }
-    },
-    {
-      "id": "196a39e1-80d5-4752-be1f-33c7c6e40888",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2195.801019,
-      "teamId": "home",
-      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
-      "successful": true,
-      "start": {
-        "x": 20.66053753392933,
-        "y": 17.90703914500361
-      },
-      "end": {
-        "x": 39.46066067442666,
-        "y": 9.0441239501977
-      }
-    },
-    {
-      "id": "829fc24f-d611-42e0-9f51-95287816a545",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2202.453681,
-      "teamId": "home",
-      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 40.53495342531224,
-        "y": 8.506977574754927
-      },
-      "end": {
-        "x": 73.30088232732191,
-        "y": 33.75285722056566
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "6e6a7bab-681e-46e7-8e0c-07827b626a1c",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2207.074672,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 71.42087001327218,
-        "y": 31.872844906515923
-      },
-      "end": {
-        "x": 55.5750519377101,
-        "y": 8.775550762476314
-      }
-    },
-    {
-      "id": "32a3b613-4e12-4c8a-a635-b68903aa9dfa",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2208.910869,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 55.5750519377101,
-        "y": 8.775550762476314
-      },
-      "end": {
-        "x": 38.1177947358197,
-        "y": 3.6726601957699074
-      }
-    },
-    {
-      "id": "30c9cc1f-b08e-487d-8b2d-9f993e39a7eb",
-      "type": "dribble",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2214.708633,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
-      "successful": true,
-      "start": {
-        "x": 38.1177947358197,
-        "y": 3.6726601957699074
-      }
-    },
-    {
-      "id": "6018e977-c034-4a09-bda2-f73822b0f24d",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2219.849703,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
-      "successful": false,
-      "start": {
-        "x": 25.763428100635736,
-        "y": 3.404087008048492
-      },
-      "end": {
-        "x": 11.529049151402035,
-        "y": 9.0441239501977
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "73f624e3-4676-4a09-a0d1-092d3d47aa3a",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2226.052069,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "360e9a25-0760-459e-af11-43d6307c0fda",
-      "successful": false,
-      "start": {
-        "x": 30.86631866734217,
-        "y": 16.29560001867526
-      }
-    },
-    {
-      "id": "df1d4193-24b2-44b0-9f35-ea7d9fc5ab78",
-      "type": "dribble",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2228.321046,
-      "teamId": "home",
-      "playerId": "d48b3138-346e-433e-bc91-0f9188d948ee",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 30.32917229189937,
-        "y": 18.444185520446382
-      }
-    },
-    {
-      "id": "c4da5bcd-5970-4cb9-bf16-cf470b7475be",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2232.454416,
-      "teamId": "home",
-      "playerId": "d48b3138-346e-433e-bc91-0f9188d948ee",
-      "successful": true,
-      "start": {
-        "x": 35.96920923404858,
-        "y": 17.10131958183942
-      },
-      "end": {
-        "x": 45.90641717974003,
-        "y": 25.427088401202553
-      }
-    },
-    {
-      "id": "35a598e0-5619-4874-8c2a-afbfbbac0ea9",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2236.002367,
-      "teamId": "home",
-      "playerId": "72454e3c-49d7-4542-afd8-1a7f36a106c0",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 46.443563555182834,
-        "y": 25.427088401202553
-      }
-    },
-    {
-      "id": "271f0faf-dce7-4868-9afd-6d00e0f9356d",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2237.770589,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 48.59214905695396,
-        "y": 21.129917397660307
-      },
-      "end": {
-        "x": 29.523452728735208,
-        "y": 39.12432097499348
-      }
-    },
-    {
-      "id": "756a10e8-ca9b-41ef-b7c7-7de8df3b47ea",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2238.834521,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": false,
-      "start": {
-        "x": 30.32917229189937,
-        "y": 39.12432097499348
-      },
-      "end": {
-        "x": 23.07769622342184,
-        "y": 29.455686217023413
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "9e22dc03-1a15-4c8c-8ea5-c28df9628944",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2238.834521,
-      "teamId": "home",
-      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": true,
-      "start": {
-        "x": 21.734830284814876,
-        "y": 29.992832592466186
-      }
-    },
-    {
-      "id": "66cb4c1b-5b67-4218-b43a-ed64bcbcb86a",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2242.469712,
-      "teamId": "home",
-      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
-      "successful": true,
-      "start": {
-        "x": 19.04909840760098,
-        "y": 16.564173206396646
-      },
-      "end": {
-        "x": 33.820623732277454,
-        "y": 24.88994202575975
-      }
-    },
-    {
-      "id": "99f2ce28-ee25-4300-929f-fb9c47ec4b93",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2245.397352,
-      "teamId": "home",
-      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
-      "successful": true,
-      "start": {
-        "x": 34.89491648316303,
-        "y": 25.69566158892394
-      },
-      "end": {
-        "x": 40.53495342531224,
-        "y": 25.427088401202553
-      }
-    },
-    {
-      "id": "50e79482-6cdd-4a2c-849e-433890085058",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2247.746976,
-      "teamId": "home",
-      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
-      "successful": true,
-      "start": {
-        "x": 42.14639255164059,
-        "y": 25.158515213481166
-      },
-      "end": {
-        "x": 55.037905562267326,
-        "y": 30.798552155630347
-      }
-    },
-    {
-      "id": "6d394da9-3569-494f-90b8-528c655930fe",
-      "type": "shot",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2255.216169,
-      "teamId": "home",
-      "playerId": "72454e3c-49d7-4542-afd8-1a7f36a106c0",
-      "successful": false,
-      "start": {
-        "x": 80.82093158352086,
-        "y": 17.10131958183942
-      },
-      "shotTarget": {
-        "gx": 8.115938520639121,
-        "gy": 0.17643223075578796
-      },
-      "shotContext": {
-        "defenders": [],
-        "keeper": {
-          "x": 98,
-          "y": 33.33239928666219
-        }
-      }
-    },
-    {
-      "id": "0a40ee0a-af44-49f9-b384-d8de0c924152",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2273.757887,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 93.98101778186896,
-        "y": 35.36429634689401
-      },
-      "end": {
-        "x": 91.56385909237645,
-        "y": 46.6443702311924
-      }
-    },
-    {
-      "id": "f64ad1ce-80be-466e-a10a-b6ff965ec631",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2281.435381572754,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 90.75813952921231,
-        "y": 46.91294341891381
-      },
-      "end": {
-        "x": 88.07240765199839,
-        "y": 28.649966653859224
-      }
-    },
-    {
-      "id": "e3bbfe16-a0fb-49e8-9479-884f8d313108",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2283.851190278473,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 88.07240765199839,
-        "y": 28.91853984158061
-      },
-      "end": {
-        "x": 82.43237070984918,
-        "y": 17.63846595728222
-      }
-    },
-    {
-      "id": "8f5ffe92-ff77-45c7-93b1-84e4f2141847",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2291.277962236511,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 82.43237070984918,
-        "y": 17.63846595728222
-      },
-      "end": {
-        "x": 86.99811490111284,
-        "y": 24.88994202575975
-      }
-    },
-    {
-      "id": "97524065-6799-4d1f-92a4-443066335920",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2295.008651,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 86.99811490111284,
-        "y": 24.88994202575975
-      },
-      "end": {
-        "x": 57.99221062720261,
-        "y": 24.08422246259559
-      }
-    },
-    {
-      "id": "b30c80af-5f3f-43f1-9649-84c8e9a2f748",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2296.5134117444154,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 59.33507656580957,
-        "y": 23.27850289943143
-      },
-      "end": {
-        "x": 73.30088232732191,
-        "y": 20.861344209938892
-      }
-    },
-    {
-      "id": "e49a1423-a222-420b-90a3-eee6af484895",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2299.9442676185304,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 73.30088232732191,
-        "y": 20.861344209938892
-      },
-      "end": {
-        "x": 54.50075918682455,
-        "y": 21.129917397660307
-      }
-    },
-    {
-      "id": "6c60ad32-d1bc-463d-9c01-c54f4597ed1e",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2305.320217,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
-      "successful": false,
-      "start": {
-        "x": 54.50075918682455,
-        "y": 21.129917397660307
-      },
-      "end": {
-        "x": 12.334768714566195,
-        "y": 16.564173206396646
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "31de3a1a-11b5-4e6b-85e9-784c65a331ed",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2309.812555,
-      "teamId": "home",
-      "playerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
-      "successful": true,
-      "start": {
-        "x": 8.037597711023949,
-        "y": 28.91853984158061
-      },
-      "end": {
-        "x": 10.991902775959261,
-        "y": 12.2670022028544
-      }
-    },
-    {
-      "id": "41a17636-310e-486a-8d2d-adad88d873f8",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2312.3606243242493,
-      "teamId": "home",
-      "playerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
-      "successful": true,
-      "start": {
-        "x": 10.991902775959261,
-        "y": 13.07272176601856
-      },
-      "end": {
-        "x": 20.66053753392933,
-        "y": 3.9412333834912943
-      }
-    },
-    {
-      "id": "2afa908f-08ee-4149-b801-9b0226c05659",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2318.911809,
-      "teamId": "home",
-      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
-      "successful": true,
-      "start": {
-        "x": 20.66053753392933,
-        "y": 3.9412333834912943
-      },
-      "end": {
-        "x": 44.29497805341171,
-        "y": 19.787051459053345
-      }
-    },
-    {
-      "id": "ea243c8a-e673-4cc3-9611-06e1dc0cb644",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2321.012403,
-      "teamId": "home",
-      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
-      "successful": true,
-      "start": {
-        "x": 44.832124428854485,
-        "y": 20.05562464677473
-      },
-      "end": {
-        "x": 35.4320628586058,
-        "y": 12.535575390575787
-      }
-    },
-    {
-      "id": "ca0d6c34-35c8-4d47-a420-273a20311265",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2328.650994,
-      "teamId": "home",
-      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
-      "successful": true,
-      "start": {
-        "x": 35.4320628586058,
-        "y": 13.878441329182749
-      },
-      "end": {
-        "x": 51.81502730961063,
-        "y": 57.924444115490815
-      }
-    },
-    {
-      "id": "1560aaab-9768-4a10-b87e-c1da75b48d6e",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2331.094585,
-      "teamId": "home",
-      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 52.620746872774816,
-        "y": 57.924444115490815
-      },
-      "end": {
-        "x": 68.73513813605825,
-        "y": 43.42149197853573
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "7633c731-f6d4-453b-8e63-6b06d6e7f8f2",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2341.485093,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 59.066503378088214,
-        "y": 42.078626039928764
-      },
-      "end": {
-        "x": 81.08950477124222,
-        "y": 53.895846299669955
-      }
-    },
-    {
-      "id": "34d889f6-dc65-4e2c-8c4e-bfa41e2a9d92",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2342.998703,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 80.82093158352086,
-        "y": 54.16441948739134
-      },
-      "end": {
-        "x": 73.30088232732191,
-        "y": 31.872844906515923
-      }
-    },
-    {
-      "id": "caa9ea90-ee30-44b5-bb86-dd0d446f6e9a",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2346.5835511831056,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 73.30088232732191,
-        "y": 31.872844906515923
-      },
-      "end": {
-        "x": 65.51225988340155,
-        "y": 16.027026830953872
-      }
-    },
-    {
-      "id": "359cb655-184b-4060-bd26-8410010c41d4",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2353.172848,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 65.51225988340155,
-        "y": 16.027026830953872
-      },
-      "end": {
-        "x": 35.70063604632719,
-        "y": 6.626965260705191
-      }
-    },
-    {
-      "id": "ed637399-b740-485b-abef-18c015e5ac6d",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2358.939491,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "3299cbe8-f9f6-4b91-8354-d76065bc3fb8",
-      "successful": false,
-      "start": {
-        "x": 35.70063604632719,
-        "y": 7.164111636147965
-      },
-      "end": {
-        "x": 9.649036837352298,
-        "y": 34.021430408287046
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "35f23e72-70f1-4a86-a428-bbf92cf86f7f",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2358.939491,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": false,
-      "start": {
-        "x": 22.809123035700452,
-        "y": 38.31860141182929
-      }
-    },
-    {
-      "id": "8b0f382d-61f0-42b1-b9a4-1407ce392300",
-      "type": "foul",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2361.203174,
-      "teamId": "home",
-      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 25.49485491291435,
-        "y": 37.51288184866513
-      }
-    },
-    {
-      "id": "72d93fa6-ef87-469d-8b84-a2b348161479",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2363.235938,
-      "teamId": "home",
-      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
-      "successful": true,
-      "start": {
-        "x": 45.637843992018645,
-        "y": 54.16441948739134
-      },
-      "end": {
-        "x": 67.39227219745129,
-        "y": 41.00433328904322
-      }
-    },
-    {
-      "id": "713d3b8e-9e19-4c0d-9fc9-e1651c8066d3",
-      "type": "turnover",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2365.906231,
-      "teamId": "home",
-      "playerId": "72454e3c-49d7-4542-afd8-1a7f36a106c0",
-      "successful": true,
-      "start": {
-        "x": 71.42087001327218,
-        "y": 39.93004053815764
-      }
-    },
-    {
-      "id": "db702364-1593-4aa0-8777-d1176c613b60",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2368.453484,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 90.22099315376948,
-        "y": 36.97573547322236
-      }
-    },
-    {
-      "id": "5d86397c-7353-4cb4-a16e-d1c9847b83cd",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2368.453484,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 90.22099315376948,
-        "y": 36.97573547322236
-      }
-    },
-    {
-      "id": "30e417a1-308e-40f3-8869-8460320eef04",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2374.011805,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 63.36367438163046,
-        "y": 63.295907869918636
-      },
-      "end": {
-        "x": 70.8837236378294,
-        "y": 45.57007748030685
-      }
-    },
-    {
-      "id": "8afd090e-fefb-4b26-a0e1-416d270e73de",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2375.723614,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 68.73513813605825,
-        "y": 46.91294341891381
-      }
-    },
-    {
-      "id": "16fda2d5-2ded-4bc1-8d71-4373afb3ba43",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2381.460911,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 26.30057447607851,
-        "y": 26.232807964366714
-      },
-      "end": {
-        "x": 40.26638023759085,
-        "y": 34.55857678372982
-      }
-    },
-    {
-      "id": "d21c8db4-54c5-4b79-ae70-bfc0151441a4",
-      "type": "offside",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2386.142767,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 12.066195526844808,
-        "y": 41.54147966448599
-      }
-    },
-    {
-      "id": "1dc84568-99a2-4e4f-a641-5cfdaef330c1",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2399.412601,
-      "teamId": "home",
-      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": true,
-      "start": {
-        "x": 9.380463649630912,
-        "y": 47.450089794356586
-      },
-      "end": {
-        "x": 8.037597711023949,
-        "y": 31.604271718794536
-      }
-    },
-    {
-      "id": "d1a362e2-abab-48bf-885a-642b0df651d0",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2403.407285,
-      "teamId": "home",
-      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": true,
-      "start": {
-        "x": 8.306170898745336,
-        "y": 32.9471376574015
-      },
-      "end": {
-        "x": 8.306170898745336,
-        "y": 47.1815166066352
-      }
-    },
-    {
-      "id": "a54c55d5-4f44-45d3-837e-223dc4df453c",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2405.689198,
-      "teamId": "home",
-      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": true,
-      "start": {
-        "x": 8.574744086466723,
-        "y": 48.25580935752075
-      },
-      "end": {
-        "x": 20.66053753392933,
-        "y": 57.65587092776943
-      }
-    },
-    {
-      "id": "4ac47886-0d74-4aad-b294-44c1aa46a235",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2410.820874,
-      "teamId": "home",
-      "playerId": "3299cbe8-f9f6-4b91-8354-d76065bc3fb8",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 22.809123035700452,
-        "y": 58.1930173032122
-      },
-      "end": {
-        "x": 40.53495342531224,
-        "y": 63.83305424536141
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "1a8c1dfa-302d-4970-8768-0a74f8e60524",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2421.059502,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": false,
-      "start": {
-        "x": 40.26638023759085,
-        "y": 63.295907869918636
-      },
-      "end": {
-        "x": 18.780525219879593,
-        "y": 56.85015136460527
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "c3a26bdd-a038-40ec-9250-4475b8f331d1",
-      "type": "aerialDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2421.059502,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": false,
-      "start": {
-        "x": 18.511952032158177,
-        "y": 56.58157817688388
-      }
-    },
-    {
-      "id": "3de807fa-6b0f-48e2-8d3f-b833af1c3168",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2426.567019,
-      "teamId": "home",
-      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
-      "successful": true,
-      "start": {
-        "x": 18.780525219879593,
-        "y": 51.478687610177445
-      },
-      "end": {
-        "x": 30.597745479620784,
-        "y": 56.313004989162465
-      }
-    },
-    {
-      "id": "637b092e-6f41-4897-aaed-0cce3a5a866a",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2429.402193,
-      "teamId": "home",
-      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
-      "successful": true,
-      "start": {
-        "x": 31.940611418227718,
-        "y": 57.65587092776943
-      },
-      "end": {
-        "x": 37.04350198493415,
-        "y": 32.409991281958696
-      }
-    },
-    {
-      "id": "67cd1ed3-3761-4ce1-b074-6928855639b0",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2430.838774,
-      "teamId": "home",
-      "playerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
-      "successful": true,
-      "start": {
-        "x": 37.04350198493415,
-        "y": 32.409991281958696
-      },
-      "end": {
-        "x": 43.220685302526135,
-        "y": 41.272906476764604
-      }
-    },
-    {
-      "id": "6e9e5e67-23be-4983-91d3-4e9cff31bd0e",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2438.012447,
-      "teamId": "home",
-      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
-      "successful": true,
-      "start": {
-        "x": 40.26638023759085,
-        "y": 43.42149197853573
-      },
-      "end": {
-        "x": 47.78642949378977,
-        "y": 14.952734080068296
-      }
-    },
-    {
-      "id": "1a0364ea-a7e1-448f-835b-b6494a74f9a9",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2442.676265,
-      "teamId": "home",
-      "playerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 53.426466435939005,
-        "y": 13.07272176601856
-      },
-      "end": {
-        "x": 70.34657726238657,
-        "y": 24.352795650316978
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "a0d4692f-6d36-497a-8b8b-a80f63f1d0a0",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2445.016329,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 79.4780656449139,
-        "y": 27.30710071525229
-      },
-      "end": {
-        "x": 92.36957865554064,
-        "y": 26.5013811520881
-      }
-    },
-    {
-      "id": "4357fbe6-5484-4f00-886c-b4bd5142b0e5",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2447.4651560877383,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 92.36957865554064,
-        "y": 26.5013811520881
-      }
-    },
-    {
-      "id": "32026669-490f-4138-961b-3e9edd6beb54",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2461.930166,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 33.820623732277454,
-        "y": 43.9586383539785
-      },
-      "end": {
-        "x": 8.574744086466723,
-        "y": 8.506977574754927
-      }
-    },
-    {
-      "id": "adc62655-1587-4b43-9bd9-4b127e3632f8",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2463.212735,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 8.574744086466723,
-        "y": 8.506977574754927
-      },
-      "end": {
-        "x": 11.797622339123421,
-        "y": 21.66706377310308
-      }
-    },
-    {
-      "id": "71a0f1d0-8a7b-45c6-b142-203acec36a57",
-      "type": "turnover",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2463.212735,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 12.066195526844808,
-        "y": 24.08422246259559
-      }
-    },
-    {
-      "id": "f0d72943-49d5-4102-810d-e644611e495e",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2466.422303,
-      "teamId": "home",
-      "playerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": true,
-      "start": {
-        "x": 7.231878147859788,
-        "y": 31.604271718794536
-      }
-    },
-    {
-      "id": "7f745c33-2ebc-4d83-973c-1c3a08c28782",
-      "type": "aerialDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2466.422303,
-      "teamId": "home",
-      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 43.48925849024752,
-        "y": 34.827149971451206
-      }
-    },
-    {
-      "id": "db346a49-347e-450a-af35-584c8103fca3",
-      "type": "dribble",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2472.851414,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
-      "successful": false,
-      "start": {
-        "x": 41.609246176197786,
-        "y": 57.65587092776943
-      }
-    },
-    {
-      "id": "c4d460b1-2031-4872-8eaf-5d29045a1c77",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2476.78374,
-      "teamId": "home",
-      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 43.48925849024752,
-        "y": 57.38729774004804
-      },
-      "end": {
-        "x": 81.35807795896363,
-        "y": 34.55857678372982
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "b40e7fda-194b-47bb-b08c-deda70fbf07b",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2493.263595,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 79.74663883263526,
-        "y": 42.88434560309295
-      },
-      "end": {
-        "x": 65.78083307112297,
-        "y": 13.878441329182749
-      }
-    },
-    {
-      "id": "fac1f756-24a4-4221-9323-a29348fe32a8",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2497.558765,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 65.51225988340155,
-        "y": 15.221307267789683
-      },
-      "end": {
-        "x": 47.249283118346995,
-        "y": 20.05562464677473
-      }
-    },
-    {
-      "id": "13271906-606c-4dd2-a394-4de6a4c3d713",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2500.640169,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 47.51785630606838,
-        "y": 20.05562464677473
-      },
-      "end": {
-        "x": 62.55795481846627,
-        "y": 10.118416701083277
-      }
-    },
-    {
-      "id": "ac236f29-1efa-4528-a41b-cac05ac23181",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2505.343115,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 62.55795481846627,
-        "y": 10.118416701083277
-      },
-      "end": {
-        "x": 29.523452728735208,
-        "y": 7.969831199312154
-      }
-    },
-    {
-      "id": "3707a634-956b-491a-b80a-1da9d4e75af2",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2508.218381,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 29.523452728735208,
-        "y": 7.969831199312154
-      },
-      "end": {
-        "x": 44.026404865690296,
-        "y": 7.164111636147965
-      }
-    },
-    {
-      "id": "39c9ba0f-3b94-4e17-ad86-7238d3621a2e",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2510.3206958550413,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 44.026404865690296,
-        "y": 7.164111636147965
-      },
-      "end": {
-        "x": 59.066503378088214,
-        "y": 18.175612332724995
-      }
-    },
-    {
-      "id": "751f894a-cad8-4d30-bcf4-471981f336f2",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2513.487917102997,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 59.066503378088214,
-        "y": 17.90703914500361
-      },
-      "end": {
-        "x": 67.39227219745129,
-        "y": 34.55857678372982
-      }
-    },
-    {
-      "id": "680500cc-68a7-426b-a4c3-e98806cbe249",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2519.095887,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 67.39227219745129,
-        "y": 34.55857678372982
-      },
-      "end": {
-        "x": 37.84922154809831,
-        "y": 6.626965260705191
-      }
-    },
-    {
-      "id": "60b4b8b5-3159-431c-a9cd-2f0e2f62f4d1",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2523.622497,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 37.84922154809831,
-        "y": 6.626965260705191
-      },
-      "end": {
-        "x": 14.214781028615931,
-        "y": 23.27850289943143
-      }
-    },
-    {
-      "id": "9529a575-faec-4753-ba00-9098a15c373a",
-      "type": "offside",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2525.381,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 13.40906146545177,
-        "y": 24.621368838038364
-      }
-    },
-    {
-      "id": "1a56f5fd-1088-44b9-b9e7-13be231927e9",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2543.314495,
-      "teamId": "home",
-      "playerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
-      "successful": true,
-      "start": {
-        "x": 5.083292646088665,
-        "y": 27.844247090695063
-      },
-      "end": {
-        "x": 17.169086093551243,
-        "y": 11.729855827411626
-      }
-    },
-    {
-      "id": "38fe809c-bc02-425b-acfe-e5301bf8abd7",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2551.004928,
-      "teamId": "home",
-      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 16.900512905829856,
-        "y": 6.089818885262417
-      },
-      "end": {
-        "x": 15.82622015494428,
-        "y": 32.9471376574015
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "ae412cd0-c90f-47b5-ad98-1247c8a56e17",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2553.422943,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 17.43765928127263,
-        "y": 32.14141809423731
-      },
-      "end": {
-        "x": 20.66053753392933,
-        "y": 19.24990508361057
-      }
-    },
-    {
-      "id": "f12b2909-cd77-4e10-8fb8-755f4608228e",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2553.422943,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 19.85481797076514,
-        "y": 19.518478271331958
-      },
-      "end": {
-        "x": 13.677634653173158,
-        "y": 22.47278333626724
-      }
-    },
-    {
-      "id": "c8d31437-a5ef-44a7-87bd-e65af8fea0d7",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2554.01351,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": false,
-      "start": {
-        "x": 13.40906146545177,
-        "y": 22.741356523988628
-      }
-    },
-    {
-      "id": "03efffb0-d8ab-4206-a07b-0059edae7190",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2559.399427,
-      "teamId": "home",
-      "playerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
-      "successful": true,
-      "start": {
-        "x": 5.620439021531439,
-        "y": 30.52997896790896
-      },
-      "end": {
-        "x": 23.07769622342184,
-        "y": 42.34719922765015
-      }
-    },
-    {
-      "id": "3846faf2-e209-4c9c-bb9e-a40f731d6ad8",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2562.354049,
-      "teamId": "home",
-      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
-      "successful": true,
-      "start": {
-        "x": 24.420562162028773,
-        "y": 44.76435791714269
-      },
-      "end": {
-        "x": 37.04350198493415,
-        "y": 35.90144272233678
-      }
-    },
-    {
-      "id": "c6c733b4-f8f8-41d1-a484-59371bbd3a94",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2564.6205821335143,
-      "teamId": "home",
-      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
-      "successful": true,
-      "start": {
-        "x": 37.31207517265554,
-        "y": 36.17001591005817
-      },
-      "end": {
-        "x": 51.00930774644647,
-        "y": 52.284407173341606
-      }
-    },
-    {
-      "id": "8e1d8793-c782-487d-aa88-34c10846fb8d",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2569.096932,
-      "teamId": "home",
-      "playerId": "ab4a3803-f18a-4f1a-bb44-50aa49c5309a",
-      "successful": true,
-      "start": {
-        "x": 51.81502730961063,
-        "y": 54.16441948739134
-      },
-      "end": {
-        "x": 75.71804101681442,
-        "y": 60.07302961726194
-      }
-    },
-    {
-      "id": "2eb1c919-01d9-454f-9e6d-09555d2340dc",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2573.076587,
-      "teamId": "home",
-      "playerId": "b770ba28-77b4-4a20-a2b2-e6c95085a169",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 81.89522433440641,
-        "y": 58.99873686637639
-      },
-      "end": {
-        "x": 90.75813952921231,
-        "y": 36.97573547322236
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "77968579-53a6-418a-8ffe-00f57f4e68fc",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2582.313895,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 90.4895663414909,
-        "y": 36.97573547322236
-      },
-      "end": {
-        "x": 33.014904169113294,
-        "y": 6.895538448426578
-      }
-    },
-    {
-      "id": "df4554bc-a7a1-493a-be9d-e34e056c0433",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2584.650884,
-      "teamId": "home",
-      "playerId": "e2c8ffd0-93b9-4be7-8950-b3f06d0faa5e",
-      "successful": true,
-      "start": {
-        "x": 31.67203823050633,
-        "y": 6.358392072983804
-      }
-    },
-    {
-      "id": "3e2fef6b-306a-4b9b-8956-d629bf5aca64",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2611.437689,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 29.523452728735208,
-        "y": 0.1812087553918218
-      },
-      "end": {
-        "x": 10.454756400516459,
-        "y": 3.1355138203271053
-      }
-    },
-    {
-      "id": "ed0f4a07-2f6d-4b3e-b66f-7af1c283c39b",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2616.761286,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
-      "successful": false,
-      "start": {
-        "x": 9.649036837352298,
-        "y": 4.478379758934068
-      },
-      "end": {
-        "x": 5.083292646088665,
-        "y": 36.17001591005817
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "8f81e7d9-9459-4ee6-aaa4-036d518bef54",
-      "type": "shot",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2634.685905,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "9d5433a0-4497-4e29-ad5a-814a9dd9c425",
-      "successful": false,
-      "start": {
-        "x": 5.620439021531439,
-        "y": 40.19861372587903
-      },
-      "shotTarget": {
-        "gx": 0.6031748449915451,
-        "gy": 1.967145764403293
-      },
-      "shotContext": {
-        "defenders": [],
-        "keeper": {
-          "x": 0.5798673907519714,
-          "y": 34.16575552794067
-        }
-      }
-    },
-    {
-      "id": "53ae97ec-6f69-47b6-a564-a868b26382ea",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2642.328912,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
-      "successful": false,
-      "start": {
-        "x": 6.4261585846955995,
-        "y": 63.83305424536141
-      },
-      "end": {
-        "x": 5.083292646088665,
-        "y": 36.17001591005817
-      },
-      "passOutcome": "intercepted"
-    },
-    {
-      "id": "f1443ec3-32d8-413e-a063-58b1c45d3970",
-      "type": "clearance",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2644.87029,
-      "teamId": "home",
-      "playerId": "bfbddcb4-c7e1-429f-90b1-e2180e567c73",
-      "successful": true,
-      "start": {
-        "x": 4.8147194583672785,
-        "y": 36.17001591005817
-      }
-    },
-    {
-      "id": "b2aa5c63-ab67-4bfc-9570-e0d76d6edb48",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2651.970619,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "a6eee479-88f3-4f3a-8e9a-15027be03414",
-      "successful": false,
-      "start": {
-        "x": 7.231878147859788,
-        "y": 42.34719922765015
-      }
-    },
-    {
-      "id": "f256363c-b714-4be5-b89c-b22cb5a8e3d9",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2684.625963,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": true,
-      "start": {
-        "x": 0.24897526710361717,
-        "y": 63.83305424536141
-      },
-      "end": {
-        "x": 6.4261585846955995,
-        "y": 4.746952946655455
-      }
-    },
-    {
-      "id": "9766742c-0c9b-4358-b5e8-f12ea3a9a7fd",
-      "type": "groundDuel",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2688.192467,
-      "teamId": "away",
-      "playerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "secondPlayerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
-      "successful": false,
-      "start": {
-        "x": 6.157585396974213,
-        "y": 5.552672509819644
-      }
-    },
-    {
-      "id": "06e7c62f-ccb4-423e-b92a-cd0b73df052e",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2694.814833,
-      "teamId": "home",
-      "playerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
-      "successful": true,
-      "start": {
-        "x": 36.50635560949138,
-        "y": 6.626965260705191
-      },
-      "end": {
-        "x": 31.940611418227718,
-        "y": 24.08422246259559
-      }
-    },
-    {
-      "id": "fbfce06a-a509-487f-802a-9a4246de82b5",
-      "type": "pass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2699.0347251869202,
-      "teamId": "home",
-      "playerId": "360e9a25-0760-459e-af11-43d6307c0fda",
-      "successful": true,
-      "start": {
-        "x": 32.74633098139191,
-        "y": 23.815649274874204
-      },
-      "end": {
-        "x": 65.2436866956802,
-        "y": 7.164111636147965
-      }
-    },
-    {
-      "id": "c8f23285-fef2-4921-9f62-ce4824a5117c",
-      "type": "keyPass",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2701.664226,
-      "teamId": "home",
-      "playerId": "0c3a05d5-3b5b-4c54-96f2-cc9e36626b0d",
-      "successful": true,
-      "start": {
-        "x": 77.86662651858552,
-        "y": 9.312697137919088
-      },
-      "end": {
-        "x": 84.31238302389892,
-        "y": 33.75285722056566
-      }
-    },
-    {
-      "id": "785feb13-f5b7-4dc7-804b-c70166a23f76",
-      "type": "shot",
-      "videoId": "4b323f8d-cbee-46bd-a817-c195263d9ebe",
-      "videoTime": 2702.185678,
-      "teamId": "home",
-      "playerId": "72454e3c-49d7-4542-afd8-1a7f36a106c0",
-      "secondPlayerId": "d3b05e11-b84d-45ca-b76f-850b5def9ff0",
-      "successful": false,
-      "start": {
-        "x": 85.1181025870631,
-        "y": 35.632869534615395
-      },
-      "shotTarget": {
-        "gx": 3.8964411137685664,
-        "gy": 0.9997487979500441
-      },
-      "shotContext": {
-        "defenders": [],
-        "keeper": {
-          "x": 98,
-          "y": 32.832385541895114
-        }
       }
     }
   ]
