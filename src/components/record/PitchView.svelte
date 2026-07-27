@@ -3,6 +3,7 @@
   import { pitchMarkings } from '../../lib/geometry/pitch';
   import { shotIsOnTarget } from '../../lib/stats/aggregate';
   import type { EventDetails } from '../../lib/describe';
+  import { t } from '../../lib/i18n/translations';
 
   interface Props {
     length: number;
@@ -87,7 +88,7 @@
   }
 
   function teamColor(teamId: string): string {
-    return teams?.find((t) => t.id === teamId)?.color ?? '#ffffff';
+    return teams?.find((tm) => tm.id === teamId)?.color ?? '#ffffff';
   }
 </script>
 
@@ -100,7 +101,7 @@
   onclick={handleClick}
   oncontextmenu={handleContextMenu}
   role={interactive ? 'button' : 'img'}
-  aria-label="Football pitch"
+  aria-label={t('record.pitchView.ariaLabel')}
 >
   <!-- grass -->
   <rect
@@ -218,7 +219,7 @@
   >
     <div class="popup-head">
       <b>{d.title}</b>
-      <button class="popup-x" title="Close" onclick={() => (selected = null)}>✕</button>
+      <button class="popup-x" title={t('common.close')} onclick={() => (selected = null)}>✕</button>
     </div>
     {#if d.outcome}
       <p style="color: {d.outcome.good ? 'var(--good)' : 'var(--bad)'}">{d.outcome.text}</p>

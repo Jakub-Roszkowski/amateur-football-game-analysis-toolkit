@@ -1,8 +1,9 @@
 <script lang="ts">
   import { session } from '../../lib/state/session.svelte';
   import { draftHint } from '../../lib/recorder/draft-machine';
-  import { ACTION_DEFS } from '../../lib/recorder/action-defs';
+  import { actionLabel } from '../../lib/recorder/action-defs';
   import { playerById } from '../../lib/stats/aggregate';
+  import { t } from '../../lib/i18n/translations';
 
   const project = $derived(session.project!);
   const draft = $derived(session.draft);
@@ -14,7 +15,7 @@
     draft.secondPlayerId ? (playerById(project.teams, draft.secondPlayerId)?.name ?? '?') : null,
   );
   const teamColor = $derived(
-    draft.teamId ? project.teams.find((t) => t.id === draft.teamId)?.color : undefined,
+    draft.teamId ? project.teams.find((tm) => tm.id === draft.teamId)?.color : undefined,
   );
   const empty = $derived(!draft.playerId && !draft.action && draft.phase === 'building');
 </script>
@@ -26,9 +27,9 @@
     <span class="dim">{draftHint(draft)}</span>
   {:else}
     <span class="chip">
-      {#if playerName}<b style="color: {teamColor}">{playerName}</b>{:else}<i class="dim">player?</i>{/if}
+      {#if playerName}<b style="color: {teamColor}">{playerName}</b>{:else}<i class="dim">{t('record.draftHud.playerPlaceholder')}</i>{/if}
       ·
-      {#if draft.action}<b>{ACTION_DEFS[draft.action].label}</b>{:else}<i class="dim">action?</i>{/if}
+      {#if draft.action}<b>{actionLabel(draft.action)}</b>{:else}<i class="dim">{t('record.draftHud.actionPlaceholder')}</i>{/if}
       {#if draft.successful !== undefined}
         · <b style="color: {draft.successful ? 'var(--good)' : 'var(--bad)'}">
           {draft.successful ? '✓' : '✗'}</b>
@@ -40,15 +41,15 @@
       <button
         class="intercepted"
         onclick={() => session.dispatch({ kind: 'passIntercepted' })}
-        title="Mark intercepted without naming who"
+        title={t('record.draftHud.interceptedTitle')}
       >
-        ⚡ Intercepted
+        ⚡ {t('record.draftHud.intercepted')}
       </button>
       <button class="out" onclick={() => session.dispatch({ kind: 'passOut' })}>
-        ⤫ Out of bounds
+        ⤫ {t('record.draftHud.outOfBounds')}
       </button>
     {/if}
-    <button onclick={() => session.cancelDraft()} title="Cancel (Esc)">Esc ✕</button>
+    <button onclick={() => session.cancelDraft()} title={t('record.draftHud.cancelTitle')}>Esc ✕</button>
   {/if}
 </div>
 

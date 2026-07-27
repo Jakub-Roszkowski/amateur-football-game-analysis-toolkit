@@ -3,7 +3,7 @@ import { aggregate, playerById, shotIsOnTarget, type Ratio } from '../stats/aggr
 import { normalizeEvent } from '../stats/normalize';
 import { xgForEvent } from '../stats/xg';
 import { xtForPass } from '../stats/xt';
-import { matchClock, formatClock, sortedVideos } from '../video/playlist';
+import { matchClock, squadChangeClock, formatClock, sortedVideos } from '../video/playlist';
 import { ACTION_DEFS } from '../recorder/action-defs';
 import { possessionSummary } from '../recorder/possession';
 
@@ -115,8 +115,7 @@ export function teamsTable(project: Project, events: MatchEvent[]): Table {
 
 export function squadChangesTable(project: Project): Table {
   const videos = sortedVideos(project.videos);
-  const clockOf = (c: { videoId: string; videoTime: number }) =>
-    matchClock(videos, c.videoId, c.videoTime);
+  const clockOf = (c: Parameters<typeof squadChangeClock>[1]) => squadChangeClock(videos, c);
   const sorted = [...project.squadChanges].sort((a, b) => clockOf(a) - clockOf(b));
   const name = (id?: string): string => (id ? (playerById(project.teams, id)?.name ?? id) : '');
 

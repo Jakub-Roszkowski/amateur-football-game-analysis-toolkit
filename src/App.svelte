@@ -4,6 +4,7 @@
   import SetupWizard from './components/setup/SetupWizard.svelte';
   import RecordPanel from './components/record/RecordPanel.svelte';
   import { isFsAccessSupported } from './lib/project';
+  import { t } from './lib/i18n/translations';
 
   const supported = isFsAccessSupported();
 </script>
@@ -11,10 +12,10 @@
 {#if !supported}
   <div class="unsupported">
     <div>
-      <h1>Browser not supported</h1>
+      <h1>{t('app.unsupported.heading')}</h1>
       <p>
-        This tool needs the File System Access API to remember where your video files live.
-        Please open it in <strong>Chrome</strong> or <strong>Edge</strong>.
+        {t('app.unsupported.prefix')} <strong>Chrome</strong> {t('app.unsupported.or')}
+        <strong>Edge</strong>.
       </p>
     </div>
   </div>

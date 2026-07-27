@@ -5,11 +5,12 @@
   import { parseYouTubeId } from '../../lib/video/youtube';
   import { clampPitchLength, clampPitchWidth, IFAB } from '../../lib/geometry/pitch';
   import { findConflicts, bindKey, keyLabel } from '../../lib/input/keymap';
-  import { ACTION_DEFS, ACTION_ORDER } from '../../lib/recorder/action-defs';
+  import { ACTION_ORDER, actionLabel } from '../../lib/recorder/action-defs';
   import { formatVideoTime } from '../../lib/video/playlist';
   import * as db from '../../lib/db/db';
   import PitchView from '../record/PitchView.svelte';
   import BindButton from './BindButton.svelte';
+  import { t } from '../../lib/i18n/translations';
 
   const project = $derived(session.project!);
   const conflicts = $derived(project ? findConflicts(project) : new Map<string, string[]>());
@@ -21,7 +22,7 @@
     const picked = await window
       .showOpenFilePicker({
         multiple: true,
-        types: [{ description: 'Video', accept: { 'video/*': ['.mp4', '.m4v', '.webm', '.mov'] } }],
+        types: [{ description: t('common.videoFileType'), accept: { 'video/*': ['.mp4', '.m4v', '.webm', '.mov'] } }],
       })
       .catch(() => null);
     if (!picked) return;
@@ -42,11 +43,11 @@
   }
 
   function addYouTube() {
-    const input = window.prompt('Paste a YouTube video URL (or the 11-character video id):');
+    const input = window.prompt(t('setup.videos.promptUrl'));
     if (!input) return;
     const id = parseYouTubeId(input);
     if (!id) {
-      session.toast('That does not look like a YouTube video URL');
+      session.toast(t('setup.videos.notYouTubeUrl'));
       return;
     }
     project.videos.push(createYouTubeVideoRef(id, project.videos.length));
@@ -92,12 +93,12 @@
   const sortedVideos = $derived([...project.videos].sort((a, b) => a.order - b.order));
 
   function validate(): string | null {
-    if (!project.name.trim()) return 'Give the project a name';
-    if (project.videos.length === 0) return 'Add at least one video';
-    for (const t of project.teams) {
-      if (t.players.length === 0) return `Add at least one player to ${t.name}`;
+    if (!project.name.trim()) return t('setup.validate.name');
+    if (project.videos.length === 0) return t('setup.validate.video');
+    for (const tm of project.teams) {
+      if (tm.players.length === 0) return t('setup.validate.player', { team: tm.name });
     }
-    if (conflicts.size > 0) return 'Resolve the key binding conflicts (marked red)';
+    if (conflicts.size > 0) return t('setup.validate.conflicts');
     return null;
   }
 
@@ -124,7 +125,7 @@
     busy = true;
     const missing = await session.enterProject($state.snapshot(project));
     busy = false;
-    if (missing.length > 0) session.toast('Some videos could not be opened — use Locate in the player');
+    if (missing.length > 0) session.toast(t('setup.validate.someVideosFailed'));
     session.screen = 'record';
   }
 
@@ -133,7 +134,7 @@
       session.screen = 'record';
       return;
     }
-    if (window.confirm('Discard this new project?')) {
+    if (window.confirm(t('setup.confirmDiscard'))) {
       await db.deleteProject(project.id);
       session.closeProject();
       session.screen = 'projects';
@@ -143,28 +144,28 @@
 
 <div class="wrap">
   <header class="row">
-    <h1>{editing ? 'Project settings' : 'New project'}</h1>
+    <h1>{editing ? t('setup.title.settings') : t('setup.title.new')}</h1>
     <div class="grow"></div>
-    <button onclick={discard}>{editing ? 'Back' : 'Discard'}</button>
+    <button onclick={discard}>{editing ? t('setup.back') : t('setup.discard')}</button>
     <button class="primary" onclick={finish} disabled={busy}>
-      {editing ? 'Save & return' : 'Start recording →'}
+      {editing ? t('setup.saveReturn') : t('setup.startRecording')}
     </button>
   </header>
 
   <section>
-    <h2>1. Match</h2>
+    <h2>{t('setup.match.heading')}</h2>
     <div class="row">
-      <label for="pname">Project name</label>
+      <label for="pname">{t('setup.match.projectName')}</label>
       <input id="pname" type="text" bind:value={project.name} style="width: 280px" />
     </div>
   </section>
 
   <section>
-    <h2>2. Pitch size</h2>
+    <h2>{t('setup.pitch.heading')}</h2>
     <div class="pitch-setup">
       <div class="fields">
         <div class="row">
-          <label for="plen">Length (m)</label>
+          <label for="plen">{t('setup.pitch.length')}</label>
           <input
             id="plen"
             type="number"
@@ -175,7 +176,7 @@
           />
         </div>
         <div class="row">
-          <label for="pwid">Width (m)</label>
+          <label for="pwid">{t('setup.pitch.width')}</label>
           <input
             id="pwid"
             type="number"
@@ -185,10 +186,7 @@
             onchange={() => (project.pitch.width = clampPitchWidth(project.pitch.width || 68))}
           />
         </div>
-        <p class="dim">
-          Penalty box, center circle and goals keep their official IFAB size whatever
-          the pitch dimensions.
-        </p>
+        <p class="dim">{t('setup.pitch.note')}</p>
       </div>
       <div class="preview">
         <PitchView length={project.pitch.length || 105} width={project.pitch.width || 68} />
@@ -197,62 +195,83 @@
   </section>
 
   <section>
-    <h2>3. Videos</h2>
+    <h2>{t('setup.videos.heading')}</h2>
     <div class="row">
-      <button onclick={addVideos} disabled={busy}>+ Add video file(s)</button>
-      <button onclick={addYouTube} disabled={busy}>+ Add YouTube link</button>
-      <span class="dim">YouTube clips stream from the internet; the video owner must allow embedding.</span>
+      <button onclick={addVideos} disabled={busy}>{t('setup.videos.addFiles')}</button>
+      <button onclick={addYouTube} disabled={busy}>{t('setup.videos.addYouTube')}</button>
+      <span class="dim">{t('setup.videos.youtubeHint')}</span>
     </div>
     {#if sortedVideos.length > 0}
-      <table style="margin-top: 10px">
-        <thead>
-          <tr>
-            <th>#</th><th>File</th><th>Label</th><th>Kickoff at (s)</th>
-            <th>Duration</th><th>{project.teams[0].name} attacks</th><th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {#each sortedVideos as v (v.id)}
+      <div class="table-scroll">
+        <table style="margin-top: 10px">
+          <thead>
             <tr>
-              <td>
-                <button onclick={() => moveVideo(v, -1)} title="Move up">↑</button>
-                <button onclick={() => moveVideo(v, 1)} title="Move down">↓</button>
-              </td>
-              <td class="dim">
-                {#if v.sourceType === 'youtube'}<span title="YouTube">▶</span>{/if}
-                {v.fileName}
-              </td>
-              <td><input type="text" bind:value={v.periodLabel} style="width: 90px" /></td>
-              <td>
-                <input type="number" min="0" bind:value={v.kickoffOffset} title="Seconds into the file where play starts" />
-              </td>
-              <td class="dim">{v.duration ? formatVideoTime(v.duration) : '?'}</td>
-              <td>
-                <button onclick={() => (v.homeAttack = v.homeAttack === 'ltr' ? 'rtl' : 'ltr')}>
-                  {v.homeAttack === 'ltr' ? '→ right' : '← left'}
-                </button>
-              </td>
-              <td><button class="danger" onclick={() => removeVideo(v)}>✕</button></td>
+              <th>{t('setup.videos.col.hash')}</th><th>{t('setup.videos.col.file')}</th>
+              <th>{t('setup.videos.col.label')}</th><th>{t('setup.videos.col.gapBefore')}</th>
+              <th>{t('setup.videos.col.kickoffAt')}</th><th>{t('setup.videos.col.duration')}</th>
+              <th>{t('setup.videos.col.attacks', { team: project.teams[0].name })}</th><th></th>
             </tr>
-          {/each}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {#each sortedVideos as v (v.id)}
+              <tr>
+                <td>
+                  <button onclick={() => moveVideo(v, -1)} title={t('common.moveUp')}>↑</button>
+                  <button onclick={() => moveVideo(v, 1)} title={t('common.moveDown')}>↓</button>
+                </td>
+                <td class="dim">
+                  {#if v.sourceType === 'youtube'}<span title={t('setup.videos.youtubeBadge')}>▶</span>{/if}
+                  {v.fileName}
+                </td>
+                <td><input type="text" bind:value={v.periodLabel} style="width: 90px" /></td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    style="width: 70px"
+                    value={v.gapBeforeSeconds ?? 0}
+                    oninput={(e) => (v.gapBeforeSeconds = Number(e.currentTarget.value) || 0)}
+                    title={t('setup.videos.gapBeforeTitle')}
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    min="0"
+                    style="width: 70px"
+                    bind:value={v.kickoffOffset}
+                    title={t('setup.videos.kickoffTitle')}
+                  />
+                </td>
+                <td class="dim">{v.duration ? formatVideoTime(v.duration) : '?'}</td>
+                <td>
+                  <button onclick={() => (v.homeAttack = v.homeAttack === 'ltr' ? 'rtl' : 'ltr')}>
+                    {v.homeAttack === 'ltr' ? t('setup.videos.attackRight') : t('setup.videos.attackLeft')}
+                  </button>
+                </td>
+                <td><button class="danger" onclick={() => removeVideo(v)}>✕</button></td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+      <p class="dim" style="margin-top: 8px; font-size: 0.85em">{t('setup.videos.legend')}</p>
     {/if}
   </section>
 
   <section>
-    <h2>4. Squads</h2>
+    <h2>{t('setup.squads.heading')}</h2>
     <p class="dim">
-      Click a key button, then press the new key. Team 1 defaults to
+      {t('setup.squads.instructionsPrefix')}
       <kbd>1</kbd>–<kbd>0</kbd> <kbd>U</kbd> <kbd>I</kbd> <kbd>O</kbd> <kbd>P</kbd>
-      <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>N</kbd> <kbd>M</kbd>; team 2 uses the
-      same keys with <kbd>⇧ Shift</kbd>.
+      <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>N</kbd> <kbd>M</kbd>
+      {t('setup.squads.instructionsSuffix')} <kbd>⇧ Shift</kbd>.
     </p>
     <div class="teams">
       {#each project.teams as team (team.id)}
         <div class="team" style="--team: {team.color}">
           <div class="row team-head">
-            <input type="color" bind:value={team.color} title="Team color" />
+            <input type="color" bind:value={team.color} title={t('setup.squads.teamColorTitle')} />
             <input type="text" bind:value={team.name} style="flex: 1; font-weight: 600" />
           </div>
           <label class="row anon-toggle">
@@ -261,15 +280,10 @@
               checked={team.anonymous}
               onchange={(e) => setAnonymous(team, e.currentTarget.checked)}
             />
-            No individual players (one shared shortcut)
+            {t('setup.squads.anonToggle')}
           </label>
           {#if team.anonymous}
-            <p class="dim" style="margin: 6px 0">
-              Handy for an opponent you're not tracking player-by-player — this one
-              key tags the whole team, and fouls/duels/saves against them commit
-              without asking who. Any other players already entered stay saved,
-              just inactive while this is on.
-            </p>
+            <p class="dim" style="margin: 6px 0">{t('setup.squads.anonExplain')}</p>
             {#if team.players[0]}
               <div class="row player">
                 <BindButton
@@ -279,7 +293,7 @@
                 />
                 <input
                   type="text"
-                  placeholder="Label (optional)"
+                  placeholder={t('setup.squads.labelOptional')}
                   bind:value={team.players[0].name}
                   style="flex: 1"
                 />
@@ -301,8 +315,13 @@
                   bind:value={p.number}
                   style="width: 3.4em"
                 />
-                <input type="text" placeholder="Player name" bind:value={p.name} style="flex: 1" />
-                <select bind:value={p.position} title="Position" style="width: 5em">
+                <input
+                  type="text"
+                  placeholder={t('setup.squads.playerName')}
+                  bind:value={p.name}
+                  style="flex: 1"
+                />
+                <select bind:value={p.position} title={t('setup.squads.positionTitle')} style="width: 5em">
                   <option value={null}>—</option>
                   {#each POSITIONS as pos (pos)}
                     <option value={pos}>{pos}</option>
@@ -311,7 +330,7 @@
                 <button class="danger" onclick={() => removePlayer(team, p.id)}>✕</button>
               </div>
             {/each}
-            <button onclick={() => addPlayer(team)} style="margin-top: 6px">+ Add player</button>
+            <button onclick={() => addPlayer(team)} style="margin-top: 6px">{t('setup.squads.addPlayer')}</button>
           {/if}
         </div>
       {/each}
@@ -319,12 +338,8 @@
   </section>
 
   <section>
-    <h2>5. Starting XI</h2>
-    <p class="dim">
-      Pick each team's 11 starters. Event tagging locks to only the players
-      currently on the pitch once a team reaches exactly 11 — leave it
-      partial (or empty) to keep tagging unrestricted, as before.
-    </p>
+    <h2>{t('setup.xi.heading')}</h2>
+    <p class="dim">{t('setup.xi.instructions')}</p>
     <div class="teams">
       {#each project.teams as team (team.id)}
         <div class="team" style="--team: {team.color}">
@@ -338,7 +353,7 @@
             {/if}
           </div>
           {#if team.anonymous}
-            <p class="dim">No individual players — lineup tracking doesn't apply.</p>
+            <p class="dim">{t('setup.xi.noIndividual')}</p>
           {:else}
             <div class="chips">
               {#each team.players as p (p.id)}
@@ -349,7 +364,7 @@
                   disabled={!on && team.startingXI.length >= 11}
                   onclick={() => toggleStarter(team, p.id)}
                 >
-                  {p.number != null ? `${p.number} ` : ''}{p.name || '(unnamed)'}
+                  {p.number != null ? `${p.number} ` : ''}{p.name || t('common.unnamed')}
                   {#if p.position}<span class="dim">· {p.position}</span>{/if}
                 </button>
               {/each}
@@ -361,7 +376,7 @@
   </section>
 
   <section>
-    <h2>6. Action keys</h2>
+    <h2>{t('setup.actions.heading')}</h2>
     <div class="actions-grid">
       {#each ACTION_ORDER as action (action)}
         <div class="row">
@@ -371,25 +386,22 @@
             conflict={conflicts.has(project.actionBindings[action])}
             onchange={(b) => (project.actionBindings[action] = b.code)}
           />
-          <span>{ACTION_DEFS[action].label}</span>
+          <span>{actionLabel(action)}</span>
         </div>
       {/each}
     </div>
     {#if conflicts.size > 0}
       <div class="conflicts">
         {#each [...conflicts] as [key, owners] (key)}
-          <p>⚠ <kbd>{keyLabel(key.replace('S+', '⇧'))}</kbd> is bound to: {owners.join(', ')}</p>
+          <p>{t('setup.actions.boundTo', { key: keyLabel(key.replace('S+', '⇧')), owners: owners.join(', ') })}</p>
         {/each}
       </div>
     {/if}
   </section>
 
   <section>
-    <h2>7. Possession keys</h2>
-    <p class="dim">
-      A separate set from player/action keys — press one any time to mark who
-      has the ball; it stays that way until you press one of the other two.
-    </p>
+    <h2>{t('setup.possession.heading')}</h2>
+    <p class="dim">{t('setup.possession.instructions')}</p>
     <div class="actions-grid">
       <div class="row">
         <BindButton
@@ -398,7 +410,7 @@
           conflict={conflicts.has(project.possessionBindings.home)}
           onchange={(b) => (project.possessionBindings.home = b.code)}
         />
-        <span>{project.teams[0].name} possession</span>
+        <span>{t('setup.possession.teamPossession', { team: project.teams[0].name })}</span>
       </div>
       <div class="row">
         <BindButton
@@ -407,7 +419,7 @@
           conflict={conflicts.has(project.possessionBindings.away)}
           onchange={(b) => (project.possessionBindings.away = b.code)}
         />
-        <span>{project.teams[1].name} possession</span>
+        <span>{t('setup.possession.teamPossession', { team: project.teams[1].name })}</span>
       </div>
       <div class="row">
         <BindButton
@@ -416,19 +428,17 @@
           conflict={conflicts.has(project.possessionBindings.out)}
           onchange={(b) => (project.possessionBindings.out = b.code)}
         />
-        <span>Ball out of play</span>
+        <span>{t('setup.possession.ballOut')}</span>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>8. Playback settings</h2>
-    <p class="dim">
-      Not key bindings, but related transport tuning.
-    </p>
+    <h2>{t('setup.playback.heading')}</h2>
+    <p class="dim">{t('setup.playback.notKeyBindings')}</p>
     <div class="row">
       <label for="pb-arrow">
-        <kbd>⇧</kbd>+<kbd>←</kbd>/<kbd>→</kbd> jump (seconds)
+        <kbd>⇧</kbd>+<kbd>←</kbd>/<kbd>→</kbd> {t('setup.playback.jumpLabel')}
       </label>
       <input
         id="pb-arrow"
@@ -438,12 +448,12 @@
         bind:value={project.playbackSettings.arrowStepSeconds}
         style="width: 5em"
       />
-      <span class="dim">Plain <kbd>←</kbd>/<kbd>→</kbd> always steps one frame.</span>
+      <span class="dim">
+        {t('setup.playback.plainArrowPrefix')} <kbd>←</kbd>/<kbd>→</kbd>
+        {t('setup.playback.plainArrowSuffix')}
+      </span>
     </div>
-    <p class="dim" style="margin-top: 10px">
-      Scroll the mouse wheel over the video to change playback speed — up for
-      faster, down for slower.
-    </p>
+    <p class="dim" style="margin-top: 10px">{t('setup.playback.wheelHint')}</p>
   </section>
 </div>
 
@@ -458,6 +468,11 @@
 
   header {
     margin-bottom: 20px;
+  }
+
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
   }
 
   .grow {

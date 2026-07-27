@@ -35,7 +35,11 @@ function stats(partial: Partial<PlayerStats>): PlayerStats {
   };
 }
 
-const clearances: RadarMetric = { key: 'clearances', label: 'Clearances', value: (s) => s.clearances };
+const clearances: RadarMetric = {
+  key: 'clearances',
+  labelKey: 'stats.metric.clearances',
+  value: (s) => s.clearances,
+};
 
 describe('normalizedPct', () => {
   it('scales relative to the best performer in the pool, min pinned at 0', () => {

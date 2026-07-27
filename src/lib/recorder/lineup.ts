@@ -1,6 +1,6 @@
 import type { Position, SquadChange, Team, VideoRef } from '../types';
 import { visibleRoster } from '../types';
-import { matchClock } from '../video/playlist';
+import { squadChangeClock } from '../video/playlist';
 
 export interface LineupEntry {
   onPitch: boolean;
@@ -38,7 +38,7 @@ export function computeLineup(
 
   const changes = squadChanges
     .filter((c) => c.teamId === team.id)
-    .map((c) => ({ c, clock: matchClock(videos, c.videoId, c.videoTime) }))
+    .map((c) => ({ c, clock: squadChangeClock(videos, c) }))
     .filter(({ clock }) => clock <= atClock)
     .sort((a, b) => a.clock - b.clock);
 

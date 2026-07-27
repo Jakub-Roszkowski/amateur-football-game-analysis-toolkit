@@ -1,7 +1,8 @@
 <script lang="ts">
   import { session } from '../../lib/state/session.svelte';
-  import { ACTION_DEFS, ACTION_ORDER } from '../../lib/recorder/action-defs';
+  import { ACTION_ORDER, actionLabel } from '../../lib/recorder/action-defs';
   import { keyLabel } from '../../lib/input/keymap';
+  import { t } from '../../lib/i18n/translations';
 
   const project = $derived(session.project!);
   let open = $state(true);
@@ -10,9 +11,9 @@
 
 <div class="panel">
   <button class="fold" onclick={() => (open = !open)}>
-    <span class="arrow">{open ? '▾' : '▸'}</span> Actions
+    <span class="arrow">{open ? '▾' : '▸'}</span> {t('record.actionPanel.heading')}
     {#if !open && session.draft.action}
-      <span class="dim">— {ACTION_DEFS[session.draft.action].label}</span>
+      <span class="dim">— {actionLabel(session.draft.action)}</span>
     {/if}
   </button>
   {#if open}
@@ -24,18 +25,18 @@
         onclick={() => session.dispatch({ kind: 'action', action })}
       >
           <kbd>{keyLabel(project.actionBindings[action])}</kbd>
-          <span>{ACTION_DEFS[action].label}</span>
+          <span>{actionLabel(action)}</span>
         </button>
       {/each}
     </div>
     <button class="fold sub" onclick={() => (legendOpen = !legendOpen)}>
-      <span class="arrow">{legendOpen ? '▾' : '▸'}</span> Legend
+      <span class="arrow">{legendOpen ? '▾' : '▸'}</span> {t('record.actionPanel.legend')}
     </button>
     {#if legendOpen}
       <div class="legend">
-        <p><span class="lmb">LMB</span> on pitch = successful</p>
-        <p><span class="rmb">RMB</span> on pitch = unsuccessful</p>
-        <p class="dim"><kbd>Esc</kbd> cancels the current event</p>
+        <p><span class="lmb">{t('common.lmb')}</span> {t('record.actionPanel.lmbSuccessful')}</p>
+        <p><span class="rmb">{t('common.rmb')}</span> {t('record.actionPanel.rmbUnsuccessful')}</p>
+        <p class="dim"><kbd>Esc</kbd> {t('record.actionPanel.escCancels')}</p>
       </div>
     {/if}
   {/if}

@@ -1,4 +1,5 @@
 import type { ActionType, BindableAction } from '../types';
+import { t, type TranslationKey } from '../i18n/translations';
 
 export type FinishMode = 'none' | 'endPoint' | 'secondPlayer' | 'goalModal';
 
@@ -126,3 +127,69 @@ export const ACTION_ORDER: BindableAction[] = [
   'shot', 'pass', 'keyPass', 'offside', 'groundDuel', 'aerialDuel', 'dribble',
   'clearance', 'save', 'foul', 'turnover',
 ];
+
+/**
+ * `ActionDef.label`/`successHint`/`failHint` above stay fixed English —
+ * `src/lib/export/tables.ts` writes them into CSV/XLSX/JSON exports, a data
+ * contract that must not change with the UI language. These translated
+ * variants are what every on-screen component should read instead.
+ */
+const ACTION_LABEL_KEY: Record<ActionType, TranslationKey> = {
+  pass: 'action.pass.label',
+  keyPass: 'action.keyPass.label',
+  shot: 'action.shot.label',
+  offside: 'action.offside.label',
+  groundDuel: 'action.groundDuel.label',
+  aerialDuel: 'action.aerialDuel.label',
+  dribble: 'action.dribble.label',
+  clearance: 'action.clearance.label',
+  interception: 'action.interception.label',
+  save: 'action.save.label',
+  foul: 'action.foul.label',
+  turnover: 'action.turnover.label',
+};
+
+const ACTION_SUCCESS_HINT_KEY: Record<ActionType, TranslationKey> = {
+  pass: 'action.pass.success',
+  keyPass: 'action.keyPass.success',
+  shot: 'action.shot.success',
+  offside: 'action.offside.success',
+  groundDuel: 'action.groundDuel.success',
+  aerialDuel: 'action.aerialDuel.success',
+  dribble: 'action.dribble.success',
+  clearance: 'action.clearance.success',
+  interception: 'action.interception.success',
+  save: 'action.save.success',
+  foul: 'action.foul.success',
+  turnover: 'action.turnover.success',
+};
+
+const ACTION_FAIL_HINT_KEY: Record<ActionType, TranslationKey> = {
+  pass: 'action.pass.fail',
+  keyPass: 'action.keyPass.fail',
+  shot: 'action.shot.fail',
+  offside: 'action.offside.fail',
+  groundDuel: 'action.groundDuel.fail',
+  aerialDuel: 'action.aerialDuel.fail',
+  dribble: 'action.dribble.fail',
+  clearance: 'action.clearance.fail',
+  interception: 'action.interception.fail',
+  save: 'action.save.fail',
+  foul: 'action.foul.fail',
+  turnover: 'action.turnover.fail',
+};
+
+/** Translated action label for on-screen display (export keeps `.label` fixed English). */
+export function actionLabel(action: ActionType): string {
+  return t(ACTION_LABEL_KEY[action]);
+}
+
+/** Translated success-outcome hint for on-screen display. */
+export function actionSuccessHint(action: ActionType): string {
+  return t(ACTION_SUCCESS_HINT_KEY[action]);
+}
+
+/** Translated failure-outcome hint for on-screen display. */
+export function actionFailHint(action: ActionType): string {
+  return t(ACTION_FAIL_HINT_KEY[action]);
+}

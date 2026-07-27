@@ -2,6 +2,7 @@ import type { ActionType, MatchEvent, Point, ShotTarget, TeamId } from '../types
 import { otherTeam } from '../types';
 import { ACTION_DEFS } from './action-defs';
 import { isOnTarget } from '../geometry/goal';
+import { t } from '../i18n/translations';
 
 /**
  * The event draft the user assembles: pick player + action in any order, then
@@ -125,10 +126,10 @@ function reduceBuilding(state: DraftState, input: ActiveInput): DraftResult {
         return {
           state,
           error: !state.playerId && !state.action
-            ? 'Select a player and an action first'
+            ? t('record.draft.selectPlayerAndAction')
             : !state.playerId
-              ? 'Select a player first'
-              : 'Select an action first',
+              ? t('record.draft.selectPlayer')
+              : t('record.draft.selectAction'),
         };
       }
       const filled: DraftState = {
@@ -152,13 +153,13 @@ function reduceBuilding(state: DraftState, input: ActiveInput): DraftResult {
       }
     }
     case 'goalTarget':
-      return { state, error: 'No shot in progress' };
+      return { state, error: t('record.draft.noShotInProgress') };
     case 'passOut':
     case 'passIntercepted':
-      return { state, error: 'No failed pass in progress' };
+      return { state, error: t('record.draft.noFailedPassInProgress') };
     case 'shotDefenders':
     case 'shotKeeper':
-      return { state, error: 'No shot in progress' };
+      return { state, error: t('record.draft.noShotInProgress') };
   }
 }
 
@@ -167,11 +168,11 @@ function secondPlayerCheck(state: DraftState, input: { teamId: TeamId; playerId:
   const wantTeam = def.secondPlayerTeam === 'same' ? state.teamId! : otherTeam(state.teamId!);
   if (input.teamId !== wantTeam) {
     return def.secondPlayerTeam === 'same'
-      ? 'Second player must be a teammate'
-      : 'Second player must be an opponent';
+      ? t('record.draft.secondPlayerTeammate')
+      : t('record.draft.secondPlayerOpponent');
   }
   if (input.playerId === state.playerId) {
-    return 'Second player must be a different player';
+    return t('record.draft.secondPlayerDifferent');
   }
   return null;
 }
@@ -180,7 +181,7 @@ function reduceAwaitEnd(state: DraftState, input: ActiveInput): DraftResult {
   switch (input.kind) {
     case 'player': {
       if (!state.successful) {
-        return { state, error: 'Click where the ball was lost first' };
+        return { state, error: t('record.draft.clickBallLostFirst') };
       }
       const err = secondPlayerCheck(state, input);
       if (err) return { state, error: err };
@@ -196,15 +197,15 @@ function reduceAwaitEnd(state: DraftState, input: ActiveInput): DraftResult {
       return { state: retainedDraft(filled), commit };
     }
     case 'action':
-      return { state, error: 'Click where the ball ended up (Esc to cancel)' };
+      return { state, error: t('record.draft.clickBallEndedEsc') };
     case 'goalTarget':
-      return { state, error: 'No shot in progress' };
+      return { state, error: t('record.draft.noShotInProgress') };
     case 'passOut':
     case 'passIntercepted':
-      return { state, error: 'Click where the ball was lost first' };
+      return { state, error: t('record.draft.clickBallLostFirst') };
     case 'shotDefenders':
     case 'shotKeeper':
-      return { state, error: 'No shot in progress' };
+      return { state, error: t('record.draft.noShotInProgress') };
   }
 }
 
@@ -215,7 +216,7 @@ function reduceAwaitPassOutcome(state: DraftState, input: ActiveInput): DraftRes
       if (input.teamId === state.teamId) {
         return {
           state,
-          error: 'Press the interceptor’s key (opponent) — or use the “Out of bounds” button',
+          error: t('record.draft.pressInterceptorOrOut'),
         };
       }
       const commit: DraftCommit = {
@@ -253,7 +254,7 @@ function reduceAwaitPassOutcome(state: DraftState, input: ActiveInput): DraftRes
     case 'shotKeeper':
       return {
         state,
-        error: 'Press the interceptor’s key — or mark intercepted/out of bounds',
+        error: t('record.draft.pressInterceptorOrMark'),
       };
   }
 }
@@ -268,15 +269,15 @@ function reduceAwaitSecondPlayer(state: DraftState, input: ActiveInput): DraftRe
     }
     case 'pitchClick':
     case 'action':
-      return { state, error: 'Press the second player’s key (Esc to cancel)' };
+      return { state, error: t('record.draft.pressSecondPlayerEsc') };
     case 'goalTarget':
-      return { state, error: 'No shot in progress' };
+      return { state, error: t('record.draft.noShotInProgress') };
     case 'passOut':
     case 'passIntercepted':
-      return { state, error: 'No failed pass in progress' };
+      return { state, error: t('record.draft.noFailedPassInProgress') };
     case 'shotDefenders':
     case 'shotKeeper':
-      return { state, error: 'No shot freeze frame in progress' };
+      return { state, error: t('record.draft.noFreezeFrameInProgress') };
   }
 }
 
@@ -301,13 +302,13 @@ function reduceAwaitGoal(state: DraftState, input: ActiveInput): DraftResult {
     }
     case 'pitchClick':
     case 'action':
-      return { state, error: 'Place the shot in the goal modal (Esc to cancel)' };
+      return { state, error: t('record.draft.placeShotEsc') };
     case 'passOut':
     case 'passIntercepted':
-      return { state, error: 'No failed pass in progress' };
+      return { state, error: t('record.draft.noFailedPassInProgress') };
     case 'shotDefenders':
     case 'shotKeeper':
-      return { state, error: 'Place the shot in the goal modal first' };
+      return { state, error: t('record.draft.placeShotFirst') };
   }
 }
 
@@ -322,7 +323,7 @@ function reduceAwaitShotDefenders(state: DraftState, input: ActiveInput): DraftR
     case 'passOut':
     case 'passIntercepted':
     case 'shotKeeper':
-      return { state, error: 'Place the defenders (or skip) first' };
+      return { state, error: t('record.draft.placeDefendersFirst') };
   }
 }
 
@@ -348,7 +349,7 @@ function reduceAwaitShotKeeper(state: DraftState, input: ActiveInput): DraftResu
     case 'passOut':
     case 'passIntercepted':
     case 'shotDefenders':
-      return { state, error: 'Place the goalkeeper (or skip) first' };
+      return { state, error: t('record.draft.placeKeeperFirst') };
   }
 }
 
@@ -356,31 +357,31 @@ function reduceAwaitShotKeeper(state: DraftState, input: ActiveInput): DraftResu
 export function draftHint(state: DraftState): string {
   switch (state.phase) {
     case 'building': {
-      if (!state.playerId && !state.action) return 'Press a player key and an action key';
-      if (!state.playerId) return 'Press a player key';
-      if (!state.action) return 'Press an action key';
-      return 'Click the pitch: LMB = successful, RMB = unsuccessful';
+      if (!state.playerId && !state.action) return t('record.draft.hint.pressPlayerAndAction');
+      if (!state.playerId) return t('record.draft.hint.pressPlayer');
+      if (!state.action) return t('record.draft.hint.pressAction');
+      return t('record.draft.hint.clickPitch', { lmb: t('common.lmb'), rmb: t('common.rmb') });
     }
     case 'awaitEnd':
       return state.successful
-        ? 'Click where the ball ended up (optional: press recipient’s key first)'
-        : 'Click where the ball was lost';
+        ? t('record.draft.hint.clickEndOptional')
+        : t('record.draft.hint.clickBallLost');
     case 'awaitPassOutcome':
-      return 'Press the interceptor’s key, or mark intercepted (unknown) / out of bounds';
+      return t('record.draft.hint.pressInterceptorOrMark');
     case 'awaitSecondPlayer':
       if (state.action === 'shot') {
         return state.shotTarget && 'blocked' in state.shotTarget
-          ? 'Press the key of the player who blocked the shot'
-          : 'Press the key of the player who saved the shot';
+          ? t('record.draft.hint.pressBlocker')
+          : t('record.draft.hint.pressSaver');
       }
-      return ACTION_DEFS[state.action!].label === 'Foul'
-        ? 'Press the key of the player who committed the foul'
-        : 'Press the opponent’s key';
+      return state.action === 'foul'
+        ? t('record.draft.hint.pressFouler')
+        : t('record.draft.hint.pressOpponent');
     case 'awaitGoal':
-      return 'Place the ball in the goal (optional: press keeper’s key first)';
+      return t('record.draft.hint.placeBallOptional');
     case 'awaitShotDefenders':
-      return 'Freeze frame: click where the defenders were (or skip)';
+      return t('record.draft.hint.freezeDefenders');
     case 'awaitShotKeeper':
-      return 'Freeze frame: click where the goalkeeper was (or skip)';
+      return t('record.draft.hint.freezeKeeper');
   }
 }

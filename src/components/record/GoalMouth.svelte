@@ -2,6 +2,7 @@
   import type { ShotTarget } from '../../lib/types';
   import { GOAL_MODAL, svgToGoal, goalToSvg } from '../../lib/geometry/goal';
   import { IFAB } from '../../lib/geometry/pitch';
+  import { t } from '../../lib/i18n/translations';
 
   interface Props {
     /** Current placement, shown as a marker / highlighted button. */
@@ -34,12 +35,12 @@
 </script>
 
 <button class="higher" class:on={missOf === 'high'} onclick={() => onpick({ miss: 'high' })}>
-  ▲ Higher (over everything)
+  ▲ {t('record.goalMouth.higher')}
 </button>
 
 <div class="goal-row">
   <button class="wider" class:on={missOf === 'wide-left'} onclick={() => onpick({ miss: 'wide-left' })}>
-    ◀<br />Wider
+    ◀<br />{t('record.goalMouth.wider')}
   </button>
 
   <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -52,7 +53,7 @@
       place(e);
     }}
     role="button"
-    aria-label="Goal mouth — click where the ball went"
+    aria-label={t('record.goalMouth.ariaLabel')}
     tabindex="-1"
   >
     <!-- sky / background -->
@@ -83,12 +84,12 @@
   </svg>
 
   <button class="wider" class:on={missOf === 'wide-right'} onclick={() => onpick({ miss: 'wide-right' })}>
-    ▶<br />Wider
+    ▶<br />{t('record.goalMouth.wider')}
   </button>
 </div>
 
 <button class="blocked" class:on={isBlocked} onclick={() => onpick({ blocked: true })}>
-  🛡 Blocked (never reached the goal)
+  🛡 {t('record.goalMouth.blocked')}
 </button>
 
 <style>

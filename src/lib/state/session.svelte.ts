@@ -19,6 +19,7 @@ import { matchClock } from '../video/playlist';
 import * as db from '../db/db';
 import { migrateInterceptions } from '../migrate';
 import { videoCtl } from './videoctl.svelte';
+import { t } from '../i18n/translations';
 
 export type Screen = 'projects' | 'setup' | 'record';
 
@@ -67,7 +68,7 @@ class Session {
       : 0;
     const active = new Map(
       this.project.teams.map(
-        (t) => [t.id, activeRoster(t, this.project!.squadChanges, this.project!.videos, clock)] as const,
+        (team) => [team.id, activeRoster(team, this.project!.squadChanges, this.project!.videos, clock)] as const,
       ),
     );
     return buildKeymap(this.project, active);
@@ -134,7 +135,7 @@ class Session {
   }
 
   private autoDispatchGeneric(teamId: TeamId): void {
-    const team = this.project?.teams.find((t) => t.id === teamId);
+    const team = this.project?.teams.find((tm) => tm.id === teamId);
     const generic = team?.anonymous ? team.players[0] : undefined;
     if (generic) this.dispatch({ kind: 'player', teamId, playerId: generic.id });
   }
@@ -147,7 +148,7 @@ class Session {
    */
   setPossession(state: PossessionState): void {
     if (!this.project || !this.currentVideoId) {
-      this.toast('Load a video first');
+      this.toast(t('record.toast.loadVideoFirst'));
       return;
     }
     if (this.possession === state) return;
@@ -177,7 +178,7 @@ class Session {
     if (!this.project) return;
     db.putEvent(this.project.id, $state.snapshot(event) as MatchEvent).catch((err) => {
       console.error(err);
-      this.toast('Failed to save event to browser storage');
+      this.toast(t('record.toast.saveEventFailed'));
     });
   }
 
@@ -185,7 +186,7 @@ class Session {
     if (!this.project) return;
     db.deleteEvent(this.project.id, eventId).catch((err) => {
       console.error(err);
-      this.toast('Failed to update browser storage');
+      this.toast(t('record.toast.updateStorageFailed'));
     });
   }
 
@@ -275,7 +276,7 @@ class Session {
     if (!this.project) return;
     db.saveProject($state.snapshot(this.project) as Project).catch((err) => {
       console.error(err);
-      this.toast('Failed to save project to browser storage');
+      this.toast(t('record.toast.saveProjectFailed'));
     });
   }
 
@@ -302,9 +303,7 @@ class Session {
       try {
         for (const e of mig.changed) await db.putEvent(project.id, e);
         for (const id of mig.removedIds) await db.deleteEvent(project.id, id);
-        this.toast(
-          `Migrated: ${mig.removedIds.length} interception event(s) merged into failed passes`,
-        );
+        this.toast(t('record.toast.migrated', { count: mig.removedIds.length }));
       } catch (err) {
         console.error('migration persist failed', err);
       }
@@ -362,7 +361,7 @@ class Session {
     if (!video || video.sourceType === 'youtube') return false;
     const picked = await window
       .showOpenFilePicker({
-        types: [{ description: 'Video', accept: { 'video/*': ['.mp4', '.m4v', '.webm', '.mov'] } }],
+        types: [{ description: t('common.videoFileType'), accept: { 'video/*': ['.mp4', '.m4v', '.webm', '.mov'] } }],
       })
       .catch(() => null);
     if (!picked || !picked[0]) return false;
@@ -370,8 +369,12 @@ class Session {
     const file = await handle.getFile();
     if (file.name !== video.fileName || file.size !== video.fileSize) {
       const ok = window.confirm(
-        `Selected file "${file.name}" (${file.size} B) does not match the original ` +
-          `"${video.fileName}" (${video.fileSize} B). Use it anyway?`,
+        t('record.confirm.fileMismatch', {
+          newName: file.name,
+          newSize: file.size,
+          oldName: video.fileName,
+          oldSize: video.fileSize,
+        }),
       );
       if (!ok) return false;
       video.fileName = file.name;

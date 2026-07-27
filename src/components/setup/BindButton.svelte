@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { KeyBind } from '../../lib/types';
   import { bindLabel, mouseCode, RESERVED_CODES, RESERVED_MOUSE_BUTTONS } from '../../lib/input/keymap';
+  import { t } from '../../lib/i18n/translations';
 
   interface Props {
     bind: KeyBind;
@@ -53,7 +54,7 @@
   bind:this={btn}
   class:arming
   class:conflict
-  title={arming ? 'Press a key or mouse button (Esc to cancel)' : 'Click, then press the new key or mouse button'}
+  title={arming ? t('setup.bindButton.armingTitle') : t('setup.bindButton.idleTitle')}
   onclick={() => (arming = !arming)}
 >
   {#if arming}…{:else}<kbd>{bindLabel(allowShift ? bind : { ...bind, shift: false })}</kbd>{/if}

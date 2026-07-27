@@ -10,7 +10,7 @@
     squadChangesTable,
     possessionTable,
   } from '../../lib/export/tables';
-  import { ACTION_DEFS, ACTION_ORDER } from '../../lib/recorder/action-defs';
+  import { ACTION_ORDER, actionLabel } from '../../lib/recorder/action-defs';
   import { possessionSummary } from '../../lib/recorder/possession';
   import { formatClock } from '../../lib/video/playlist';
   import { IFAB } from '../../lib/geometry/pitch';
@@ -21,6 +21,7 @@
   import { downloadProjectJson } from '../../lib/export/json';
   import PitchView from '../record/PitchView.svelte';
   import HeadToHead from './HeadToHead.svelte';
+  import { t } from '../../lib/i18n/translations';
 
   const project = $derived(session.project!);
   const agg = $derived(
@@ -52,7 +53,7 @@
   );
 
   function playerLabel(p: { name: string; number: number | null }): string {
-    return (p.number != null ? `${p.number} ` : '') + (p.name || '(unnamed)');
+    return (p.number != null ? `${p.number} ` : '') + (p.name || t('common.unnamed'));
   }
 
   /**
@@ -60,9 +61,9 @@
    * line — only for shots placed in the goal mouth or its margin.
    */
   function shotLanding(e: MatchEvent): Point | undefined {
-    const t = e.shotTarget;
-    if (e.type !== 'shot' || !t || !('gx' in t)) return undefined;
-    const gx = Math.min(IFAB.GOAL_WIDTH + 2, Math.max(-2, t.gx));
+    const target = e.shotTarget;
+    if (e.type !== 'shot' || !target || !('gx' in target)) return undefined;
+    const gx = Math.min(IFAB.GOAL_WIDTH + 2, Math.max(-2, target.gx));
     return {
       x: project.pitch.length,
       y: project.pitch.width / 2 - IFAB.GOAL_WIDTH / 2 + gx,
@@ -81,56 +82,56 @@
 
   function rows(team: Team): { name: string; position: string; s: PlayerStats }[] {
     return team.players.map((p) => ({
-      name: (p.number != null ? `${p.number} ` : '') + (p.name || '(unnamed)'),
+      name: (p.number != null ? `${p.number} ` : '') + (p.name || t('common.unnamed')),
       position: p.position ?? '',
       s: agg.perPlayer.get(p.id)!,
     }));
   }
 
   async function exportXlsx() {
-    const t = [
+    const sheets = [
       teamsTable(project, session.events),
       playersTable(project, session.events),
       eventsTable(project, session.events),
       squadChangesTable(project),
       possessionTable(project),
     ];
-    await downloadXlsx(t, project.name);
+    await downloadXlsx(sheets, project.name);
   }
 </script>
 
 <div class="stats">
   <header class="row">
-    <button onclick={() => (session.view = 'record')}>← Back to recording</button>
+    <button onclick={() => (session.view = 'record')}>{t('stats.backToRecording')}</button>
     <h1>
       {project.teams[0].name} {agg.perTeam.home.shots.goals} : {agg.perTeam.away.shots.goals}
       {project.teams[1].name}
     </h1>
     <div class="grow"></div>
-    <span class="dim">Export:</span>
+    <span class="dim">{t('stats.exportLabel')}</span>
     <button onclick={() => downloadCsv(playersTable(project, session.events), project.name)}>
-      Players CSV
+      {t('stats.export.playersCsv')}
     </button>
     <button onclick={() => downloadCsv(teamsTable(project, session.events), project.name)}>
-      Teams CSV
+      {t('stats.export.teamsCsv')}
     </button>
     <button onclick={() => downloadCsv(eventsTable(project, session.events), project.name)}>
-      Events CSV
+      {t('stats.export.eventsCsv')}
     </button>
     <button onclick={() => downloadCsv(squadChangesTable(project), project.name)}>
-      Squad changes CSV
+      {t('stats.export.squadChangesCsv')}
     </button>
     <button onclick={() => downloadCsv(possessionTable(project), project.name)}>
-      Possession CSV
+      {t('stats.export.possessionCsv')}
     </button>
-    <button onclick={exportXlsx}>Excel</button>
-    <button onclick={() => downloadProjectJson(project, session.events)}>JSON</button>
+    <button onclick={exportXlsx}>{t('stats.export.excel')}</button>
+    <button onclick={() => downloadProjectJson(project, session.events)}>{t('stats.export.json')}</button>
   </header>
 
   <section>
-    <h2>Possession</h2>
+    <h2>{t('stats.possession.heading')}</h2>
     {#if possession.effectivePlaytime === 0}
-      <p class="dim">No possession recorded yet.</p>
+      <p class="dim">{t('stats.possession.none')}</p>
     {:else}
       <div class="poss-bar">
         <div
@@ -150,8 +151,8 @@
           {project.teams[1].name} {Math.round(possession.pct.away)}%
         </span>
         <div class="grow"></div>
-        <span class="dim">Effective playtime {formatClock(possession.effectivePlaytime)}</span>
-        <span class="dim">· Out of play {formatClock(possession.seconds.out)}</span>
+        <span class="dim">{t('stats.possession.effectivePlaytime', { t: formatClock(possession.effectivePlaytime) })}</span>
+        <span class="dim">{t('stats.possession.outOfPlay', { t: formatClock(possession.seconds.out) })}</span>
       </div>
     {/if}
   </section>
@@ -164,31 +165,31 @@
         <table>
           <thead>
             <tr>
-              <th>Player</th>
-              <th>Pos</th>
-              <th title="completed / attempted">Passes</th>
-              <th>Pass %</th>
-              <th title="key passes (chance-creating; included in Passes)">Key</th>
-              <th title="passes ending closer to the opponent's goal (completed / attempted)">Prog.</th>
-              <th title="passes of 30 m or more (completed / attempted)">Long</th>
-              <th title="expected threat: sum of zone-value deltas of completed passes (can be negative)">xT</th>
-              <th>Goals</th>
-              <th title="shots on target (goals included)">On tgt</th>
-              <th title="total shots">Shots</th>
-              <th title="expected goals: sum over all shots">xG</th>
-              <th title="won / contested (both players in a duel)">Grd duels</th>
-              <th title="take-ons won / attempted">Dribbles</th>
-              <th title="won / attempted">Tackles</th>
-              <th title="won / contested">Aerials</th>
-              <th>Int</th>
-              <th>Clr</th>
-              <th>Saves</th>
-              <th>Blk</th>
-              <th title="failed passes + lost dribbles + manual turnovers">Trn</th>
-              <th title="failures flagged as serious mistakes">Mist</th>
-              <th>Fouls</th>
-              <th>Fouled</th>
-              <th>Offs</th>
+              <th>{t('stats.table.player')}</th>
+              <th>{t('stats.table.pos')}</th>
+              <th title={t('stats.table.passesTitle')}>{t('stats.table.passes')}</th>
+              <th>{t('stats.table.passPct')}</th>
+              <th title={t('stats.table.keyTitle')}>{t('stats.table.key')}</th>
+              <th title={t('stats.table.progTitle')}>{t('stats.table.prog')}</th>
+              <th title={t('stats.table.longTitle')}>{t('stats.table.long')}</th>
+              <th title={t('stats.table.xtTitle')}>{t('stats.table.xt')}</th>
+              <th>{t('stats.table.goals')}</th>
+              <th title={t('stats.table.onTgtTitle')}>{t('stats.table.onTgt')}</th>
+              <th title={t('stats.table.shotsTitle')}>{t('stats.table.shots')}</th>
+              <th title={t('stats.table.xgTitle')}>{t('stats.table.xg')}</th>
+              <th title={t('stats.table.grdDuelsTitle')}>{t('stats.table.grdDuels')}</th>
+              <th title={t('stats.table.dribblesTitle')}>{t('stats.table.dribbles')}</th>
+              <th title={t('stats.table.tacklesTitle')}>{t('stats.table.tackles')}</th>
+              <th title={t('stats.table.aerialsTitle')}>{t('stats.table.aerials')}</th>
+              <th>{t('stats.table.int')}</th>
+              <th>{t('stats.table.clr')}</th>
+              <th>{t('stats.table.saves')}</th>
+              <th>{t('stats.table.blk')}</th>
+              <th title={t('stats.table.trnTitle')}>{t('stats.table.trn')}</th>
+              <th title={t('stats.table.mistTitle')}>{t('stats.table.mist')}</th>
+              <th>{t('stats.table.fouls')}</th>
+              <th>{t('stats.table.fouled')}</th>
+              <th>{t('stats.table.offs')}</th>
             </tr>
           </thead>
           <tbody>
@@ -222,7 +223,7 @@
               </tr>
             {/each}
             <tr class="total">
-              <td>Team total</td>
+              <td>{t('stats.table.teamTotal')}</td>
               <td></td>
               <td>{total.passes.won}/{total.passes.att}</td>
               <td>{pct(total.passes)}</td>
@@ -255,18 +256,18 @@
   {/each}
 
   <section>
-    <h2>Head-to-head comparison</h2>
+    <h2>{t('stats.headToHeadHeading')}</h2>
     <HeadToHead teams={project.teams} perPlayer={agg.perPlayer} />
   </section>
 
   <section>
     <div class="row">
-      <h2 style="margin: 0">Maps</h2>
+      <h2 style="margin: 0">{t('stats.maps.heading')}</h2>
       <select bind:value={mapType}>
-        <option value="shot">Shots</option>
-        <option value="pass">Passes</option>
+        <option value="shot">{t('stats.maps.shots')}</option>
+        <option value="pass">{t('stats.maps.passes')}</option>
       </select>
-      <span class="dim">Both teams normalized to attack →</span>
+      <span class="dim">{t('stats.maps.normalizedHint')}</span>
     </div>
     <div class="maps">
       {#each project.teams as team (team.id)}
@@ -286,9 +287,9 @@
 
   <section>
     <div class="row">
-      <h2 style="margin: 0">Player map</h2>
+      <h2 style="margin: 0">{t('stats.playerMap.heading')}</h2>
       <select bind:value={mapPlayer}>
-        <option value="">(choose a player)</option>
+        <option value="">{t('stats.playerMap.choosePlaceholder')}</option>
         {#each project.teams as team (team.id)}
           <optgroup label={team.name}>
             {#each team.players as p (p.id)}
@@ -298,13 +299,13 @@
         {/each}
       </select>
       <select bind:value={playerMapType}>
-        <option value="">All actions</option>
+        <option value="">{t('stats.playerMap.allActions')}</option>
         {#each ACTION_ORDER as action (action)}
-          <option value={action}>{ACTION_DEFS[action].label}</option>
+          <option value={action}>{actionLabel(action)}</option>
         {/each}
       </select>
       <span class="dim">
-        {mapPlayer ? `${playerMapEvents.length} events, normalized to attack →` : ''}
+        {mapPlayer ? t('stats.playerMap.eventsNormalized', { count: playerMapEvents.length }) : ''}
       </span>
     </div>
     {#if mapPlayer}

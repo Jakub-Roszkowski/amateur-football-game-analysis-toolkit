@@ -3,9 +3,10 @@
   import { isPassLike, otherTeam } from '../../lib/types';
   import { isOnTarget } from '../../lib/geometry/goal';
   import { session } from '../../lib/state/session.svelte';
-  import { ACTION_DEFS } from '../../lib/recorder/action-defs';
+  import { ACTION_DEFS, actionLabel, actionSuccessHint, actionFailHint } from '../../lib/recorder/action-defs';
   import GoalMouth from './GoalMouth.svelte';
   import PitchView from './PitchView.svelte';
+  import { t } from '../../lib/i18n/translations';
 
   /** Sentinel for "intercepted, but the interceptor wasn't named" — distinct
    * from '' (out of bounds / no second player), which stays a real option. */
@@ -50,10 +51,10 @@
     frameMode = 'defenders';
   });
 
-  function pickTarget(t: ShotTarget) {
-    shotTarget = t;
+  function pickTarget(target: ShotTarget) {
+    shotTarget = target;
     // Blocked or off-target placements can't be goals.
-    if ('blocked' in t || 'miss' in t || !isOnTarget(t.gx, t.gy)) successful = false;
+    if ('blocked' in target || 'miss' in target || !isOnTarget(target.gx, target.gy)) successful = false;
   }
 
   const isPass = $derived(isPassLike(ev.type));
@@ -72,10 +73,10 @@
 
   // --- shot freeze frame editing ---
   const defenderColor = $derived(
-    project.teams.find((t) => t.id === otherTeam(ev.teamId))?.color ?? '#ff5d5d',
+    project.teams.find((tm) => tm.id === otherTeam(ev.teamId))?.color ?? '#ff5d5d',
   );
   const shooterColor = $derived(
-    project.teams.find((t) => t.id === ev.teamId)?.color ?? '#fff',
+    project.teams.find((tm) => tm.id === ev.teamId)?.color ?? '#fff',
   );
 
   const frameMarkers = $derived([
@@ -115,7 +116,7 @@
     return [{ ...snap, start: passStart, end: passEnd ?? undefined, successful }];
   });
 
-  const primaryTeam = $derived(project.teams.find((t) => t.id === ev.teamId)!);
+  const primaryTeam = $derived(project.teams.find((tm) => tm.id === ev.teamId)!);
   const def = $derived(ACTION_DEFS[ev.type]);
   const failedPass = $derived(isPassLike(ev.type) && !successful);
   // Failed passes pair with the interceptor (opponent); everything else
@@ -123,7 +124,7 @@
   const secondTeamId = $derived(
     failedPass || def.secondPlayerTeam === 'other' ? otherTeam(ev.teamId) : ev.teamId,
   );
-  const secondTeam = $derived(project.teams.find((t) => t.id === secondTeamId)!);
+  const secondTeam = $derived(project.teams.find((tm) => tm.id === secondTeamId)!);
 
   function save() {
     const before = $state.snapshot(ev) as MatchEvent;
@@ -172,62 +173,64 @@
 
 <div class="modal-backdrop">
   <div class="modal">
-    <h2>Edit event — {def.label}</h2>
+    <h2>{t('record.eventEdit.heading', { label: actionLabel(ev.type) })}</h2>
 
     <div class="grid">
-      <label for="ee-player">Player ({primaryTeam.name})</label>
+      <label for="ee-player">{t('record.eventEdit.player', { team: primaryTeam.name })}</label>
       <select id="ee-player" bind:value={playerId}>
         {#each primaryTeam.players as p (p.id)}
-          <option value={p.id}>{p.number != null ? `${p.number} ` : ''}{p.name || '(unnamed)'}</option>
+          <option value={p.id}>{p.number != null ? `${p.number} ` : ''}{p.name || t('common.unnamed')}</option>
         {/each}
       </select>
 
       {#if def.secondPlayer !== 'none'}
         <label for="ee-second">
-          {failedPass ? 'Intercepted by' : 'Second player'} ({secondTeam.name})
+          {failedPass
+            ? t('record.eventEdit.interceptedBy', { team: secondTeam.name })
+            : t('record.eventEdit.secondPlayer', { team: secondTeam.name })}
         </label>
         <select id="ee-second" bind:value={secondPlayerId}>
           {#if failedPass}
-            <option value="">(out of bounds)</option>
-            <option value={INTERCEPTED_UNKNOWN}>(intercepted — player not named)</option>
+            <option value="">{t('record.eventEdit.outOfBoundsOption')}</option>
+            <option value={INTERCEPTED_UNKNOWN}>{t('record.eventEdit.interceptedUnnamedOption')}</option>
           {:else}
-            <option value="">(none)</option>
+            <option value="">{t('common.none')}</option>
           {/if}
           {#each secondTeam.players as p (p.id)}
-            <option value={p.id}>{p.number != null ? `${p.number} ` : ''}{p.name || '(unnamed)'}</option>
+            <option value={p.id}>{p.number != null ? `${p.number} ` : ''}{p.name || t('common.unnamed')}</option>
           {/each}
         </select>
       {/if}
 
       {#if ev.type === 'groundDuel' || ev.type === 'dribble'}
-        <label for="ee-dribble">Dribble</label>
+        <label for="ee-dribble">{t('record.eventEdit.dribbleLabel')}</label>
         <label class="check" for="ee-dribble">
           <input id="ee-dribble" type="checkbox" bind:checked={isDribble} />
-          deliberate take-on (unticked = ground duel)
+          {t('record.eventEdit.dribbleHint')}
         </label>
       {/if}
 
       {#if isPass}
-        <label for="ee-keypass">Key pass</label>
+        <label for="ee-keypass">{actionLabel('keyPass')}</label>
         <label class="check" for="ee-keypass">
           <input id="ee-keypass" type="checkbox" bind:checked={isKeyPass} />
-          chance-creating pass
+          {t('record.eventEdit.keyPassHint')}
         </label>
       {/if}
 
       {#if !def.neutralOutcome}
-        <label for="ee-success">Outcome</label>
+        <label for="ee-success">{t('record.eventEdit.outcomeLabel')}</label>
         <select id="ee-success" bind:value={successful}>
-          <option value={true}>✓ Successful ({def.successHint})</option>
-          <option value={false}>✗ Unsuccessful ({def.failHint})</option>
+          <option value={true}>{t('record.eventEdit.successfulOption', { hint: actionSuccessHint(ev.type) })}</option>
+          <option value={false}>{t('record.eventEdit.unsuccessfulOption', { hint: actionFailHint(ev.type) })}</option>
         </select>
       {/if}
 
       {#if canBeMistake}
-        <label for="ee-mistake">Serious mistake</label>
+        <label for="ee-mistake">{t('record.eventEdit.seriousMistakeLabel')}</label>
         <label class="check" for="ee-mistake">
           <input id="ee-mistake" type="checkbox" bind:checked={seriousMistake} />
-          flag this failure as a serious mistake
+          {t('record.eventEdit.seriousMistakeHint')}
         </label>
       {/if}
     </div>
@@ -235,28 +238,28 @@
     {#if ev.type === 'shot'}
       <div class="goal-edit">
         <p class="dim" style="margin: 12px 0 6px">
-          Shot placement — click to change where the ball went:
+          {t('record.eventEdit.shotPlacementHint')}
         </p>
         <GoalMouth target={shotTarget} onpick={pickTarget} />
       </div>
 
       <div class="frame-edit">
         <div class="row" style="margin: 12px 0 6px">
-          <span class="dim">Freeze frame (xG) — place the</span>
+          <span class="dim">{t('record.eventEdit.freezeFramePrefix')}</span>
           <button
             class="seg"
             class:on={frameMode === 'defenders'}
             onclick={() => (frameMode = 'defenders')}
           >
-            defenders ({defenders.length})
+            {t('record.eventEdit.defendersBtn', { count: defenders.length })}
           </button>
           <button class="seg" class:on={frameMode === 'keeper'} onclick={() => (frameMode = 'keeper')}>
-            keeper {keeper ? '●' : '○'}
+            {t('record.eventEdit.keeperWord')} {keeper ? '●' : '○'}
           </button>
           <button class="seg" class:on={frameMode === 'shot'} onclick={() => (frameMode = 'shot')}>
-            shot position
+            {t('record.eventEdit.shotPositionBtn')}
           </button>
-          <span class="dim">LMB places, RMB removes</span>
+          <span class="dim">{t('record.eventEdit.lmbRmbHint', { lmb: t('common.lmb'), rmb: t('common.rmb') })}</span>
         </div>
         <div class="line-pitch">
           <PitchView
@@ -276,12 +279,12 @@
     {#if isPass}
       <div class="line-edit">
         <div class="row" style="margin: 12px 0 6px">
-          <span class="dim">Pass line — click the pitch to move the</span>
+          <span class="dim">{t('record.eventEdit.passLinePrefix')}</span>
           <button class="seg" class:on={movePoint === 'start'} onclick={() => (movePoint = 'start')}>
-            start
+            {t('record.eventEdit.startBtn')}
           </button>
           <button class="seg" class:on={movePoint === 'end'} onclick={() => (movePoint = 'end')}>
-            end
+            {t('record.eventEdit.endBtn')}
           </button>
         </div>
         <div class="line-pitch">
@@ -299,10 +302,10 @@
     {/if}
 
     <div class="row buttons">
-      <button class="danger" onclick={remove}>Delete event</button>
+      <button class="danger" onclick={remove}>{t('record.eventEdit.deleteEvent')}</button>
       <div class="grow"></div>
-      <button onclick={() => (session.editingEvent = null)}>Cancel</button>
-      <button class="primary" onclick={save}>Save</button>
+      <button onclick={() => (session.editingEvent = null)}>{t('common.cancel')}</button>
+      <button class="primary" onclick={save}>{t('common.save')}</button>
     </div>
   </div>
 </div>

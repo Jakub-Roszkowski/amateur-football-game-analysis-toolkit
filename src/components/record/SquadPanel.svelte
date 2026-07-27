@@ -2,6 +2,7 @@
   import type { Team } from '../../lib/types';
   import { session } from '../../lib/state/session.svelte';
   import { bindLabel } from '../../lib/input/keymap';
+  import { t } from '../../lib/i18n/translations';
 
   interface Props {
     team: Team;
@@ -28,9 +29,7 @@
   function onPlayerClick(id: string) {
     if (isBenched(id)) {
       session.toast(
-        team.anonymous
-          ? 'This team has one shared shortcut for every player'
-          : 'That player is on the bench — use ⇄ to bring them on',
+        team.anonymous ? t('record.toast.anonShared') : t('record.toast.benchedPlayer'),
       );
       return;
     }
@@ -42,12 +41,12 @@
   <h3>
     {team.name}
     {#if attack}
-      <span class="dir" title="Attacking {attack === 'ltr' ? 'right' : 'left'} this period">
+      <span class="dir" title={t('record.squadPanel.attackingTitle', { dir: attack === 'ltr' ? t('record.squadPanel.right') : t('record.squadPanel.left') })}>
         {attack === 'ltr' ? '→' : '←'}
       </span>
     {/if}
     {#if !team.anonymous}
-      <button class="sub-btn" title="Substitutions & position swaps" onclick={() => (session.squadChangeTeamId = team.id)}>
+      <button class="sub-btn" title={t('record.squadPanel.subsTitle')} onclick={() => (session.squadChangeTeamId = team.id)}>
         ⇄
       </button>
     {/if}
@@ -64,7 +63,7 @@
         <kbd>{bindLabel(p.bind)}</kbd>
         <span class="pname">
           {#if p.number != null}<span class="num">{p.number}</span>{/if}
-          {p.name || '(unnamed)'}
+          {p.name || t('common.unnamed')}
         </span>
         {#if p.position}<span class="pos">{p.position}</span>{/if}
       </button>

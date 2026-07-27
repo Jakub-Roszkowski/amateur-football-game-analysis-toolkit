@@ -46,6 +46,7 @@ export function createVideoRef(fileName: string, fileSize: number, order: number
     periodLabel: defaultPeriodLabel(order),
     kickoffOffset: 0,
     duration: 0,
+    gapBeforeSeconds: 0,
     homeAttack: order % 2 === 0 ? 'ltr' : 'rtl',
   };
 }
@@ -61,6 +62,7 @@ export function createYouTubeVideoRef(youtubeId: string, order: number): VideoRe
     periodLabel: defaultPeriodLabel(order),
     kickoffOffset: 0,
     duration: 0,
+    gapBeforeSeconds: 0,
     homeAttack: order % 2 === 0 ? 'ltr' : 'rtl',
   };
 }

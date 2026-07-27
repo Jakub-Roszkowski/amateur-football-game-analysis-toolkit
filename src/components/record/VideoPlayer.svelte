@@ -6,6 +6,7 @@
   import { possessionSegmentsForVideo } from '../../lib/recorder/possession';
   import { isYouTubeVideo } from '../../lib/types';
   import YouTubePlayer from './YouTubePlayer.svelte';
+  import { t } from '../../lib/i18n/translations';
 
   const project = $derived(session.project!);
   const videos = $derived(sortedVideos(project.videos));
@@ -94,7 +95,7 @@
     return possessionSegmentsForVideo(project.possessionChanges, project.videos, current.id)
       .filter((seg) => seg.state !== 'out')
       .map((seg) => ({
-        color: project.teams.find((t) => t.id === seg.state)?.color ?? 'transparent',
+        color: project.teams.find((tm) => tm.id === seg.state)?.color ?? 'transparent',
         left: (seg.start / videoCtl.duration) * 100,
         width: ((seg.end - seg.start) / videoCtl.duration) * 100,
       }));
@@ -107,7 +108,7 @@
   async function locate() {
     if (!current) return;
     const ok = await session.relinkVideo(current.id);
-    if (!ok) session.toast('Could not open the video file');
+    if (!ok) session.toast(t('record.toast.couldNotOpenVideo'));
   }
 </script>
 
@@ -125,20 +126,20 @@
   </div>
 
   <div class="controls row">
-    <button onclick={() => videoCtl.togglePlay()} title="Play/pause (Space)">
+    <button onclick={() => videoCtl.togglePlay()} title={t('record.videoPlayer.playPauseTitle')}>
       {videoCtl.paused ? '▶' : '⏸'}
     </button>
-    <button onclick={() => videoCtl.stepFrames(-1)} title="Previous frame (←)">⏴¹</button>
-    <button onclick={() => videoCtl.stepFrames(1)} title="Next frame (→)">¹⏵</button>
+    <button onclick={() => videoCtl.stepFrames(-1)} title={t('record.videoPlayer.prevFrameTitle')}>⏴¹</button>
+    <button onclick={() => videoCtl.stepFrames(1)} title={t('record.videoPlayer.nextFrameTitle')}>¹⏵</button>
     <span class="time">
       {formatVideoTime(videoCtl.currentTime)} / {formatVideoTime(videoCtl.duration)}
-      <span class="dim">· match {clock}</span>
+      <span class="dim">· {t('record.videoPlayer.matchClockPrefix')} {clock}</span>
     </span>
     <div class="grow"></div>
     <button
       class="rate-label"
       onclick={() => videoCtl.setRate(1)}
-      title="Playback speed — click to reset to 1×"
+      title={t('record.videoPlayer.speedResetTitle')}
     >
       {videoCtl.rate.toFixed(2).replace(/0$/, '')}×
     </button>
@@ -151,7 +152,7 @@
       value={videoCtl.rate}
       oninput={(e) => videoCtl.setRate(Number((e.target as HTMLInputElement).value))}
       onpointerup={(e) => (e.target as HTMLInputElement).blur()}
-      title="Playback speed"
+      title={t('record.videoPlayer.speedTitle')}
     />
   </div>
 
@@ -162,7 +163,7 @@
     onpointermove={onPointerMove}
     onpointerup={onPointerUp}
     role="slider"
-    aria-label="Video position"
+    aria-label={t('record.videoPlayer.positionAriaLabel')}
     aria-valuenow={Math.round(progress * 100)}
     tabindex="-1"
   >
@@ -199,9 +200,13 @@
       ></video>
     {:else}
       <div class="placeholder">
-        <p class="dim">{current ? `"${current.fileName}" is not available.` : 'No video selected.'}</p>
+        <p class="dim">
+          {current
+            ? t('record.videoPlayer.notAvailable', { name: current.fileName })
+            : t('record.videoPlayer.noneSelected')}
+        </p>
         {#if current}
-          <button class="primary" onclick={locate}>Locate file…</button>
+          <button class="primary" onclick={locate}>{t('record.videoPlayer.locateFile')}</button>
         {/if}
       </div>
     {/if}

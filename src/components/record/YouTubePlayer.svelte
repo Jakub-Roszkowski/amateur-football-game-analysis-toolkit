@@ -3,6 +3,7 @@
   import { session } from '../../lib/state/session.svelte';
   import { videoCtl } from '../../lib/state/videoctl.svelte';
   import { loadYouTubeApi, type YTPlayer } from '../../lib/video/youtube';
+  import { t } from '../../lib/i18n/translations';
 
   interface Props {
     /** The project's VideoRef (proxy), so duration updates persist. */
@@ -54,10 +55,10 @@
             onError: (e) => {
               error =
                 e.data === 101 || e.data === 150
-                  ? 'The owner of this video does not allow embedding it outside YouTube.'
+                  ? t('record.youtubePlayer.embedNotAllowed')
                   : e.data === 100
-                    ? 'This video is unavailable (removed or private).'
-                    : 'YouTube playback error.';
+                    ? t('record.youtubePlayer.unavailable')
+                    : t('record.youtubePlayer.playbackError');
             },
           },
         });
@@ -91,10 +92,10 @@
       onclick={() => videoCtl.togglePlay()}
       oncontextmenu={(e) => e.preventDefault()}
       role="button"
-      aria-label="Toggle playback"
+      aria-label={t('record.youtubePlayer.toggleAriaLabel')}
       tabindex="-1"
     >
-      {#if !ready}<span class="dim">Loading YouTube player…</span>{/if}
+      {#if !ready}<span class="dim">{t('record.youtubePlayer.loading')}</span>{/if}
     </div>
   {/if}
 </div>

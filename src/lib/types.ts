@@ -79,6 +79,14 @@ export interface SquadChange {
   /** positionSwap: two on-pitch players trade roles. */
   playerAId?: string;
   playerBId?: string;
+  /**
+   * Match-clock seconds to use instead of deriving one from
+   * `videoId`/`videoTime` — for a change that happened during an untaped
+   * gap, `videoTime` can only point at the nearest available frame (not the
+   * real moment), so this lets the known real match time take precedence
+   * wherever the change's clock is read (lineup, history, exports).
+   */
+  matchClockOverride?: number;
 }
 
 /** Who has the ball, or 'out' while it's out of play. */
@@ -110,6 +118,13 @@ export interface VideoRef {
   kickoffOffset: number;
   /** Cached duration in seconds (0 until first load). */
   duration: number;
+  /**
+   * Real match-clock seconds that elapsed before this video's footage
+   * starts but weren't captured by any video (e.g. a recording gap from
+   * equipment failure) — added to the match clock on top of the previous
+   * periods' played time. Absent/0 for videos with no such gap.
+   */
+  gapBeforeSeconds?: number;
   /** Which way the home team attacks in this period, as drawn on the pitch. */
   homeAttack: AttackDir;
 }

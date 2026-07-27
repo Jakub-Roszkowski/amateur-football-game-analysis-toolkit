@@ -17,6 +17,7 @@
   import EventEditDialog from './EventEditDialog.svelte';
   import SquadChangesModal from './SquadChangesModal.svelte';
   import StatsView from '../stats/StatsView.svelte';
+  import { t } from '../../lib/i18n/translations';
 
   const project = $derived(session.project!);
 
@@ -46,13 +47,13 @@
   const possessionBar = $derived.by(() => {
     const p = session.possession;
     if (p === 'home' || p === 'away') {
-      const t = project.teams.find((x) => x.id === p)!;
-      return { label: `${t.name} possession`, bg: t.color, fg: '#0b1420' };
+      const team = project.teams.find((x) => x.id === p)!;
+      return { label: t('setup.possession.teamPossession', { team: team.name }), bg: team.color, fg: '#0b1420' };
     }
     if (p === 'out') {
-      return { label: 'Ball out of play', bg: 'var(--bg-raised)', fg: 'var(--text)' };
+      return { label: t('setup.possession.ballOut'), bg: 'var(--bg-raised)', fg: 'var(--text)' };
     }
-    return { label: 'Possession not recorded yet', bg: 'var(--bg-panel)', fg: 'var(--text-dim)' };
+    return { label: t('record.recordPanel.possession.notRecorded'), bg: 'var(--bg-panel)', fg: 'var(--text-dim)' };
   });
 
   // The timeline's filter also drives the pitch overlay. 'last' shows the
@@ -93,12 +94,12 @@
   const draftPoint = $derived(session.draft.start ?? null);
   const draftColor = $derived(
     (session.draft.teamId
-      ? project.teams.find((t) => t.id === session.draft.teamId)?.color
+      ? project.teams.find((tm) => tm.id === session.draft.teamId)?.color
       : undefined) ?? '#ffffff',
   );
 
-  function isTypingTarget(t: EventTarget | null): boolean {
-    const el = t as HTMLElement | null;
+  function isTypingTarget(target: EventTarget | null): boolean {
+    const el = target as HTMLElement | null;
     if (!el) return false;
     return (
       el.tagName === 'INPUT' ||
@@ -213,7 +214,7 @@
 
   function onPitchClick(point: Point, successful: boolean) {
     if (!session.currentVideoId || !videoCtl.adapter) {
-      session.toast('Load a video first');
+      session.toast(t('record.toast.loadVideoFirst'));
       return;
     }
     session.dispatch({
@@ -247,18 +248,18 @@
       {possessionBar.label}
     </div>
     <header class="row">
-      <button onclick={backToProjects} title="Save & back to project list">☰</button>
+      <button onclick={backToProjects} title={t('record.recordPanel.backTitle')}>☰</button>
       <b>{project.name}</b>
       <div class="grow"></div>
-      <button onclick={() => session.undo()} disabled={session.undoStack.length === 0} title="Undo (Ctrl+Z)">
-        ↩ Undo
+      <button onclick={() => session.undo()} disabled={session.undoStack.length === 0} title={t('record.recordPanel.undoTitle')}>
+        ↩ {t('record.recordPanel.undoBtn')}
       </button>
-      <button onclick={() => session.redo()} disabled={session.redoStack.length === 0} title="Redo (Ctrl+Shift+Z)">
+      <button onclick={() => session.redo()} disabled={session.redoStack.length === 0} title={t('record.recordPanel.redoTitle')}>
         ↪
       </button>
-      <button onclick={() => (session.view = 'stats')}>📊 Stats & export</button>
-      <button onclick={openSettings} title="Project settings">⚙</button>
-      <button onclick={() => (helpOpen = true)} title="Keyboard shortcuts (?)">?</button>
+      <button onclick={() => (session.view = 'stats')}>📊 {t('record.recordPanel.statsBtn')}</button>
+      <button onclick={openSettings} title={t('setup.title.settings')}>⚙</button>
+      <button onclick={() => (helpOpen = true)} title={t('record.recordPanel.helpTitle')}>?</button>
     </header>
 
     <div class="columns">
@@ -336,36 +337,36 @@
 {#if helpOpen}
   <div class="modal-backdrop" onclick={() => (helpOpen = false)} role="presentation">
     <div class="modal">
-      <h2>Keyboard shortcuts</h2>
+      <h2>{t('record.recordPanel.help.heading')}</h2>
       <table class="help">
         <tbody>
-          <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
-          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Step one frame</td></tr>
+          <tr><td><kbd>Space</kbd></td><td>{t('record.recordPanel.help.playPause')}</td></tr>
+          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>{t('record.recordPanel.help.stepFrame')}</td></tr>
           <tr>
             <td><kbd>⇧</kbd>+<kbd>←</kbd>/<kbd>→</kbd></td>
-            <td>Jump {project.playbackSettings.arrowStepSeconds}s (Setup → Playback settings)</td>
+            <td>{t('record.recordPanel.help.jumpSeconds', { sec: project.playbackSettings.arrowStepSeconds })}</td>
           </tr>
-          <tr><td>Wheel over video</td><td>Playback speed — up faster, down slower</td></tr>
-          <tr><td><kbd>1</kbd>–<kbd>0</kbd> <kbd>U</kbd>…<kbd>M</kbd></td><td>Select player (team 1)</td></tr>
-          <tr><td><kbd>⇧</kbd> + player key</td><td>Select player (team 2)</td></tr>
-          <tr><td><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd>…</td><td>Select action</td></tr>
+          <tr><td>{t('record.recordPanel.help.wheelOverVideo')}</td><td>{t('record.recordPanel.help.playbackSpeed')}</td></tr>
+          <tr><td><kbd>1</kbd>–<kbd>0</kbd> <kbd>U</kbd>…<kbd>M</kbd></td><td>{t('record.recordPanel.help.selectPlayerTeam1')}</td></tr>
+          <tr><td><kbd>⇧</kbd> {t('record.recordPanel.help.shiftPlayerKeySuffix')}</td><td>{t('record.recordPanel.help.selectPlayerTeam2')}</td></tr>
+          <tr><td><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd>…</td><td>{t('record.recordPanel.help.selectAction')}</td></tr>
           <tr>
-            <td>MMB / M4 / M5</td>
-            <td>Any player/action/possession key can also be bound to a mouse button (Setup) — left/right stay pitch-only</td>
+            <td>{t('record.recordPanel.help.mmbM4M5', { mmb: t('common.mmb') })}</td>
+            <td>{t('record.recordPanel.help.mouseBindHint')}</td>
           </tr>
-          <tr><td>LMB on pitch</td><td>Place event — successful</td></tr>
-          <tr><td>RMB on pitch</td><td>Place event — unsuccessful</td></tr>
-          <tr><td><kbd>Esc</kbd></td><td>Cancel current event draft</td></tr>
-          <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>⇧</kbd>+<kbd>Z</kbd></td><td>Undo / redo event</td></tr>
+          <tr><td>{t('record.recordPanel.help.lmbOnPitch', { lmb: t('common.lmb') })}</td><td>{t('record.recordPanel.help.placeSuccessful')}</td></tr>
+          <tr><td>{t('record.recordPanel.help.rmbOnPitch', { rmb: t('common.rmb') })}</td><td>{t('record.recordPanel.help.placeUnsuccessful')}</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>{t('record.recordPanel.help.cancelDraft')}</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>⇧</kbd>+<kbd>Z</kbd></td><td>{t('record.recordPanel.help.undoRedo')}</td></tr>
           <tr>
             <td>
               <kbd>{keyLabel(project.possessionBindings.home)}</kbd>
               <kbd>{keyLabel(project.possessionBindings.away)}</kbd>
               <kbd>{keyLabel(project.possessionBindings.out)}</kbd>
             </td>
-            <td>Possession: {project.teams[0].name} / {project.teams[1].name} / out of play</td>
+            <td>{t('record.recordPanel.help.possession', { home: project.teams[0].name, away: project.teams[1].name })}</td>
           </tr>
-          <tr><td><kbd>?</kbd></td><td>This help</td></tr>
+          <tr><td><kbd>?</kbd></td><td>{t('record.recordPanel.help.thisHelp')}</td></tr>
         </tbody>
       </table>
     </div>

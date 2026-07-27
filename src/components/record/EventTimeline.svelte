@@ -3,11 +3,13 @@
   import { session } from '../../lib/state/session.svelte';
   import { videoCtl } from '../../lib/state/videoctl.svelte';
   import { matchClock, formatClock, sortedVideos } from '../../lib/video/playlist';
-  import { ACTION_DEFS, ACTION_ORDER } from '../../lib/recorder/action-defs';
+  import { ACTION_DEFS, ACTION_ORDER, actionLabel } from '../../lib/recorder/action-defs';
   import { playerById, shotIsOnTarget } from '../../lib/stats/aggregate';
   import { xgForEvent } from '../../lib/stats/xg';
   import { xtForPass } from '../../lib/stats/xt';
+  import { shotPlacementLabel } from '../../lib/describe';
   import type { ActionType } from '../../lib/types';
+  import { t } from '../../lib/i18n/translations';
 
   const project = $derived(session.project!);
   const videos = $derived(sortedVideos(project.videos));
@@ -50,18 +52,18 @@
 
   function seekTo(e: MatchEvent) {
     session.lastEventId = e.id;
-    const t = Math.max(0, e.videoTime - PREROLL);
+    const seekTime = Math.max(0, e.videoTime - PREROLL);
     if (session.currentVideoId !== e.videoId) {
       videoCtl.pause();
-      videoCtl.pendingSeek = t;
+      videoCtl.pendingSeek = seekTime;
       session.currentVideoId = e.videoId;
     } else {
-      videoCtl.seek(t);
+      videoCtl.seek(seekTime);
     }
   }
 
   function teamColor(e: MatchEvent): string {
-    return project.teams.find((t) => t.id === e.teamId)?.color ?? '#fff';
+    return project.teams.find((tm) => tm.id === e.teamId)?.color ?? '#fff';
   }
 
   function label(e: MatchEvent): string {
@@ -97,7 +99,7 @@
   function playerName(id: string | undefined): string {
     if (!id) return '';
     const p = playerById(project.teams, id);
-    return p ? (p.number != null ? `${p.number} ` : '') + (p.name || '(unnamed)') : '?';
+    return p ? (p.number != null ? `${p.number} ` : '') + (p.name || t('common.unnamed')) : '?';
   }
 
   function jumpTo(e: MatchEvent) {
@@ -110,11 +112,12 @@
   <div class="head">
     <button class="fold" onclick={() => (open = !open)}>
       <span class="arrow">{open ? '▾' : '▸'}</span>
-      Events <span class="dim">({shown.length}{filter === 'all' ? '' : ` of ${sorted.length}`})</span>
+      {t('record.eventTimeline.heading')}
+      <span class="dim">({shown.length}{filter === 'all' ? '' : ` ${t('record.eventTimeline.ofTotal', { total: sorted.length })}`})</span>
     </button>
     <button
       class="enlarge"
-      title="Open enlarged event browser"
+      title={t('record.eventTimeline.enlargeTitle')}
       onclick={() => (session.eventsBrowserOpen = true)}
     >
       ⛶
@@ -122,7 +125,7 @@
   </div>
   {#if open}
   <div class="filters">
-    <button class="seg" class:on={filter === 'all'} onclick={() => (session.eventFilter = 'all')}>All</button>
+    <button class="seg" class:on={filter === 'all'} onclick={() => (session.eventFilter = 'all')}>{t('common.all')}</button>
     <button
       class="seg"
       class:on={filter === 'home'}
@@ -141,17 +144,17 @@
     >
       {project.teams[1].name}
     </button>
-    <button class="seg" class:on={filter === 'last'} onclick={() => (session.eventFilter = 'last')}>Last</button>
+    <button class="seg" class:on={filter === 'last'} onclick={() => (session.eventFilter = 'last')}>{t('record.eventTimeline.last')}</button>
   </div>
   <div class="list" bind:this={list}>
     {#if shown.length === 0}
       <span class="dim empty">
-        {sorted.length === 0 ? 'Recorded events appear here.' : 'No events match this filter.'}
+        {sorted.length === 0 ? t('record.eventTimeline.emptyNone') : t('record.eventTimeline.emptyFiltered')}
       </span>
     {/if}
     {#each shown as e (e.id)}
       <div class="chip" class:hl={e.id === session.lastEventId} style="--team: {teamColor(e)}">
-        <button class="body" onclick={() => seekTo(e)} title="Jump to this moment">
+        <button class="body" onclick={() => seekTo(e)} title={t('record.eventTimeline.jumpTitle')}>
           <span class="clock">{formatClock(matchClock(videos, e.videoId, e.videoTime))}</span>
           <span class="what">
             {#if !ACTION_DEFS[e.type].neutralOutcome}
@@ -159,12 +162,12 @@
                 {e.successful ? '✓' : '✗'}
               </span>
             {/if}
-            {ACTION_DEFS[e.type].label}
+            {actionLabel(e.type)}
           </span>
           <span class="who dim">{label(e)}</span>
         </button>
-        <button class="mini" title="Edit" onclick={() => (session.editingEvent = e)}>✎</button>
-        <button class="mini danger" title="Delete" onclick={() => session.deleteEvent(e)}>✕</button>
+        <button class="mini" title={t('common.edit')} onclick={() => (session.editingEvent = e)}>✎</button>
+        <button class="mini danger" title={t('common.delete')} onclick={() => session.deleteEvent(e)}>✕</button>
       </div>
     {/each}
   </div>
@@ -175,11 +178,11 @@
   <div class="modal-backdrop">
     <div class="modal browser">
       <div class="row browser-head">
-        <h2 style="margin: 0">Events <span class="dim">({browserEvents.length} of {sorted.length})</span></h2>
+        <h2 style="margin: 0">{t('record.eventTimeline.heading')} <span class="dim">({browserEvents.length} {t('record.eventTimeline.ofTotal', { total: sorted.length })})</span></h2>
         <div class="grow"></div>
-        <label for="eb-player">Player</label>
+        <label for="eb-player">{t('common.player')}</label>
         <select id="eb-player" bind:value={browserPlayer}>
-          <option value="">All players</option>
+          <option value="">{t('record.eventTimeline.allPlayers')}</option>
           {#each project.teams as team (team.id)}
             <optgroup label={team.name}>
               {#each team.players as p (p.id)}
@@ -188,22 +191,22 @@
             </optgroup>
           {/each}
         </select>
-        <label for="eb-type">Action</label>
+        <label for="eb-type">{t('record.eventTimeline.actionCol')}</label>
         <select id="eb-type" bind:value={browserType}>
-          <option value="">All actions</option>
+          <option value="">{t('record.eventTimeline.allActions')}</option>
           {#each ACTION_ORDER as action (action)}
-            <option value={action}>{ACTION_DEFS[action].label}</option>
+            <option value={action}>{actionLabel(action)}</option>
           {/each}
         </select>
-        <button onclick={() => (session.eventsBrowserOpen = false)}>✕ Close</button>
+        <button onclick={() => (session.eventsBrowserOpen = false)}>✕ {t('common.close')}</button>
       </div>
 
       <div class="browser-list">
         <table>
           <thead>
             <tr>
-              <th>Clock</th><th>Period</th><th>Action</th><th></th>
-              <th>Player</th><th>Second player</th><th>Detail</th><th>Info</th><th></th>
+              <th>{t('record.eventTimeline.col.clock')}</th><th>{t('record.eventTimeline.col.period')}</th><th>{t('record.eventTimeline.actionCol')}</th><th></th>
+              <th>{t('common.player')}</th><th>{t('record.eventTimeline.col.secondPlayer')}</th><th>{t('record.eventTimeline.col.detail')}</th><th>{t('record.eventTimeline.col.info')}</th><th></th>
             </tr>
           </thead>
           <tbody>
@@ -212,7 +215,7 @@
               <tr style="--team: {teamColor(e)}">
                 <td class="clock">{formatClock(matchClock(videos, e.videoId, e.videoTime))}</td>
                 <td class="dim">{project.videos.find((v) => v.id === e.videoId)?.periodLabel ?? ''}</td>
-                <td><span class="teambar"></span>{ACTION_DEFS[e.type].label}</td>
+                <td><span class="teambar"></span>{actionLabel(e.type)}</td>
                 <td style="color: {e.successful ? 'var(--good)' : 'var(--bad)'}">
                   {ACTION_DEFS[e.type].neutralOutcome ? '' : e.successful ? '✓' : '✗'}
                 </td>
@@ -220,31 +223,23 @@
                 <td class="dim">{playerName(e.secondPlayerId)}</td>
                 <td class="dim">
                   {#if e.type === 'pass' && e.passOutcome}
-                    {e.passOutcome === 'out' ? 'out of bounds' : 'intercepted'}
+                    {e.passOutcome === 'out' ? t('describe.pass.outOfBounds') : t('describe.pass.intercepted')}
                   {:else if shot}
-                    {'miss' in shot
-                      ? shot.miss
-                      : 'blocked' in shot
-                        ? 'blocked'
-                        : e.successful
-                          ? 'goal'
-                          : shotIsOnTarget(e)
-                            ? 'on target'
-                            : 'off target'}
+                    {shotPlacementLabel(e)}
                   {/if}
                 </td>
                 <td class="dim metric-cell">{infoOf(e)}</td>
                 <td class="actions">
-                  <button class="mini" title="Jump to this moment" onclick={() => jumpTo(e)}>▶</button>
-                  <button class="mini" title="Edit" onclick={() => (session.editingEvent = e)}>✎</button>
-                  <button class="mini danger" title="Delete" onclick={() => session.deleteEvent(e)}>✕</button>
+                  <button class="mini" title={t('record.eventTimeline.jumpTitle')} onclick={() => jumpTo(e)}>▶</button>
+                  <button class="mini" title={t('common.edit')} onclick={() => (session.editingEvent = e)}>✎</button>
+                  <button class="mini danger" title={t('common.delete')} onclick={() => session.deleteEvent(e)}>✕</button>
                 </td>
               </tr>
             {/each}
           </tbody>
         </table>
         {#if browserEvents.length === 0}
-          <p class="dim" style="padding: 12px">No events match these filters.</p>
+          <p class="dim" style="padding: 12px">{t('record.eventTimeline.emptyBrowser')}</p>
         {/if}
       </div>
     </div>

@@ -4,16 +4,17 @@
   import { session } from '../../lib/state/session.svelte';
 
   import PitchView from './PitchView.svelte';
+  import { t } from '../../lib/i18n/translations';
 
   const project = $derived(session.project!);
   const draft = $derived(session.draft);
   const stage = $derived(draft.phase); // awaitShotDefenders | awaitShotKeeper
 
   const shooterColor = $derived(
-    project.teams.find((t) => t.id === draft.teamId)?.color ?? '#fff',
+    project.teams.find((tm) => tm.id === draft.teamId)?.color ?? '#fff',
   );
   const defenderColor = $derived(
-    project.teams.find((t) => t.id === otherTeam(draft.teamId ?? 'home'))?.color ?? '#ff5d5d',
+    project.teams.find((tm) => tm.id === otherTeam(draft.teamId ?? 'home'))?.color ?? '#ff5d5d',
   );
 
   // Local freeze-frame state, lives for the duration of one shot.
@@ -64,16 +65,15 @@
 <div class="modal-backdrop">
   <div class="modal frame-modal">
     <h2>
-      {stage === 'awaitShotDefenders' ? 'Freeze frame 1/2 — defenders' : 'Freeze frame 2/2 — goalkeeper'}
-      <span class="dim" style="font-weight: 400">— used for the shot's xG</span>
+      {stage === 'awaitShotDefenders' ? t('record.shotContext.stage1') : t('record.shotContext.stage2')}
+      <span class="dim" style="font-weight: 400">— {t('record.shotContext.usedForXg')}</span>
     </h2>
     <p class="dim hint">
       {#if stage === 'awaitShotDefenders'}
-        Click where the opposing outfield players were between the ball and the goal
-        (LMB adds, RMB removes) — the keeper comes next.
+        {t('record.shotContext.hint1', { lmb: t('common.lmb'), rmb: t('common.rmb') })}
       {:else}
-        Click where the goalkeeper was (click again to correct). Skipping counts
-        as an <b>empty net</b> for the shot's xG.
+        {t('record.shotContext.hint2Prefix')} <b>{t('record.shotContext.emptyNet')}</b>
+        {t('record.shotContext.hint2Suffix')}
       {/if}
     </p>
 
@@ -97,20 +97,20 @@
     <div class="row buttons">
       <span class="dim">
         {stage === 'awaitShotDefenders'
-          ? `${defenders.length} defender${defenders.length === 1 ? '' : 's'} placed`
+          ? t('record.shotContext.defendersPlaced', { count: defenders.length })
           : keeper
-            ? 'Keeper placed'
-            : 'No keeper placed'}
+            ? t('record.shotContext.keeperPlaced')
+            : t('record.shotContext.noKeeperPlaced')}
       </span>
       <div class="grow"></div>
       {#if stage === 'awaitShotDefenders'}
-        <button onclick={skipDefenders}>Skip</button>
-        <button class="primary" onclick={next}>Next: goalkeeper →</button>
+        <button onclick={skipDefenders}>{t('record.shotContext.skip')}</button>
+        <button class="primary" onclick={next}>{t('record.shotContext.nextGoalkeeper')}</button>
       {:else}
-        <button onclick={done}>{keeper ? 'Done' : 'Skip (empty net)'}</button>
+        <button onclick={done}>{keeper ? t('record.shotContext.done') : t('record.shotContext.skipEmptyNet')}</button>
         {#if keeper}
-          <button onclick={() => (keeper = null)}>Clear</button>
-          <button class="primary" onclick={done}>Done ✓</button>
+          <button onclick={() => (keeper = null)}>{t('record.shotContext.clear')}</button>
+          <button class="primary" onclick={done}>{t('record.shotContext.doneCheck')}</button>
         {/if}
       {/if}
     </div>

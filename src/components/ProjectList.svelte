@@ -4,6 +4,8 @@
   import { session } from '../lib/state/session.svelte';
   import { createProject } from '../lib/project';
   import { downloadProjectJson, parseProjectDump } from '../lib/export/json';
+  import { t, type TranslationKey } from '../lib/i18n/translations';
+  import { i18n } from '../lib/i18n/locale.svelte';
 
   let projects = $state<Project[]>([]);
   let loading = $state(true);
@@ -50,7 +52,7 @@
   }
 
   async function removeProject(p: Project) {
-    if (!window.confirm(`Delete project "${p.name}" and all its recorded events?`)) return;
+    if (!window.confirm(t('projectList.deleteConfirm', { name: p.name }))) return;
     await db.deleteProject(p.id);
     await refresh();
   }
@@ -73,9 +75,7 @@
       const existing = await db.getProject(project.id);
       if (existing) {
         const overwrite = window.confirm(
-          `A project "${existing.name}" already exists (same origin as this file).\n\n` +
-            'OK — overwrite it with the imported version.\n' +
-            'Cancel — keep both (import as a separate copy).',
+          t('projectList.import.overwriteConfirm', { name: existing.name }),
         );
         if (!overwrite) {
           project = { ...project, id: crypto.randomUUID(), name: `${project.name} (imported)` };
@@ -84,29 +84,39 @@
       await db.saveProject(project);
       await db.replaceEvents(project.id, dump.events);
       await refresh();
-      session.toast(
-        'Project imported — open it and locate the video files (YouTube clips work right away)',
-      );
+      session.toast(t('projectList.import.success'));
     } catch (err) {
       console.error(err);
-      session.toast('Import failed: not a valid project file');
+      session.toast(t('projectList.import.failed'));
     }
   }
 
   function videoName(id: string): string {
     return session.project?.videos.find((v) => v.id === id)?.fileName ?? id;
   }
+
+  /** Locale-correct plural category ('one' / 'few' / 'many') for a count. */
+  function videoCountLabel(n: number): string {
+    const category = new Intl.PluralRules(i18n.locale === 'pl' ? 'pl' : 'en').select(n);
+    const key: TranslationKey =
+      category === 'one'
+        ? 'projectList.videoCount.one'
+        : category === 'few'
+          ? 'projectList.videoCount.few'
+          : 'projectList.videoCount.many';
+    return t(key, { count: n });
+  }
 </script>
 
 <div class="wrap">
   <header>
     <h1>⚽ Tartak Analizato-inator</h1>
-    <p class="dim">Manual match analysis — everything stays on your machine.</p>
+    <p class="dim">{t('projectList.tagline')}</p>
   </header>
 
   <div class="row actions">
-    <button class="primary" onclick={newProject}>+ New project</button>
-    <button onclick={() => importInput.click()}>Import project (.json)</button>
+    <button class="primary" onclick={newProject}>{t('projectList.newProject')}</button>
+    <button onclick={() => importInput.click()}>{t('projectList.importProject')}</button>
     <input
       type="file"
       accept="application/json"
@@ -117,9 +127,9 @@
   </div>
 
   {#if loading}
-    <p class="dim">Loading…</p>
+    <p class="dim">{t('common.loading')}</p>
   {:else if projects.length === 0}
-    <p class="dim">No projects yet. Create one to get started.</p>
+    <p class="dim">{t('projectList.empty')}</p>
   {:else}
     <ul class="projects">
       {#each projects as p (p.id)}
@@ -127,17 +137,17 @@
           <button class="open" onclick={() => openProject(p)}>
             <span class="name">{p.name}</span>
             <span class="dim">
-              {p.teams[0].name} vs {p.teams[1].name} · {p.videos.length}
-              video{p.videos.length === 1 ? '' : 's'} · {new Date(p.createdAt).toLocaleDateString()}
+              {p.teams[0].name} {t('projectList.vs')} {p.teams[1].name} ·
+              {videoCountLabel(p.videos.length)} · {new Date(p.createdAt).toLocaleDateString()}
             </span>
           </button>
           <button
             onclick={() => exportProject(p)}
-            title="Export as a .json file — share it with anyone; they use “Import project” to load it"
+            title={t('projectList.exportTitle', { importLabel: t('projectList.importProject') })}
           >
-            Export
+            {t('projectList.export')}
           </button>
-          <button class="danger" onclick={() => removeProject(p)} title="Delete project">✕</button>
+          <button class="danger" onclick={() => removeProject(p)} title={t('projectList.deleteTitle')}>✕</button>
         </li>
       {/each}
     </ul>
@@ -147,19 +157,18 @@
 {#if relinkOpen}
   <div class="modal-backdrop">
     <div class="modal">
-      <h2>Locate video files</h2>
+      <h2>{t('projectList.relink.heading')}</h2>
       <p class="dim">
-        Some video files could not be opened (moved, renamed, or imported from another machine).
-        Point the app at them again:
+        {t('projectList.relink.body')}
       </p>
       {#each missingVideos as id (id)}
         <div class="row relink-row">
           <span class="grow">{videoName(id)}</span>
-          <button class="primary" onclick={() => relink(id)}>Locate…</button>
+          <button class="primary" onclick={() => relink(id)}>{t('projectList.relink.locate')}</button>
         </div>
       {/each}
       <div class="row" style="justify-content: flex-end; margin-top: 12px">
-        <button onclick={continueAnyway}>Continue without video</button>
+        <button onclick={continueAnyway}>{t('projectList.relink.continue')}</button>
       </div>
     </div>
   </div>

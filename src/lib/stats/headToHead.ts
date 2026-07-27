@@ -1,38 +1,44 @@
 import type { PlayerStats } from './aggregate';
+import { t, type TranslationKey } from '../i18n/translations';
 
 /** One spoke of the head-to-head radar / row of the comparison table. */
 export interface RadarMetric {
   key: string;
-  label: string;
+  labelKey: TranslationKey;
   value: (s: PlayerStats) => number;
+}
+
+/** Translated label for a radar metric — resolved at render time (locale-reactive). */
+export function metricLabel(m: RadarMetric): string {
+  return t(m.labelKey);
 }
 
 /** Outfield player profile — mirrors the categories from the old scouting-radar tool. */
 export const OUTFIELD_METRICS: RadarMetric[] = [
-  { key: 'passes', label: 'Passes', value: (s) => s.passes.won },
-  { key: 'keyPasses', label: 'Key passes', value: (s) => s.keyPasses },
-  { key: 'progressivePasses', label: 'Prog. passes', value: (s) => s.progressivePasses.won },
-  { key: 'shots', label: 'Shots', value: (s) => s.shots.total },
-  { key: 'groundDuels', label: 'Ground duels', value: (s) => s.groundDuels.won },
-  { key: 'dribbles', label: 'Dribbles', value: (s) => s.dribbles.won },
-  { key: 'tackles', label: 'Tackles', value: (s) => s.tackles.won },
-  { key: 'interceptions', label: 'Interceptions', value: (s) => s.interceptions },
-  { key: 'clearances', label: 'Clearances', value: (s) => s.clearances },
-  { key: 'turnovers', label: 'Turnovers', value: (s) => s.turnovers },
-  { key: 'foulsCommitted', label: 'Fouls', value: (s) => s.foulsCommitted },
-  { key: 'foulsSuffered', label: 'Fouled', value: (s) => s.foulsSuffered },
+  { key: 'passes', labelKey: 'stats.metric.passes', value: (s) => s.passes.won },
+  { key: 'keyPasses', labelKey: 'stats.metric.keyPasses', value: (s) => s.keyPasses },
+  { key: 'progressivePasses', labelKey: 'stats.metric.progPasses', value: (s) => s.progressivePasses.won },
+  { key: 'shots', labelKey: 'stats.metric.shots', value: (s) => s.shots.total },
+  { key: 'groundDuels', labelKey: 'stats.metric.groundDuels', value: (s) => s.groundDuels.won },
+  { key: 'dribbles', labelKey: 'stats.metric.dribbles', value: (s) => s.dribbles.won },
+  { key: 'tackles', labelKey: 'stats.metric.tackles', value: (s) => s.tackles.won },
+  { key: 'interceptions', labelKey: 'stats.metric.interceptions', value: (s) => s.interceptions },
+  { key: 'clearances', labelKey: 'stats.metric.clearances', value: (s) => s.clearances },
+  { key: 'turnovers', labelKey: 'stats.metric.turnovers', value: (s) => s.turnovers },
+  { key: 'foulsCommitted', labelKey: 'stats.metric.fouls', value: (s) => s.foulsCommitted },
+  { key: 'foulsSuffered', labelKey: 'stats.metric.fouled', value: (s) => s.foulsSuffered },
 ];
 
 /** Goalkeeper profile — outfield categories that rarely apply to a keeper are dropped. */
 export const GK_METRICS: RadarMetric[] = [
-  { key: 'passes', label: 'Passes', value: (s) => s.passes.won },
-  { key: 'progressivePasses', label: 'Prog. passes', value: (s) => s.progressivePasses.won },
-  { key: 'longBalls', label: 'Long passes', value: (s) => s.longBalls.won },
-  { key: 'interceptions', label: 'Interceptions', value: (s) => s.interceptions },
-  { key: 'clearances', label: 'Clearances', value: (s) => s.clearances },
-  { key: 'saves', label: 'Saves', value: (s) => s.saves },
-  { key: 'blocks', label: 'Blocks', value: (s) => s.blocks },
-  { key: 'turnovers', label: 'Turnovers', value: (s) => s.turnovers },
+  { key: 'passes', labelKey: 'stats.metric.passes', value: (s) => s.passes.won },
+  { key: 'progressivePasses', labelKey: 'stats.metric.progPasses', value: (s) => s.progressivePasses.won },
+  { key: 'longBalls', labelKey: 'stats.metric.longPasses', value: (s) => s.longBalls.won },
+  { key: 'interceptions', labelKey: 'stats.metric.interceptions', value: (s) => s.interceptions },
+  { key: 'clearances', labelKey: 'stats.metric.clearances', value: (s) => s.clearances },
+  { key: 'saves', labelKey: 'stats.metric.saves', value: (s) => s.saves },
+  { key: 'blocks', labelKey: 'stats.metric.blocks', value: (s) => s.blocks },
+  { key: 'turnovers', labelKey: 'stats.metric.turnovers', value: (s) => s.turnovers },
 ];
 
 /**

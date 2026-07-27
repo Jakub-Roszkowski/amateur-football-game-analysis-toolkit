@@ -7,7 +7,9 @@
     normalizedPct,
     radarPolygon,
     radarAxisPoints,
+    metricLabel,
   } from '../../lib/stats/headToHead';
+  import { t } from '../../lib/i18n/translations';
 
   interface Props {
     teams: [Team, Team];
@@ -23,18 +25,18 @@
   let gkMode = $state(false);
 
   function playerLabel(p: Player): string {
-    return (p.number != null ? `${p.number} ` : '') + (p.name || '(unnamed)');
+    return (p.number != null ? `${p.number} ` : '') + (p.name || t('common.unnamed'));
   }
 
   const pool = $derived(
     teams
-      .flatMap((t) => t.players)
+      .flatMap((tm) => tm.players)
       .map((p) => perPlayer.get(p.id))
       .filter((s): s is PlayerStats => !!s),
   );
 
-  const p1 = $derived(teams.flatMap((t) => t.players).find((p) => p.id === player1Id));
-  const p2 = $derived(teams.flatMap((t) => t.players).find((p) => p.id === player2Id));
+  const p1 = $derived(teams.flatMap((tm) => tm.players).find((p) => p.id === player1Id));
+  const p2 = $derived(teams.flatMap((tm) => tm.players).find((p) => p.id === player2Id));
   const s1 = $derived(p1 ? perPlayer.get(p1.id) : undefined);
   const s2 = $derived(p2 ? perPlayer.get(p2.id) : undefined);
 
@@ -72,7 +74,7 @@
 <div class="h2h">
   <div class="row controls">
     <select bind:value={player1Id}>
-      <option value="">-- Player 1 --</option>
+      <option value="">{t('stats.headToHead.player1')}</option>
       {#each teams as team (team.id)}
         <optgroup label={team.name}>
           {#each team.players.filter((p) => p.id !== player2Id) as p (p.id)}
@@ -81,9 +83,9 @@
         </optgroup>
       {/each}
     </select>
-    <span class="dim">vs</span>
+    <span class="dim">{t('stats.headToHead.vs')}</span>
     <select bind:value={player2Id}>
-      <option value="">-- Player 2 --</option>
+      <option value="">{t('stats.headToHead.player2')}</option>
       {#each teams as team (team.id)}
         <optgroup label={team.name}>
           {#each team.players.filter((p) => p.id !== player1Id) as p (p.id)}
@@ -94,12 +96,12 @@
     </select>
     <label class="row gk-toggle">
       <input type="checkbox" bind:checked={gkMode} />
-      Goalkeeper comparison
+      {t('stats.headToHead.gkComparison')}
     </label>
   </div>
 
   {#if !p1 || !p2 || !s1 || !s2}
-    <p class="dim">Select two players above to compare their profiles.</p>
+    <p class="dim">{t('stats.headToHead.selectPrompt')}</p>
   {:else}
     <div class="compare">
       <div class="table-wrap">
@@ -107,7 +109,7 @@
           <thead>
             <tr>
               <th><span class="swatch" style="background: {P1_COLOR}"></span>{playerLabel(p1)}</th>
-              <th>Metric</th>
+              <th>{t('stats.headToHead.metricCol')}</th>
               <th><span class="swatch" style="background: {P2_COLOR}"></span>{playerLabel(p2)}</th>
             </tr>
           </thead>
@@ -117,7 +119,7 @@
               {@const v2 = m.value(s2)}
               <tr>
                 <td class={v1 > v2 ? 'good' : v1 < v2 ? 'bad' : ''}>{fmt(v1)}</td>
-                <td class="dim">{m.label}</td>
+                <td class="dim">{metricLabel(m)}</td>
                 <td class={v2 > v1 ? 'good' : v2 < v1 ? 'bad' : ''}>{fmt(v2)}</td>
               </tr>
             {/each}
@@ -125,7 +127,7 @@
         </table>
       </div>
 
-      <svg viewBox="0 0 {CX * 2} {CY * 2}" class="radar" role="img" aria-label="Head-to-head radar chart">
+      <svg viewBox="0 0 {CX * 2} {CY * 2}" class="radar" role="img" aria-label={t('stats.headToHead.radarAriaLabel')}>
         {#each RINGS as ring (ring)}
           <polygon
             points={pointsAttr(radarAxisPoints(metrics.length, CX, CY, (ring / 100) * RADIUS))}
@@ -138,7 +140,7 @@
         {#each metrics as m, i (m.key)}
           {@const lp = labelPoints[i]}
           <text x={lp.x} y={lp.y} text-anchor="middle" dominant-baseline="middle" class="axis-label">
-            {m.label}
+            {metricLabel(m)}
           </text>
         {/each}
         <polygon points={pointsAttr(poly1)} fill={P1_COLOR} fill-opacity="0.25" stroke={P1_COLOR} stroke-width="2" />

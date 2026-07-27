@@ -2,6 +2,7 @@
   import { session } from '../../lib/state/session.svelte';
   import { playerById } from '../../lib/stats/aggregate';
   import GoalMouth from './GoalMouth.svelte';
+  import { t } from '../../lib/i18n/translations';
 
   const draft = $derived(session.draft);
   const project = $derived(session.project!);
@@ -13,19 +14,18 @@
 <div class="modal-backdrop">
   <div class="modal goal-modal">
     <h2>
-      Shot placement
+      {t('record.goalModal.heading')}
       <span class="dim" style="font-weight: 400">
-        — {draft.successful ? 'goal' : 'saved / off target / blocked'}
-        {#if keeperName}· keeper: {keeperName}{/if}
+        — {draft.successful ? t('describe.shot.goal') : t('record.goalModal.savedOffBlocked')}
+        {#if keeperName}· {t('record.eventEdit.keeperWord')}: {keeperName}{/if}
       </span>
     </h2>
 
     <GoalMouth onpick={(target) => session.dispatch({ kind: 'goalTarget', target })} />
 
     <p class="dim hint">
-      Click where the ball went — inside the frame counts as on target, the surrounding
-      margin as narrowly off. A save or a block will then ask for the opponent's key.
-      <kbd>Esc</kbd> cancels.
+      {t('record.goalModal.hintPrefix')}
+      <kbd>Esc</kbd> {t('record.goalModal.hintSuffix')}
     </p>
   </div>
 </div>
